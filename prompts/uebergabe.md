@@ -1,7 +1,7 @@
 # Für den nächsten Chat sichern
 
 Eine Pause ist in jeder Phase möglich. Im eigenen Projekt hält die KI den Stand
-nach wesentlichen Arbeiten im erlaubten Umfang aktuell. Die Übergabe beschreibt
+bei inhaltlichem Bedarf im erlaubten Umfang aktuell. Die Übergabe beschreibt
 den Stand. Bewahre die Ergebnisse selbst ebenfalls sicher auf.
 
 ## Nur im Chat
@@ -21,12 +21,17 @@ Aktualisiere die vereinbarte Übergabe für den nächsten Chat. In einer
 vollständigen Vorlagenkopie ist das docs/UEBERGABE.md. Bei einer Übernahme
 nutze den vorhandenen Arbeitsstand und die vereinbarten Pfade. Erzeuge
 keine zweite Übergabe. Prüfe den tatsächlichen Stand und erhalte fremde
-Notizen und offene Aufgaben. Nenne Datum, Phase,
-Ziel, Fassung, Status, Ablage, Änderungen, ungesicherte Arbeit, Ergebnisse,
-Prüfungen, Abnahmen und Risiken. Halte Entscheidungen, offene Fragen,
-erforderliche Freigaben und den nächsten Schritt fest. Ergänze bei Bedarf
-Entwicklungszweig, Start, Beenden und Datenablage. Lass vertrauliche
-Angaben weg.
+Notizen, historische Nachweise und offene Fragen. Beschreibe den fachlichen
+Stand und was für die Wiederaufnahme wichtig ist. Verweise auf die
+vereinbarte Aufgabenverwaltung. Führe keine zweite Liste und keine laufende
+Commit-ID. Belege einzelne Prüfungen oder Abnahmen mit Datum, Fassung oder
+Commit. Nenne Risiken, fehlende Freigaben und ungesicherte Arbeit.
+Falls sich nur die Versionsnummer oder der Git-Stand geändert hat, lass die
+bestehende Übergabe unverändert. Lass vertrauliche Angaben weg.
+
+Der Startauftrag soll zuerst lesend Dateien, verfügbare Versionsstände,
+lokale Änderungen und Aufgaben abgleichen. Fehlende Zugriffe offenlegen,
+keine alten Freigaben übernehmen und ohne Auftrag warten.
 
 Ersetze alle Platzhalter des Musters. Behalte die Zeilen für Stand und
 nächsten Schritt sowie den Startauftrag in der vorhandenen Sprache.

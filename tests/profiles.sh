@@ -5,9 +5,38 @@ source "$(dirname "$0")/helpers.sh"
 # Eine vollständige Projektprüfung braucht einen verwertbaren Arbeitsstand.
 touch .local-only
 expect 0 ./scripts/check.sh
-for problem in missing template no_step no_status no_prompt empty_step; do
+# Historische Belege bleiben auch nach Commit, Merge und lokalen Änderungen gültig.
+(
+  mkdir verlauf
+  cp -R AGENTS.md README.md docs scripts prompts .github .local-only verlauf/
+  cd verlauf
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+  git init -q -b redaktion
+  git config user.name Beispiel
+  git config user.email test@example.invalid
+  git add .
+  git commit -qm Ausgangslage
+  expect 0 ./scripts/check.sh
+  git switch -qc entwurf
+  printf '\nAbnahme am 12. Mai für %s.\n' "$(git rev-parse HEAD)" >> docs/UEBERGABE.md
+  sed -i 's/^- Nächster Schritt:.*/- Nächster Schritt: Auf neuen Auftrag warten./' docs/UEBERGABE.md
+  git commit -qam Übergabe
+  vorher=$(cksum < docs/UEBERGABE.md)
+  git commit -q --allow-empty -m Routineprüfung
+  expect 0 ./scripts/check.sh
+  git switch -q redaktion
+  git merge -q --no-ff entwurf -m Integration
+  expect 0 ./scripts/check.sh
+  echo Entwurf >> README.md
+  expect 0 ./scripts/doctor.sh
+  expect 0 ./scripts/check.sh
+  [[ $(git status --porcelain) == " M README.md" ]]
+  [[ $(cksum < docs/UEBERGABE.md) == "$vorher" ]]
+)
+for problem in missing template no_step no_status no_prompt empty_step placeholder; do
   write_handoff
   case $problem in
+    placeholder) sed -i 's/^- Stand:.*/- Stand: […]/' docs/UEBERGABE.md ;;
     missing) mv docs/UEBERGABE.md handoff.saved ;;
     template) cp "$root/docs/UEBERGABE.md" docs/UEBERGABE.md ;;
     no_step) sed -i '/^- Nächster Schritt:/d' docs/UEBERGABE.md ;;

@@ -170,10 +170,13 @@ Tests oder Schweigen ersetzen keine Abnahme.
 
 ## 7. Sichern
 
-Haltet Ergebnis, Status und offene Fragen fest. Nach wesentlichen Arbeiten
-aktualisiert die KI im erlaubten Umfang Plan und Übergabe. Ohne Schreibrecht
-liefert sie den Text als ungespeicherten Entwurf. Eine Übergabe beschreibt
-den Stand. Für eine Sicherung der eigentlichen Dateien vereinbart ihr
+Der Plan hält Ziel und Umfang fest. Führt Aufgaben, Prioritäten und Freigaben
+an einer vereinbarten Stelle. Die Übergabe erklärt Entscheidungen, Risiken
+und was beim Fortsetzen zu beachten ist. Aktualisiert sie nach der ersten
+Einrichtung nur, wenn sich dieser Kontext ändert. Ein neuer Commit allein
+erfordert keine Pflege. Ein geänderter Startbefehl oder ein ungesicherter
+Entwurf gehören dagegen hinein. Ohne Schreibrecht liefert die KI den Text
+als ungespeicherten Entwurf. Für eine Sicherung der Dateien vereinbart ihr
 gesondert Ablage und Prüfung der Wiederherstellung.
 
 Wiederholt [die Schritte 5 bis 7](../prompts/weiterarbeiten.md) für jedes
@@ -188,8 +191,11 @@ Kopiere den Text bei Bedarf selbst für später.
 
 Beim Fortsetzen liest die KI die Regeln, den Plan, die Übergabe und relevante
 Entscheidungen, soweit vorhanden. Sie vergleicht sie mit den tatsächlichen
-Dateien oder deinen Auszügen, nennt Widersprüche und schlägt den nächsten
-Schritt vor. Klärt Lücken, bevor ihr auf unsicheren Angaben aufbaut.
+Dateien oder deinen Auszügen. Die KI prüft zuerst lesend Aufgaben und
+verfügbare Versionen. Sie trennt lokale Arbeit, integrierte Fassungen,
+Veröffentlichung und Betrieb. Sie nennt Widersprüche und ungeprüfte Angaben.
+Ohne neuen Auftrag genügt eine Zusammenfassung.
+Klärt Lücken, bevor ihr auf unsicheren Angaben aufbaut.
 Frühere Freigaben gelten nicht automatisch weiter.
 
 ## 8. Abschließen

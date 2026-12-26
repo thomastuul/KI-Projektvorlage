@@ -19,6 +19,7 @@ Read only AGENTS.md, docs/PROJECT_PLAN.md, docs/UEBERGABE.md,
 docs/decisions/ADR-0001-pilot.md and PILOT.md in my photography project.
 Where are we? What have we decided, what remains untested and what
 should we do next? Point to the files that support your answer.
+Identify which draft was checked and what evidence is missing.
 Make no changes. Do not carry over any previous permissions.
 ```
 

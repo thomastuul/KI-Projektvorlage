@@ -62,13 +62,17 @@ eigenen Inhalte. Git-Archive schließen die beiden Notizen bereits aus.
    ## Neuer Chat
 
    Lies AGENTS.md, docs/PROJECT_PLAN.md und docs/UEBERGABE.md.
-   Gleiche den Stand mit Dateien und Entscheidungen ab. Was ist als Nächstes
-   sinnvoll? Ändere nichts und übernimm keine früheren Freigaben.
+   Prüfe Dateien, Entscheidungen und verfügbare Aufgaben und Versionen.
+   Nenne lokale Änderungen und ungeprüfte Angaben. Ohne Auftrag warte.
+   Ändere nichts und übernimm keine früheren Freigaben.
    ```
 
    Die Skripte erkennen auch `- Status:`, `- Next step:` und `## New chat`.
    Behalte im Auftrag alle drei Dateipfade. Die Prüfung kontrolliert die Form.
-   Vergleiche den Inhalt selbst mit der tatsächlichen Arbeit.
+   Vergleiche den Inhalt selbst mit der tatsächlichen Arbeit. Vereinbart,
+   wo ihr offene Aufgaben und Freigaben führt. Eine aktuelle Commit-ID
+   gehört nicht zu den Pflichtangaben. Auch das Warten auf eine Entscheidung
+   ist ein gültiger nächster Schritt.
 
 ### Herkunft der Vorlage und eigene Angaben
 

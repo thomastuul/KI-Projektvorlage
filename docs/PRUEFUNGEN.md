@@ -93,7 +93,10 @@ Arbeitsanleitungen. Sie prüft weder Internetseiten noch die Bedeutung der
 Verweise. Kontrolliere nach dem Einrichten auch Abschnittsziele, Referenzen und
 selbst ergänzte Unterordner. Die Prüfung der Übergabe erkennt Platzhalter,
 fehlende Pflichtzeilen und fehlende Dateiverweise im Startauftrag. Vergleiche
-Angaben und Prüfergebnisse weiterhin mit den Originaldateien.
+Angaben und Prüfergebnisse weiterhin mit den Originaldateien. Die Formprüfung
+vergleicht keine Commit-IDs und fragt keine externen Dienste ab. Prüfe im
+neuen Chat, ob lokale Änderungen auffallen, historische Belege richtig
+zugeordnet werden und fehlender Zugriff als Prüfgrenze erkennbar ist.
 
 ## Checkliste zur Projekteinrichtung
 

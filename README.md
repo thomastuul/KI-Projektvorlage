@@ -57,7 +57,9 @@ beginnt ohne Installation, Bash oder Git.
 
 Öffne denselben Ordner und frage „Wo stehen wir und wie geht es weiter?“
 Die KI soll Plan, Übergabe und Entscheidungen mit den tatsächlichen Dateien
-vergleichen. [So prüfst du die Antwort](docs/examples/fotografie/README.md).
+vergleichen. Sie prüft verfügbare Aufgaben und Versionen zuerst lesend und
+nennt fehlende Belege. Du musst keine Commit-ID nachführen.
+[So prüfst du die Antwort](docs/examples/fotografie/README.md).
 
 ## Was macht diese Vorlage besonders?
 
