@@ -1,11 +1,13 @@
 # Änderungsprotokoll
 
-## Unveröffentlicht
+## v2.0.1 – 26.12.2026
 
 - Beim Chatwechsel werden Ergebnisse, Aufgaben und verfügbare Versionen
   lesend abgeglichen. Die Übergabe bleibt nach einem Commit oder Merge
   gültig, solange sich der Kontext für die Wiederaufnahme nicht ändert.
   [Hinweise für bestehende Projekte](docs/RELEASE.md#bestehende-übergaben-weiterverwenden)
+- Die Links zu Projektseite und Erklärfilm in der deutschen und englischen
+  Anleitung sind der Kampagne 2.0.0 zugeordnet.
 
 ## v2.0.0 – 26.12.2026
 
