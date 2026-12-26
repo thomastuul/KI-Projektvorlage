@@ -1,11 +1,32 @@
 # Übergabe zur Vorlagenpflege
 
-## Stand am 26. Dezember 2026
+## Wiederaufnahme der Vorlagenpflege
 
-- Stand: [PR 40](https://github.com/thomastuul/KI-Projektvorlage/pull/40)
+- Stand: Die Übergabe trennt den fachlichen Kontext von veränderlichen
+  Versionsständen. Die Muster bleiben unausgefüllt. Die Regeln gelten
+  auch ohne Versionsverwaltung.
+- Nächster Schritt: Prüfe zuerst lesend die Arbeitskopien und vereinbarten
+  Aufgaben. Ohne neuen Auftrag genügt ein Bericht über Stand und Grenzen.
+
+Die Änderung betrifft die Anleitung zur Wiederaufnahme. Downloadziel,
+Filmablauf und Reichweitenmessung bleiben gleich. Eine Prüfung in einem
+neuen Chat ersetzt keine Erprobung mit Einsteigern.
+
+### Prüfung der Wiederaufnahme am 26. Dezember 2026
+
+Vier frische Assistenten prüften getrennte Beispielordner für ein Faltblatt.
+Sie erkannten den offenen Lesetest ohne Git, die lokale Änderung nach einem
+weiteren Commit, den begrenzten Geltungsbereich einer alten Prüfung und die
+abgeschlossene Aufgabenliste. Bei fehlendem Boardzugriff blieb der Status
+offen. Die Beispiele enthielten nur einen Teil der Vorlagendateien.
+Der Profiltest prüft zusätzlich einen Merge mit unveränderter Übergabe.
+
+## Historischer Stand am 26. Dezember 2026
+
+- [PR 40](https://github.com/thomastuul/KI-Projektvorlage/pull/40)
   enthält die sieben Arbeitspakete für Version 2.0.0. Der
   [Umstieg von 1.x](../RELEASE.md#von-1x-zu-20) ist dokumentiert.
-- Nächster Schritt: Eine Person ohne Vorkenntnisse die Aufgaben aus dem
+- Damaliger Vorschlag: Eine Person ohne Vorkenntnisse die Aufgaben aus dem
   [Umsetzungsplan](PROJEKTPLAN.md) selbst durchführen lassen. Den
   Sprachwechsel und die Übernahme eines vorhandenen Ordners mit weiteren
   Assistenten prüfen.
@@ -23,7 +44,7 @@ lokalen Docker-Scanner integriert. Bei einem neuen Klon bleibt die
 zu prüfen. Für die Pflege gelten ausschließlich die beiden Notizen in diesem
 Ordner. Die Vorlagen für den Plan und die Übergabe bleiben unausgefüllt.
 
-## Prüfstand und Grenzen
+## Frühere Prüfungen zu Version 2.0.0 und ihre Grenzen
 
 - Die Vorlagenprüfung mit lokalem Gitleaks ist durchgelaufen. Die drei
   Profiltests verwenden getrennte Kopien mit künstlichen Angaben. Das
@@ -69,7 +90,9 @@ Vorlagenarchiv sind weder Filme noch Messskripte vorgesehen.
 
 ```text
 Lies AGENTS.md und die beiden Dateien in docs/entwicklung/.
-Vergleiche sie mit Git und den dokumentierten Entscheidungen. Prüfe die
+Prüfe Git, Zweige, Arbeitskopien, lokale Änderungen, Aufgaben und
+Entscheidungen. Trenne Integration, Veröffentlichung und Betrieb. Nenne
+fehlenden Zugriff und ordne historische Belege zeitlich ein. Prüfe die
 Folgen für die deutsche und englische Einführung und die Projektseite.
 Berichte zuerst über offene Punkte. Ändere noch nichts und übernimm
 keine früheren Freigaben.

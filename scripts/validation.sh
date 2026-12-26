@@ -11,6 +11,7 @@ document_ready() {
   [[ $status == 1 ]]
 }
 
+# Nur die Form prüfen. Historische Nachweise sind unabhängig vom aktuellen HEAD.
 handoff_ready() {
   local file=docs/UEBERGABE.md line prompt="" in_prompt=0 status=0 next=0
   document_ready "$file" || return 1

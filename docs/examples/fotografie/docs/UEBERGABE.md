@@ -19,5 +19,6 @@ Lies nur AGENTS.md, docs/PROJECT_PLAN.md, docs/UEBERGABE.md,
 docs/decisions/ADR-0001-pilot.md und PILOT.md in meinem Fotoprojekt.
 Wo stehen wir? Was ist entschieden, was bleibt ungeprüft und wie
 geht es weiter? Belege deine Antwort mit Stellen aus den Dateien.
+Ordne frühere Prüfungen dem geprüften Entwurf zu. Nenne fehlende Belege.
 Ändere nichts und übernimm keine früheren Freigaben.
 ```

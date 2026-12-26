@@ -77,7 +77,7 @@ fi
 if ! handoff_ready; then
   report_open "docs/UEBERGABE.md mit Stand, nächstem Schritt und Startauftrag ausfüllen." "Stand und nächsten Schritt für den nächsten Chat festhalten."
 else
-  report_done "Übergabe und Startauftrag vorhanden."
+  report_done "Übergabe und Startauftrag formal vollständig. Stand beim Einstieg abgleichen."
 fi
 
 if [[ $state == invalid ]]; then

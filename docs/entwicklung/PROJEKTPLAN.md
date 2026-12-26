@@ -10,6 +10,13 @@ oder Software entwickeln können. Der Projektordner hält Ziele, Entscheidungen
 und nächste Schritte über Chat- und Assistentenwechsel hinweg fest. Das
 Haushaltsbuch bleibt ein kleines ausprobierbares Beispiel.
 
+## Kriterium für den Chatwechsel
+
+Ein neuer Chat muss historische Nachweise vom tatsächlichen Arbeitsstand
+unterscheiden und fehlende Zugriffe benennen. Auch nach einem Merge bleibt
+eine inhaltlich passende Übergabe verwendbar. Ohne freigegebene Aufgabe
+endet der Einstieg mit dem Bericht.
+
 ## Umsetzungsplan für Version 2.0
 
 Mit Version 2.0.0 gehört die erste Übergabe verbindlich zum Abschluss der
@@ -72,7 +79,7 @@ durch die Zielgruppe.
 - [x] Deutsche [Einführung](../../EINSTEIGER.md) und
       [englischer Einstieg](../English.md) mit Beispielen.
 - [x] Der Assistent gleicht beim Einstieg den Stand mit den Dateien ab.
-      Nach wesentlichen Arbeiten führt er die Übergabe im eigenen Projekt
+      Bei geändertem Kontext führt er die Übergabe im eigenen Projekt
       weiter. Das setzt Zugriff auf die Dateien und Beachtung der Regeln voraus.
 - [x] Herkunft, Apache-Lizenz und Autorenschaft der Vorlage werden von der
       Lizenzwahl und den Namensangaben des eigenen Projekts unterschieden.

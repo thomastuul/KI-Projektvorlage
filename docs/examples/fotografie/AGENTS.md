@@ -7,6 +7,6 @@ schlage einen nächsten Schritt vor. Öffne die Vergleichsantwort in
 `ANTWORT.md` erst auf ausdrücklichen Wunsch.
 
 Bleibe beim Einstieg lesend. Übernimm keine früheren Freigaben. Halte
-nach genehmigten Änderungen den Stand und offene Prüfungen im erlaubten
+bei geändertem Kontext den Stand und offene Prüfungen im erlaubten
 Umfang in `docs/UEBERGABE.md` fest. Ohne Schreibzugriff liefere einen
 ungespeicherten Entwurf. Bewahre den Startauftrag.

@@ -11,7 +11,11 @@ einen passenden Auftrag. Ersetze die Platzhalter durch dein Vorhaben.
 ```text
 Ich möchte an […] weiterarbeiten. Verwende die im Projekt vereinbarten
 Dateien für Regeln, Plan und Übergabe. Vergleiche den letzten Stand mit den
-vorhandenen Ergebnissen. Erkläre mir, welche Voraussetzungen erfüllt
+vorhandenen Ergebnissen. Prüfe zuerst lesend die vereinbarte Aufgabenliste
+und, falls vorhanden, Zweige und Arbeitskopien. Trenne lokale Änderungen,
+Integration, Veröffentlichung und Betrieb. Benenne fehlenden Zugriff.
+Übernimm keine früheren Freigaben. Wenn nichts mehr offen ist, fasse nur
+zusammen und warte. Erkläre mir, welche Voraussetzungen erfüllt
 sind und was noch fehlt. Schlage einen nächsten Schritt vor. Nenne
 Umfang, meine Aufgabe, deine Aufgabe und wie wir das Ergebnis prüfen.
 Frage bei Bedarf einzeln nach. Warte vor Änderungen auf meine Bestätigung.
@@ -19,8 +23,8 @@ Frage bei Bedarf einzeln nach. Warte vor Änderungen auf meine Bestätigung.
 Bearbeite danach nur den bestätigten Schritt. Zeige mir die neue Fassung
 und vergleiche sie mit den vereinbarten Kriterien. Nenne ungeprüfte
 Punkte und notwendige Korrekturen. Frage mich, ob ich die Fassung abnehme.
-Halte den tatsächlichen Stand und die nächste Aufgabe im erlaubten Umfang
-fest. Ohne Schreibzugriff gib mir den Text als ungespeicherten Entwurf.
+Halte neue Hinweise für die Wiederaufnahme im erlaubten Umfang fest.
+Ohne Schreibzugriff gib mir den Text als ungespeicherten Entwurf.
 ```
 
 ## Eine Idee oder eine Änderung

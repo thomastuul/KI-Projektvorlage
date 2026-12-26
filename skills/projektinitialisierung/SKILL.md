@@ -35,7 +35,9 @@ Angaben einzeln in Alltagssprache. Überspringe Bekanntes und akzeptiere
    Namen und Lizenzwahl voneinander. Prüfe Herkunft und unveränderte
    Vorlagenlizenz. Eigene Lizenz und Namensnennung dürfen lokal offenbleiben.
 5. Fülle bei der Einrichtung den Plan und die Übergabe mit dem belegten
-   Stand aus. Bei Übernahmen nutze die vereinbarte Ablage. Erhalte den
+   fachlichen Stand aus. Zeige, wo Ergebnisse und Aufgaben beim Neustart
+   lesend geprüft werden. Verlange keine laufende Commit-ID.
+   Bei Übernahmen nutze die vereinbarte Ablage. Erhalte den
    Startauftrag und prüfe, ob die nächste Sitzung daran anknüpfen kann.
    Halte die Abnahme des Ergebnisses gesondert fest.
 

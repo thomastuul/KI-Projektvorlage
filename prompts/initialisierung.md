@@ -77,7 +77,9 @@ Nenne Ziel, erstes Ergebnis und Abnahmekriterien. Plane nur bei Bedarf
 weitere Etappen und Abhängigkeiten. Bei einem Projekt mit Projektprüfungen
 beschreibe die belegte Architektur gesondert für docs/ARCHITECTURE.md.
 
-Nenne in der Übergabe den tatsächlichen Stand und nächsten Schritt.
+Nenne in der ersten Übergabe den fachlichen Stand und nächsten Schritt.
+Zeige, wo die nächste Sitzung Ergebnisse und Aufgaben prüfen kann.
+Ein Verweis auf die Aufgabenliste genügt. Halte keine Commit-ID aktuell.
 Erhalte den Startauftrag in der vorhandenen Sprache. Warte vor
 Dateiänderungen auf meine ausdrückliche Bestätigung.
 ```

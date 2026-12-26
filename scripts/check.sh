@@ -11,7 +11,7 @@ if (( $# > 1 )); then echo "Nur eine Option erlaubt." >&2; exit 2; fi
 if [[ ${1:-} == --help ]]; then
   cat <<'HELP'
 ./scripts/check.sh [Option]
-Ohne Option die Unterlagen prüfen und vereinbarte Projekttests ausführen.
+Ohne Option die Unterlagen formal prüfen und vereinbarte Projekttests ausführen.
 --minimal         Struktur und Beispiele vor der Einrichtung
 --structure-only  Grundstruktur, Skriptsyntax und lokale Dateilinks
 --template        Vorlage prüfen und auf bereits behobene Fehler testen

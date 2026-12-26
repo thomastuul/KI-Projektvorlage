@@ -101,15 +101,30 @@ Skill-Erkennung. Manuelle Auftragsvorlagen liegen in `prompts/`.
 - Bei der Übernahme einzelner Teile in ein bestehendes Projekt haben die
   vereinbarten Bestandsdateien Vorrang. Halte den Ort von Plan, Übergabe
   und Regeln im Startauftrag fest. Vermeide parallele Arbeitsstände.
-- Lies zu Sitzungsbeginn den Projektplan in `docs/PROJECT_PLAN.md`, die
-  vorhandene `docs/UEBERGABE.md` und relevante Entscheidungen. Gleiche sie mit
-  den Dateien und gegebenenfalls dem Git-Stand ab. Kennzeichne Widersprüche und
-  ungeprüfte Angaben. Frühere Freigaben gelten nicht automatisch weiter.
-- Aktualisiere im vereinbarten Rahmen nach wesentlichen Umsetzungen und vor
-  einer absehbaren Arbeitspause den Fortschritt im Plan und selbstständig
-  `docs/UEBERGABE.md`. Halte Änderungen, Entscheidungen, Prüfungen, Risiken und
-  den nächsten Schritt knapp fest. Erhalte offene Punkte, fremde Notizen und den
-  Startauftrag. Lass vertrauliche Angaben weg.
+- Lies zuerst die Regeln, Plan (`docs/PROJECT_PLAN.md`), Übergabe
+  (`docs/UEBERGABE.md`) und relevante Entscheidungen. Der Plan bestimmt
+  Ziel, Umfang und Kriterien. Die Übergabe erklärt Kontext und Wiederaufnahme.
+  Entnimm Aufgaben, Prioritäten, Status und Freigaben der vereinbarten
+  Aufgabenverwaltung oder den dafür vorgesehenen Projektunterlagen.
+  Kopiere keine laufenden Listen. Ist nichts beauftragt, berichte den Stand
+  und warte. Frühere Freigaben gelten nicht automatisch weiter.
+- Ermittle den aktuellen Stand selbst aus den verfügbaren Dateien, Auszügen
+  und Ergebnissen. Bei Versionsverwaltung prüfe auch Zweige, Arbeitskopien,
+  lokale Änderungen und den Integrationsstand. Unterscheide lokale Arbeit,
+  Integration, Veröffentlichung und tatsächlichen Betrieb anhand eigener
+  Belege. Ein lokal gespeicherter Remote-Stand kann veraltet sein. Bleibe
+  lesend und benenne Widersprüche, fehlenden Zugriff und ungeprüfte Angaben.
+- Erstelle bei der Einrichtung eine vollständige erste Übergabe. Pflege
+  danach `docs/UEBERGABE.md` im erlaubten Umfang, wenn sich für den Einstieg
+  etwas ändert. Dazu gehören fachlicher Kontext, Architektur, Betrieb,
+  Arbeitsweise, Abhängigkeiten, Sicherungen, Risiken, Einschränkungen,
+  unterbrochene oder ungesicherte Arbeit, Entscheidungen und die vereinbarte
+  Fortsetzung. Prüfe das vor einer Pause. Erhalte fremde Notizen, offene
+  Punkte, Nachweise und Startauftrag. Lass vertrauliche Angaben weg.
+- Commit, Push, Pull Request, Merge, Branchwechsel oder bestandene Routineprüfung
+  allein erfordern keine Aktualisierung. Führe keine laufende Commit-ID.
+  Behalte feste Referenzen für Prüfungen, Abnahmen und andere Ereignisse.
+  Ihr Alter allein ist kein Fehler.
 - Kleine abgeschlossene Änderungen brauchen keine eigene Übergabe. Für eine
   ausführliche Übergabe nutze auf Wunsch `prompts/uebergabe.md`. Rein lesende
   Aufträge und ausdrücklich eingeschränkte Dateiumfänge bleiben bindend. Fehlt

@@ -18,6 +18,15 @@ Abgeleitete Projekte wählen ihre eigene Version.
 - Nebenversion erhöhen, wenn kompatible Funktionen hinzukommen.
 - Korrekturversion erhöhen, wenn kompatible Fehlerkorrekturen erscheinen.
 
+## Bestehende Übergaben weiterverwenden
+
+Das Format mit Stand, nächstem Schritt und Startauftrag bleibt gültig.
+Erhalte frühere Nachweise. Ordne feste Versionsangaben beim nächsten
+inhaltlichen Update dem jeweiligen Ereignis zu. Ergänze im Startauftrag,
+wo Ergebnisse und Aufgaben lesend geprüft werden. Ein fehlender Zugriff
+bleibt als ungeprüft gekennzeichnet. Ein neuer Commit allein erfordert
+keine Migration. Eigene Pfade, Prüfungen und Freigaberegeln bleiben erhalten.
+
 ## Voraussetzungen und Grenzen
 
 Lokal geprüft auf Debian 13 x86-64 mit Bash 5.2, Git 2.47 und Ruby 3.3. Das sind

@@ -97,8 +97,15 @@ Publishing requires separate approval.
 
 ### Switching chats or assistants
 
-The plan holds the goal and acceptance criteria. The handoff records what
-happened. If you have a text-only chat, save these notes yourself. For
+Keep the goal, scope and acceptance criteria in the plan. Use the agreed
+task list for priorities, progress and approvals. Write a complete first
+handoff. Update it when decisions, dependencies, operations, backups,
+risks, unfinished work or restart instructions affect the next session.
+A commit, push, pull request, merge, branch switch or routine test alone
+requires no update. Keep dates and revisions as evidence of specific
+events. Existing handoffs remain valid without a current commit ID.
+
+If you have a text-only chat, save these notes yourself. For
 example, after drafting but before testing, you might have these two files.
 
 **`docs/PROJECT_PLAN.md`** – the plan
@@ -122,7 +129,8 @@ example, after drafting but before testing, you might have these two files.
 ## New chat
 
 Read AGENTS.md, docs/PROJECT_PLAN.md and docs/UEBERGABE.md.
-Compare them with PILOT.md. Flag gaps. Suggest the next step.
+Compare them with PILOT.md and available tasks and versions.
+Flag gaps. Wait if there is no assignment. Ignore previous approvals.
 Make no changes until I approve.
 ```
 
@@ -158,8 +166,11 @@ access to earlier messages.
 ```text
 Continue in English. Read AGENTS.md, docs/PROJECT_PLAN.md,
 docs/UEBERGABE.md and relevant decisions if available. Compare them
-with the actual work. What is complete, what is missing or unverified
-and what should we do next? Make no changes. Prior permissions have expired.
+with the actual work and agreed task list. If version control is available,
+check branches, working copies and local changes. Distinguish integrated,
+published and deployed versions. Identify what earlier evidence covers.
+Flag missing access and unverified claims. If no task is assigned, report
+and wait. Make no changes. Prior permissions have expired.
 ```
 
 Check that the answer distinguishes a draft from a tested or accepted result.
