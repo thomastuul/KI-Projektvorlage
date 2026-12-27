@@ -75,8 +75,8 @@ Starte die Befehle im Hauptverzeichnis deiner Kopie.
 
 - `./scripts/check.sh --minimal` prüft die Grundstruktur und die Bash-Syntax
   der Prüfskripte und von `examples/*.sh`. Wenn die Projektkopie ein eigenes
-  Git-Repository hat, prüft der Befehl auch die mit Git erfassten Änderungen
-  (Diff).
+  Git-Repository hat, prüft der Befehl den Git-Diff der unvorgemerkten und
+  vorgemerkten Änderungen ausschließlich auf Konfliktmarker und Leerraumfehler.
 - `./scripts/check.sh --template` prüft die Vorlage samt CI-Konfiguration.
   Diesen Befehl nutzt die mitgelieferte CI.
 - `./scripts/check.sh --structure-only` prüft Grundstruktur, Skriptsyntax
