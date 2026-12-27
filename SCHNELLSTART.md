@@ -69,7 +69,7 @@ noch offen.“
 Minute. Vor dem Dreh will ich die Übung mit einer Testperson ausprobieren.
 Erzeuge noch keine Medien.“
 
-[Zum Drehbuch und der Übergabe](docs/examples/fotografie/README.md)
+[Zum Drehbuch und zur Übergabe](docs/examples/fotografie/README.md)
 
 ## Kombiniertes Projekt
 

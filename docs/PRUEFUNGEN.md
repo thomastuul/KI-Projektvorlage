@@ -73,9 +73,10 @@ eine Option. Für technische Details zur gewählten Arbeitsweise nutze
 
 Starte die Befehle im Hauptverzeichnis deiner Kopie.
 
-- `./scripts/check.sh --minimal` prüft die Grundstruktur, die mit Git erfassten
-  Änderungen (Diff) bei eigenem Git und die Bash-Syntax der Prüfskripte und
-  von `examples/*.sh`.
+- `./scripts/check.sh --minimal` prüft die Grundstruktur und die Bash-Syntax
+  der Prüfskripte und von `examples/*.sh`. Wenn die Projektkopie ein eigenes
+  Git-Repository hat, prüft der Befehl auch die mit Git erfassten Änderungen
+  (Diff).
 - `./scripts/check.sh --template` prüft die Vorlage samt CI-Konfiguration.
   Diesen Befehl nutzt die mitgelieferte CI.
 - `./scripts/check.sh --structure-only` prüft Grundstruktur, Skriptsyntax
@@ -133,12 +134,13 @@ your-format-check-command
 ## Schutz des Vorlagen-Downloads
 
 Die Vorlagenprüfung vergleicht den Arbeitsbaum mit
-`scripts/template-files.txt`. Bei eigenem Git prüft sie zusätzlich das
-ZIP von `HEAD` gegen die Liste aus **diesem Commit**. So bleiben lokale
-Änderungen und der letzte Commit getrennt. Unversionierte, von Git ignorierte
-Dateien zählen nicht zum Git-Bestand. Ohne eigenes Git wird nur die entpackte
-Kopie geprüft. Verwende für diesen Test einen frischen Ordner ohne zusätzliche
-Dateien. Ein übergeordnetes Git-Projekt gehört nicht dazu.
+`scripts/template-files.txt`. Wenn die Projektkopie ein eigenes Git-Repository
+hat, vergleicht sie das ZIP von `HEAD` mit der Liste aus **diesem Commit**.
+So bleiben lokale Änderungen und der letzte Commit getrennt. Unversionierte,
+von Git ignorierte Dateien zählen nicht zum Git-Bestand. Ohne eigenes
+Git-Repository wird nur die entpackte Kopie geprüft. Verwende für diesen Test
+einen frischen Ordner ohne zusätzliche Dateien. Ein übergeordnetes Git-Projekt
+gehört nicht dazu.
 
 Ein vorhandenes ZIP kannst du direkt prüfen. Ersetze den Beispielpfad.
 

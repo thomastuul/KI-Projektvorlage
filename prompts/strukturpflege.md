@@ -4,11 +4,11 @@
 Gewünschte Wartungsverbesserung: […]
 Welches Verhalten muss erhalten bleiben? […]
 Änderungsbereich: […]
-Ausgeschlossener Umfang: neue Funktionen und Schnittstellenänderungen
+Ausgeschlossen: neue Funktionen und Schnittstellenänderungen
 
 Sichere das zugesicherte Verhalten zunächst durch beobachtbare Beispiele ab.
-Nimm
-danach jeweils nur eine überschaubare Strukturänderung vor und prüfe die
+Nimm danach jeweils nur eine überschaubare Strukturänderung vor und prüfe die
 betroffenen Beispiele erneut. Weise abschließend anhand der Ergebnisse nach,
-dass sich der ausgeschlossene Umfang nicht verändert hat.
+dass keine neuen Funktionen hinzugekommen sind und die Schnittstellen
+unverändert geblieben sind.
 ```
