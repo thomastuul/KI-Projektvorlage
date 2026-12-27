@@ -1,5 +1,7 @@
 # Den Bestand erfassen
 
+Nur den Bestand prüfen.
+
 ```text
 Erfasse nur lesend Ziel, Regeln, vorhandene Materialien, letzte nutzbare
 Fassungen, Ablage und offene Entscheidungen. Vergleiche Plan und Übergabe,

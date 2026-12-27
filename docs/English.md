@@ -24,7 +24,14 @@ Describe your goal in your own words. If your assistant can open the template
 folder, this prompt works for all five paths.
 
 ```text
-Read prompts/einsteiger.md and guide me through the right starting point.
+Read the available project rules and inspect the folder without changes.
+Use prompts/einsteiger.md if available. If my goal is unclear, ask whether
+I want to explore, start, bring in existing work, continue or get help.
+Check existing work before proposing changes. Suggest a small first result,
+explain how I can verify it and identify missing access. For a full setup,
+follow docs/INITIALISIERUNG.md. If unavailable, ask for the relevant text.
+Keep .template-state until checks pass as expected and I separately approve
+its removal. Recheck afterwards. Never carry over earlier permissions.
 Ask one question at a time. Wait for my explicit approval before making
 changes. Use English for our conversation and my project notes.
 ```
@@ -76,13 +83,14 @@ copy. Draft only the first script in PILOT.md and update the project notes.
 Keep the originals safe. Do not install, purchase or publish anything.”
 
 **Finish setup in a full copy.** Ask the assistant to follow
-`docs/INITIALISIERUNG.md` and explain each step in English. A basic project
-uses the hidden file `.basisprojekt` and has no active GitHub workflow.
-Check the plan, first handoff and links. Can you identify the next step
-from the files alone? If you chose automated project checks instead,
-review both a passing test and a deliberately failing test in an isolated
-copy. Only after the required checks pass as expected, give separate
-approval to remove `.template-state`. Check the setup again afterwards.
+`docs/INITIALISIERUNG.md` and explain each step in English. A basic project uses
+the hidden file `.basisprojekt` and has no active GitHub workflow. Check the
+plan, first handoff and links. Can you identify the next step from the files
+alone? If you chose automated project checks instead, review both a passing test
+and a deliberately failing test in an isolated copy. Check that the diagnostic
+lists only `.template-state` as pending. Only after the required checks pass as
+expected, give separate approval to remove `.template-state`. Check the setup
+again afterwards.
 
 **Check the draft.** Open `PILOT.md` in a text editor. Read it aloud and time each
 scene. Try the steps with a camera. Can a beginner reproduce both photos?
@@ -158,10 +166,10 @@ Wait for my approval.
 
 ## Continue in another session
 
-Open the same working folder. Adapt the paths below to your project.
-With a text-only assistant, paste the relevant
-notes and drafts after removing private details. A new chat may have no
-access to earlier messages.
+Open the same working folder. Start with the restart prompt in your own handoff.
+If it is missing, adapt the paths below to your project. With a text-only
+assistant, paste the relevant notes and drafts after removing private details. A
+new chat may have no access to earlier messages.
 
 ```text
 Continue in English. Read AGENTS.md, docs/PROJECT_PLAN.md,

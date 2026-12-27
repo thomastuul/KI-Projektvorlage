@@ -1,5 +1,7 @@
 # Prüfauftrag
 
+Nur die aktuellen Änderungen beurteilen.
+
 ```text
 Bewerte die aktuellen Änderungen, ohne Dateien zu bearbeiten. Suche nach
 belegbaren Fällen, in denen Zusagen zum Verhalten verletzt, Daten gefährdet,

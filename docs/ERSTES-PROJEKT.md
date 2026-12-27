@@ -111,9 +111,11 @@ leere Liste. Lass die Anleitung aktualisieren.
 Schließe den Browser-Tab. Kopiere den Projektordner in einen neuen, datierten
 Sicherungsordner außerhalb des Projekts. Prüfe, ob sich die gesicherte Seite
 öffnen lässt. Die Kopie sichert das Programm, die flüchtigen Einträge gehen beim
-Neuladen verloren. Gib keine privaten Projektdateien weiter. Wenn du Git nutzt,
-kannst du stattdessen einen lokalen
-[Commit](GLOSSAR.md#änderungen-gemeinsam-bearbeiten) beauftragen.
+Neuladen verloren. Gib keine privaten Projektdateien weiter. Mit einem lokalen
+[Commit](GLOSSAR.md#änderungen-gemeinsam-bearbeiten) kannst du frühere Fassungen
+der eingecheckten Dateien wiederherstellen. Geht der Ordner samt Git-Verzeichnis
+verloren, gehen auch rein lokale Commits verloren. Bewahre die geprüfte Kopie
+auf einem zweiten Datenträger auf.
 
 ## 10. Arbeite später weiter
 

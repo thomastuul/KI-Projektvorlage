@@ -1,5 +1,8 @@
 # Auftrag zur Fehleranalyse
 
+Die KI prüft nur lesend. Beispiel für deine Angaben – Nach dem zweiten Eintrag
+fehlt dessen Betrag in der Summe.
+
 ```text
 Beobachtetes Problem: […]
 Erwarteter Nutzerablauf: […]

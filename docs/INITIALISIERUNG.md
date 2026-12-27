@@ -7,6 +7,21 @@ Gespräch. Ein vorhandenes Projekt beginnt mit der
 [Bestandsaufnahme](../prompts/uebernahme.md). Respektiere dort die gewählten
 Teile und die vorhandene Ordnung.
 
+## Reihenfolge für eine vollständige Kopie
+
+| Schritt                 | Voraussetzung für den nächsten Schritt     |
+| ----------------------- | ------------------------------------------ |
+| Bestand lesen           | Ordner, eigene Inhalte und Zugriff geklärt |
+| Umfang vorstellen       | Änderungen ausdrücklich bestätigt          |
+| Kopie einrichten        | Plan, Übergabe und Profildateien vorhanden |
+| Vorprüfung              | Nachweise für die Freigabe liegen vor      |
+| Freigabe einholen       | Entfernung von `.template-state` bestätigt |
+| Datei entfernen         | Abschlussprüfungen jetzt ausführen         |
+| Einrichtung abschließen | Prüfungen für das Profil erfolgreich       |
+
+Fehlt eine Voraussetzung, benenne sie und halte den betroffenen Schritt an. Die
+Einrichtung kann mit ausstehender fachlicher Abnahme abgeschlossen sein.
+
 ## 1. Vorlage
 
 Öffne eine eigene Kopie. Prüfe zuerst lesend den Ordner, die verfügbaren
@@ -117,6 +132,21 @@ Lass `.local-only`, `scripts/project-check.sh` und `docs/PRUEFNACHWEIS.md`
 weg. Ein vorhandenes Prüfverfahren darf dabei nicht verloren gehen.
 Das Architekturmuster bleibt ungenutzt. Es sind keine Skripte erforderlich.
 
+**Wenn du die Dateien selbst verwaltest**, prüfe nach den gemeinsamen Schritten
+in deiner Arbeitskopie Folgendes.
+
+- [ ] Blende im Dateimanager versteckte Dateien und Dateiendungen ein. Neben
+      `README.md` siehst du während der Einrichtung `.template-state`.
+- [ ] Verschiebe die mitgelieferte `.github/workflows/ci.yml` nach
+      `docs/ci.yml.example`. Bei einem belegten Ziel oder eigenen Workflows
+      halte an und kläre den Konflikt. Im Workflowordner bleibt keine aktive
+      YAML-Datei.
+- [ ] Erstelle neben `README.md` eine leere Datei namens `.basisprojekt`.
+      Kontrolliere in den Dateieigenschaften den vollständigen Namen. Eine
+      angehängte Endung wie `.txt` verhindert die Erkennung.
+- [ ] Fehlt eine erwartete Datei, prüfe zuerst, was bereits erledigt wurde. Bei
+      widersprüchlichen Dateien halte an und lass den Stand prüfen.
+
 Öffne README, Plan und Übergabe. Folge ihren Verweisen und prüfe mit einem
 neuen Chat oder selbst, ob der nächste Schritt ohne das erste Gespräch klar
 ist. Vergleiche die Antwort mit dem Plan. Eine noch ausstehende fachliche
@@ -125,26 +155,35 @@ Weiter zum [Abschluss](#3-abschluss).
 
 #### Mit Projektprüfungen
 
-1. Dokumentiere Aufbau, Datenflüsse und Schnittstellen in `docs/ARCHITECTURE.md`.
-   Kläre offene Werkzeugentscheidungen, die sinnvolle Tests verhindern.
-   Bewahre bis dahin `.template-state`.
-2. **Lokal** gilt die oben beschriebene Verschiebung. Lege `.local-only`
-   ohne `.basisprojekt` an. Für andere Plattformen kannst du mit diesen lokalen
+1. Dokumentiere Aufbau, Datenflüsse und Schnittstellen in
+   `docs/ARCHITECTURE.md`. Kläre offene Werkzeugentscheidungen, die sinnvolle
+   Tests verhindern. Bewahre bis dahin `.template-state`.
+2. **Lokal** gilt die oben beschriebene Verschiebung. Lege `.local-only` ohne
+   `.basisprojekt` an. Für andere Plattformen kannst du mit diesen lokalen
    Prüfungen beginnen. Gehe direkt zu Schritt 4.
-3. **GitHub** verwendet die aktive Workflowdatei ohne beide lokalen Marker.
-   Git und Ruby mit YAML-Unterstützung sind lokal und im Runner erforderlich.
-   Behalte die Ereignisse push und pull_request und den verpflichtenden Job
-   verify. Behalte genau einen Checkout mit vollständiger Historie
-   (fetch-depth 0) vor der Prüfung. Lasse ref, repository, path und
-   sparse-checkout ungesetzt. Behalte den Aufruf von `bash scripts/ci-diff.sh`
-   mit PR_BASE und PUSH_BEFORE zwischen Checkout und Verify. Ersetze den
-   Verify-Befehl durch `./scripts/check.sh` in einem eigenen unbedingten
-   run-Schritt ohne Fehlertoleranz. Verwende ungefilterte Ereignisse, keine
-   run-Defaults und weder abweichendes Arbeitsverzeichnis noch eigene Shell
-   außer bash. Prüfe Warnungen zu Checkout, Rechten und Zeitlimit und
-   dokumentiere begründete Ausnahmen im Projektplan. Der Parser unterstützt
-   direkte Aufrufe, keine Wrapper. Die statische Prüfung ersetzt keinen
-   erfolgreichen CI-Lauf.
+3. **GitHub** verwendet die aktive Workflowdatei ohne beide lokalen Marker. Git
+   und Ruby mit YAML-Unterstützung sind lokal und im Runner erforderlich. Ändere
+   in `.github/workflows/ci.yml` im Schritt `Verify` die Zeile
+   `run: ./scripts/check.sh --template` zu `run: ./scripts/check.sh`.
+
+   Prüfe anschließend die folgenden Bedingungen auch bei eigenen Anpassungen.
+
+   - Behalte ungefilterte Ereignisse `push` und `pull_request` und den
+     verpflichtenden Job `verify`.
+   - Im Job `verify` muss vor der Prüfung genau ein Checkout mit vollständiger
+     Historie stehen (`fetch-depth: 0`). Lass `ref`, `repository`, `path` und
+     `sparse-checkout` ungesetzt.
+   - Behalte zwischen Checkout und Verify den Aufruf `bash scripts/ci-diff.sh`
+     mit `PR_BASE` und `PUSH_BEFORE`.
+   - Verwende für Verify einen eigenen unbedingten run-Schritt ohne
+     Fehlertoleranz. Der Parser erkennt direkte Aufrufe ohne Wrapper. Vermeide
+     run-Defaults, abweichende Arbeitsverzeichnisse und eigene Shells außer
+     Bash.
+   - Prüfe Warnungen zu Checkout, Rechten und Zeitlimit. Dokumentiere begründete
+     Ausnahmen im Projektplan. Melde die CI erst als erfolgreich, wenn der
+     tatsächliche Lauf für die betreffende Fassung erfolgreich war. Ohne
+     freigegebenen Lauf bleibt dieser Nachweis offen.
+
 4. Richte eine ausführbare Bash-Datei `scripts/project-check.sh` mit echten
    Prüfungen ein. Verwende `set -euo pipefail` und reiche Fehler weiter. Die
    Projektprüfung startet das Skript mit Bash, errexit und pipefail. Teste es
@@ -175,10 +214,23 @@ Weiter zum [Abschluss](#3-abschluss).
 
 ## 3. Abschluss
 
-Zeige die Ergebnisse der Einrichtung und offene Punkte. Hol die gesonderte
-Freigabe zum Entfernen von `.template-state` ein. Entferne die Datei erst,
-wenn die gemeinsamen Schritte und die Prüfung des gewählten Profils erfolgt
-sind. Eine genehmigte Einrichtung ist keine Abnahme späterer Arbeitsergebnisse.
+**Vor der Freigabe** zeige Plan, erste Übergabe, geprüfte Verweise und offene
+Punkte. Prüfe je nach Profil zusätzlich die folgenden Nachweise.
+
+- **Basisprojekt** – Der nächste Schritt ist aus den Dateien nachvollziehbar.
+  Der Versuch und offene Abnahmen stehen in der Übergabe.
+- **Mit Projektprüfungen** – Zeige den erfolgreichen Normalfall, die am
+  vorgesehenen Fehler gescheiterte Gegenprobe und den Prüfnachweis.
+  `./scripts/doctor.sh` darf nur noch `.template-state` als offen melden. Dafür
+  ist Code 1 zu erwarten. Der Gesamtaufruf `./scripts/check.sh` endet in dieser
+  Phase mit Code 2.
+
+**Freigabe** – Hol die gesonderte Freigabe zum Entfernen von `.template-state`
+ein. Entferne die Datei erst, wenn die gemeinsamen Schritte und die Prüfung des
+gewählten Profils erfolgt sind. Eine genehmigte Einrichtung ist keine Abnahme
+späterer Arbeitsergebnisse.
+
+**Nach dem Entfernen** prüfe die eingerichtete Kopie erneut.
 
 - **Basisprojekt** – Prüfe die Unterlagen und den Wiedereinstieg wie oben
   beschrieben. Wenn die Werkzeuge vorhanden sind, kannst du zusätzlich

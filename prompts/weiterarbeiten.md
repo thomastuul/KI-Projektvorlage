@@ -1,10 +1,11 @@
 # Die Arbeit fortsetzen
 
 Beginne mit dem Startauftrag in deiner Übergabe. In der vollständigen
-Vorlagenkopie findest du ihn [hier](../docs/UEBERGABE.md). Bei übernommenen
-Projekten nutze die vereinbarten Bestandsdateien.
-Ohne Dateizugriff füge deinen bereinigten Stand ein. Wähle anschließend
-einen passenden Auftrag. Ersetze die Platzhalter durch dein Vorhaben.
+Vorlagenkopie findest du ihn
+[unter „Neuer Chat“](../docs/UEBERGABE.md#neuer-chat). Bei übernommenen
+Projekten nutze die vereinbarten Bestandsdateien. Ohne Dateizugriff füge deinen
+bereinigten Stand ein. Wähle anschließend einen passenden Auftrag. Ersetze die
+Platzhalter durch dein Vorhaben.
 
 ## Die nächste Etappe
 

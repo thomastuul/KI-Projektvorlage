@@ -102,13 +102,15 @@ Wenn der Vorschlag passt, gib genau diesen Umfang frei. Zum Beispiel
 erste Übung. Halte den Stand fest. Installiere und veröffentliche nichts.“
 Das restliche Buch bleibt offen.
 
-**Einrichtung abschließen** – Bei einer vollständigen Kopie kennzeichnet
-die versteckte Datei `.template-state` eine noch offene Einrichtung. Lass
-dir den Plan, die erste Übergabe und die Prüfergebnisse zeigen. Kannst du
-den nächsten Schritt allein aus den Dateien erkennen? Erst wenn das klappt
-und die [Prüfungen zum gewählten Projekt](docs/INITIALISIERUNG.md#3-abschluss)
-passen, gib das Entfernen von `.template-state` gesondert frei.
-Prüfe danach den Stand erneut. Die Abnahme deiner Übung folgt getrennt.
+**Einrichtung abschließen** – Bei einer vollständigen Kopie kennzeichnet die
+versteckte Datei `.template-state` eine noch offene Einrichtung. Lass dir den
+Plan, die erste Übergabe und die Prüfergebnisse zeigen. Kannst du den nächsten
+Schritt allein aus den Dateien erkennen? Erst wenn das klappt und die
+[Prüfungen zum gewählten Projekt](docs/INITIALISIERUNG.md#3-abschluss) passen,
+gib das Entfernen von `.template-state` gesondert frei. Prüfe danach den Stand
+erneut. Wenn du die Dateien selbst verwaltest, nutze die
+[Checkliste für den Dateimanager](docs/INITIALISIERUNG.md#basisprojekt). Die
+Abnahme deiner Übung folgt getrennt.
 
 ## 5. Nutze das Ergebnis
 

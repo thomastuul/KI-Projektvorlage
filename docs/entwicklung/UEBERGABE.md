@@ -1,5 +1,13 @@
 # Übergabe zur Vorlagenpflege
 
+## Anleitungen für Mensch und KI
+
+Die Einstiegstabelle in AGENTS.md führt zur passenden Anleitung. Für die
+Einrichtung gilt die Reihenfolge in docs/INITIALISIERUNG.md. Prüfe beim nächsten
+Praxistest auch die manuelle Einrichtung und ob ein Assistent ohne automatische
+Skill-Erkennung die verlinkte Anleitung findet. Für Projektseite, Filmablauf und
+Reichweitenmessung ergibt sich aus diesen Textänderungen kein neuer Ablauf.
+
 ## Wiederaufnahme der Vorlagenpflege
 
 - Stand: Die Übergabe trennt den fachlichen Kontext von veränderlichen

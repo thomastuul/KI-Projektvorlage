@@ -31,6 +31,21 @@ gelten die Pflegenotizen unter „Projektstand und Chatwechsel“.
   Vor Schreibfreigabe bleibt der Stand im Chat. Unterscheide
   [Abschluss](prompts/abschluss.md), Weiterführung, Sicherung und Veröffentlichung.
 
+### Welche Anleitung gilt zuerst?
+
+| Anliegen         | Einstieg                                 |
+| ---------------- | ---------------------------------------- |
+| Ziel unklar      | `prompts/einsteiger.md`                  |
+| Neues Projekt    | `prompts/gefuehrte-initialisierung.md`   |
+| Übernahme        | `prompts/uebernahme.md`                  |
+| Fortsetzung      | Startauftrag der vereinbarten Übergabe   |
+| Fehleranalyse    | `skills/fehleranalyse/SKILL.md`          |
+| Änderungsprüfung | `skills/aenderungspruefung/SKILL.md`     |
+| Vorlagenpflege   | Abschnitt „Projektstand und Chatwechsel“ |
+
+Bei einer Fortsetzung prüfe zuerst den Stand. Wähle anschließend für den
+aktuellen Auftrag den passenden Ablauf. Ein Verweis erteilt keine Freigabe.
+
 ## Orientierung bei Software
 
 - Anwendungscode: `src/` oder die dokumentierte, sprachübliche Alternative

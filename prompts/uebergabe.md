@@ -17,6 +17,7 @@ Lass vertrauliche Angaben weg. Ändere keine Dateien.
 ## Ausführlich im eigenen Projekt
 
 ```text
+Beachte die geltenden Projektregeln zur Wiederaufnahme, soweit verfügbar.
 Aktualisiere die vereinbarte Übergabe für den nächsten Chat. In einer
 vollständigen Vorlagenkopie ist das docs/UEBERGABE.md. Bei einer Übernahme
 nutze den vorhandenen Arbeitsstand und die vereinbarten Pfade. Erzeuge
@@ -39,4 +40,4 @@ Veröffentliche nichts. Falls du nicht schreiben kannst, gib den bereinigten
 Text hier aus und sage, dass er ungespeichert ist.
 ```
 
-[So beginnt der nächste Chat](../docs/UEBERGABE.md)
+[Startauftrag im Übergabemuster](../docs/UEBERGABE.md#neuer-chat)
