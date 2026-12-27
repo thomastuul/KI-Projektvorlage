@@ -33,6 +33,19 @@ hängt von den tatsächlich verwendeten Werkzeugen und Diensten ab.
 - **Relevant, wenn:** Das Projekt Bibliotheken, Frameworks oder Werkzeuge nutzt,
   deren aktuelle Dokumentation während der Implementierung geprüft werden muss.
 
+## Serena
+
+- **Zweck:** Gibt Entwicklungsassistenten Zugriff auf Quellcodesymbole wie
+  Funktionen, Klassen und ihre Referenzen.
+- **Hilft bei:** Dem Auffinden von Definitionen und Aufrufstellen, dem gezielten
+  Bearbeiten von Funktionen und dem Umbenennen von Symbolen.
+- **Relevant, wenn:** Ein Projekt viele zusammenhängende Quelldateien hat und
+  Serena die eingesetzte Sprache unterstützt. Für die KI-Projektvorlage ist
+  Serena optional. Die Einrichtung und die Projektprüfungen benötigen den
+  Server nicht.
+
+[Serena-Dokumentation](https://oraios.github.io/serena/01-about/025_features.html)
+
 ## Playwright MCP
 
 - **Zweck:** Ermöglicht die strukturierte Steuerung und Untersuchung eines
