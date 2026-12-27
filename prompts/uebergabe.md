@@ -40,4 +40,4 @@ Veröffentliche nichts. Falls du nicht schreiben kannst, gib den bereinigten
 Text hier aus und sage, dass er ungespeichert ist.
 ```
 
-[Startauftrag im Übergabemuster](../docs/UEBERGABE.md#neuer-chat)
+[Startauftrag in der Übergabe](../docs/UEBERGABE.md)

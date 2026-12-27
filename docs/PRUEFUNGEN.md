@@ -83,7 +83,9 @@ Starte die Befehle im Hauptverzeichnis deiner Kopie.
   und einfache lokale Dateilinks. Das ist bei reinen Textänderungen nützlich.
 - `./scripts/doctor.sh` meldet offene Schritte und führt keinen Projektcode
   aus. Bei einer frischen Vorlage sind offene Aufgaben und Code 1 normal.
-- `./scripts/check.sh` bricht bei vorhandener `.template-state` mit Code 2 ab.
+- `./scripts/check.sh` bricht bei vorhandener `.template-state` mit Code 2 ab,
+  sofern alle vorherigen Prüfungen erfolgreich waren. Vergleiche vor der
+  [Freigabe](INITIALISIERUNG.md#3-abschluss) auch die Meldung.
   Nach der Einrichtung kontrolliert es Plan, Übergabe, Verweise und gewähltes
   Profil. Im Basisprojekt endet die optionale Prüfung hier. In den technischen
   Varianten folgen Architektur, Workflow, Nachweis und die eigene Projektprüfung.

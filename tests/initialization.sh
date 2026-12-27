@@ -18,7 +18,17 @@ echo "Negativ: Neu Code 0" >> docs/PRUEFNACHWEIS.md
 expect 2 ./scripts/check.sh
 sed -i '$d' docs/PRUEFNACHWEIS.md
 touch .template-state
-expect 2 ./scripts/check.sh
+status=0
+output=$(./scripts/check.sh 2>&1) || status=$?
+marker_message=${output%%$'\n'*}
+[[ $status == 2 && -n $marker_message ]]
+for guide in docs/INITIALISIERUNG.md docs/English.md; do
+  content=$(<"$root/$guide")
+  [[ ${content//$'\n'/ } == *"$marker_message"* ]] || {
+    echo "$guide: Erwartete Meldung vor der Freigabe fehlt: $marker_message" >&2
+    exit 1
+  }
+done
 mv .template-state marker
 expect 0 ./scripts/check.sh
 mkdir bin
@@ -31,6 +41,7 @@ PATH="$PWD/bin" expect 1 ./scripts/doctor.sh --requirements
 mv local.saved .local-only
 git init -q -b fixture
 git config core.hooksPath /dev/null
+git config core.whitespace blank-at-eol
 git -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false commit --allow-empty -qm Start
 printf "TESTDETAIL  \n" >> README.md
 git add README.md
@@ -46,3 +57,9 @@ status=0
 output=$(PATH="$PWD/bin:$PATH" ./scripts/check.sh --secrets 2>&1) || status=$?
 [[ $status == 1 && $output != *TESTDETAIL* ]]
 [[ $(<calls) == $'git . --log-opts=--all --full-history -m --redact --exit-code 23\ndir . --redact --exit-code 23' ]]
+
+# Auch der vorgemerkte Leerraumfehler führt zu Code 2, noch vor der Markerprüfung.
+mv marker .template-state
+status=0
+output=$(./scripts/check.sh 2>&1) || status=$?
+[[ $status == 2 && $output == *"README.md"* && $output != *"$marker_message"* ]]

@@ -9,7 +9,7 @@ Kopiere den passenden Textblock in den Chat. Ersetze Platzhalter wie
 - [Am Fotobeispiel kennenlernen](../docs/examples/fotografie/README.md)
 - [Ein neues Projekt im Gespräch planen](gefuehrte-initialisierung.md)
 - [Bestand erfassen](bestand.md) oder [ein Projekt übernehmen](uebernahme.md)
-- [Zuerst den Startauftrag der eigenen Übergabe verwenden](../docs/UEBERGABE.md#neuer-chat)
+- [Zuerst den Startauftrag der eigenen Übergabe verwenden](../docs/UEBERGABE.md)
 - [Hilfe bei einem Problem](hilfe.md)
 
 ## Während der Arbeit

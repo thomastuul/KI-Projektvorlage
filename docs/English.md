@@ -86,11 +86,19 @@ Keep the originals safe. Do not install, purchase or publish anything.”
 `docs/INITIALISIERUNG.md` and explain each step in English. A basic project uses
 the hidden file `.basisprojekt` and has no active GitHub workflow. Check the
 plan, first handoff and links. Can you identify the next step from the files
-alone? If you chose automated project checks instead, review both a passing test
-and a deliberately failing test in an isolated copy. Check that the diagnostic
-lists only `.template-state` as pending. Only after the required checks pass as
-expected, give separate approval to remove `.template-state`. Check the setup
-again afterwards.
+alone?
+
+If you chose automated project checks, review the passing test and the
+deliberately failing test in an isolated copy. Run `./scripts/doctor.sh` and
+expect exit code 1 with only `.template-state` pending. Then run
+`./scripts/check.sh`. Expect exit code 2 and the message “Das Projekt ist noch
+nicht fertig eingerichtet.” (Setup is incomplete.) A Git whitespace error can
+also return 2. Resolve any unexpected errors and repeat the checks before
+proceeding.
+
+For either setup, give separate approval to remove `.template-state` only after
+the required checks produce the expected results. Check the setup again
+afterwards.
 
 **Check the draft.** Open `PILOT.md` in a text editor. Read it aloud and time each
 scene. Try the steps with a camera. Can a beginner reproduce both photos?

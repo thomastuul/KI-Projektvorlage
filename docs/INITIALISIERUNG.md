@@ -221,9 +221,14 @@ Punkte. Prüfe je nach Profil zusätzlich die folgenden Nachweise.
   Der Versuch und offene Abnahmen stehen in der Übergabe.
 - **Mit Projektprüfungen** – Zeige den erfolgreichen Normalfall, die am
   vorgesehenen Fehler gescheiterte Gegenprobe und den Prüfnachweis.
-  `./scripts/doctor.sh` darf nur noch `.template-state` als offen melden. Dafür
-  ist Code 1 zu erwarten. Der Gesamtaufruf `./scripts/check.sh` endet in dieser
-  Phase mit Code 2.
+  `./scripts/doctor.sh` muss mit Code 1 enden und darf nur noch
+  `.template-state` als offen melden. Führe anschließend `./scripts/check.sh`
+  aus. Erwarte Code 2 und die Meldung
+  „Das Projekt ist noch nicht fertig eingerichtet.“
+  Auch ein Leerraumfehler im Git-Diff kann Code 2 auslösen. Fehlt die Meldung,
+  weicht der Code ab oder tritt ein weiterer Fehler auf, behalte
+  `.template-state`. Kläre die Ursache und wiederhole die Prüfungen, bevor du
+  die Freigabe einholst.
 
 **Freigabe** – Hol die gesonderte Freigabe zum Entfernen von `.template-state`
 ein. Entferne die Datei erst, wenn die gemeinsamen Schritte und die Prüfung des
