@@ -110,8 +110,10 @@ Vorlage. Die Skripte müssen ausführbar sein.
 ./scripts/check.sh --minimal
 ```
 
-Bei vorhandener `.template-state` prüft der Befehl die Grundstruktur,
-Bash-Syntax und gegebenenfalls Git-Änderungen. Er startet keine Projekttests.
+Bei vorhandener `.template-state` prüft der Befehl die Grundstruktur und die
+Bash-Syntax. Wenn die Projektkopie ein eigenes Git-Repository hat, prüft er den
+Git-Diff der unvorgemerkten und vorgemerkten Änderungen ausschließlich auf
+Konfliktmarker und Leerraumfehler. Er startet keine Projekttests.
 Ohne Option meldet `./scripts/check.sh` bis zum Abschluss der Einrichtung
 einen Fehler. Lass die Kennzeichnung während des Versuchs bestehen.
 
