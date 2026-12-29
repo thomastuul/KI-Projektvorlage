@@ -75,6 +75,7 @@ docs/examples/minimal/test.sh
 docs/examples/sortieren.py
 docs/examples/test_examples.py
 examples/.gitkeep
+lehrvideo/aufnahme.sh
 lehrvideo/projekt-start.sh
 lehrvideo/vorlagen/DREHBUCH.md
 lehrvideo/vorlagen/PLANUNG.md

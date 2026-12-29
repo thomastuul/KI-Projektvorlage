@@ -27,7 +27,7 @@ MAINTENANCE = {'.gitattributes', 'docs/entwicklung/PROJEKTPLAN.md',
 EXECUTABLES = {'scripts/assistants.sh', 'scripts/check.sh', 'scripts/doctor.sh',
                'scripts/project-check.sh.example', 'scripts/template-check.sh',
                'docs/examples/minimal/gruss.sh', 'docs/examples/minimal/test.sh'}
-OPTIONAL_EXECUTABLES = {'lehrvideo/projekt-start.sh'}
+OPTIONAL_EXECUTABLES = {'lehrvideo/aufnahme.sh', 'lehrvideo/projekt-start.sh'}
 
 
 def load_exceptions(data):

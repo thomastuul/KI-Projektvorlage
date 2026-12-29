@@ -76,6 +76,12 @@ Die Verweise gehören zum beauftragten PR. Das Tag 2.0.0 bleibt unverändert.
 
 ## Getrennt gepflegte Projekte
 
+Der [Lehrvideo-Projektstart](../../BEDIENUNG.md) ist eine eigenständige
+Ergänzung der Vorlage. Gegenstände der Prüfung sind die neu angelegte
+Ordnerstruktur, unveränderte Bestandsprojekte und das Aufnahmeprofil. Die
+Prüfung mit einem Aufnahmekonto und echten Geräten erfolgt separat. Die
+Bedienungsanleitung verweist auf den Aufruf aus der Vorlage.
+
 Die [Projektseite](https://ki-projektvorlage.boersenfundament.de/) kann den
 bisherigen ZIP-Pfad und die Kurzfrage zum Fortsetzen behalten. Die deutsche
 und die englische FAQ erklären den Einstieg ohne Programmierkenntnisse.

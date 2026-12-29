@@ -10,6 +10,11 @@ oder Software entwickeln können. Der Projektordner hält Ziele, Entscheidungen
 und nächste Schritte über Chat- und Assistentenwechsel hinweg fest. Das
 Haushaltsbuch bleibt ein kleines ausprobierbares Beispiel.
 
+Für wiederkehrende Lehrvideos steht ein eigener
+[Projektstart](../../BEDIENUNG.md) mit Planungs- und Drehbuchvorlagen sowie
+einem wiederverwendbaren Aufnahmeprofil zur Verfügung. Die konkrete
+Einrichtung und Aufnahmeprobe erfolgen im jeweiligen Produktionsprojekt.
+
 ## Kriterium für den Chatwechsel
 
 Ein neuer Chat muss historische Nachweise vom tatsächlichen Arbeitsstand
