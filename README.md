@@ -80,6 +80,9 @@ einzeln prüfen, sichern und abschließen. [Der Projektablauf](docs/PROJEKTABLAU
 · [Erste eigene Anwendung](docs/ERSTES-PROJEKT.md) ·
 [Weitere Beispiele](docs/examples/README.md)
 
+Für wiederkehrende Lehrvideos gibt es einen
+[Projektstart mit Vorlagen](BEDIENUNG.md).
+
 ## Für erfahrene Benutzer
 
 [Schnellstart](SCHNELLSTART.md) · [Assistenten](docs/ASSISTENTEN.md) ·
