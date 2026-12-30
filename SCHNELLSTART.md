@@ -38,10 +38,12 @@ deiner Freigabe bleiben bestehen.
 
 ## Wenn die Werkzeugwahl noch unklar ist
 
-Beginne beim gewünschten Ergebnis. Für ein **Basisprojekt** reichen
-Projektplan, Übergabe und eine fachliche Prüfung. Eine komplette Kopie
-richtest du mit der [Anleitung zur Einrichtung](docs/INITIALISIERUNG.md)
-ein. Dafür brauchst du im Basisprojekt weder Bash noch Git.
+Beginne beim gewünschten Ergebnis. Für ein **Basisprojekt ohne Git** reichen
+Projektplan, Übergabe und eine fachliche Prüfung. Dafür brauchst du keine
+Skripte. Nutzt du Git, prüfe vor der Freigabe zusätzlich den
+[Push-Schutz](docs/INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern)
+mit `./scripts/doctor.sh`. Folge für eine vollständige Kopie der
+[Anleitung zur Einrichtung](docs/INITIALISIERUNG.md).
 
 Für ein Projekt **mit Projektprüfungen** vereinbart ihr zusätzlich die
 Werkzeuge, wiederholbare Tests und den Betrieb lokal oder auf GitHub.

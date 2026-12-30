@@ -140,8 +140,10 @@ Fassung. Die neue Übung geht nach der Überarbeitung wieder zur Prüfung.
   Beispiele. Sichert bei Bedarf eine kurze Zusammenfassung im Chat.
 - **Eigenes Projekt** – Vereinbart Ablage, erlaubte Arbeiten und den Umgang
   mit Originalen. Für eine ganze Vorlagenkopie folgt die KI der
-  [Einrichtung](INITIALISIERUNG.md). Ein Basisprojekt kommt ohne technische
-  Prüfwerkzeuge aus. Die Variante **mit Projektprüfungen** ergänzt wiederholbare
+  [Einrichtung](INITIALISIERUNG.md). Ein Basisprojekt ohne Git kommt ohne
+  technische Prüfwerkzeuge aus. Mit Git prüft ihr vor der Freigabe den
+  [Push-Schutz](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern) mit
+  `./scripts/doctor.sh`. Die Variante **mit Projektprüfungen** ergänzt wiederholbare
   technische Prüfungen, wenn sie zum Ergebnis passen.
 - **Bestehendes Projekt** – Nutzt die vorhandene Ordnung. Die KI stellt
   Unterschiede und Konflikte vor. Ergänzt nur ausdrücklich gewählte Teile

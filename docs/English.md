@@ -55,8 +55,8 @@ my approval before drafting it. I will save the files and run any checks.
 3. Open this folder in your assistant and send the starter prompt above.
    Ask which files it can read and what you will need to do yourself.
    The source instructions and script output are in German. Ask the assistant
-   to translate any relevant details. A basic project needs no installation,
-   Bash or Git.
+   to translate any relevant details. You can set up a basic project from
+   the ZIP without installing Bash or using Git.
 
 For a new GitHub project, choose **Use this template** and **Create a new
 repository**, then clone your own repository. If you already have a Git
@@ -91,7 +91,10 @@ Keep the originals safe. Do not install, purchase or publish anything.”
 `docs/INITIALISIERUNG.md` and explain each step in English. A basic project uses
 the hidden file `.basisprojekt` and has no active GitHub workflow. Check the
 plan, first handoff and links. Can you identify the next step from the files
-alone?
+alone? Without Git, the diagnostic script is optional. If your basic project
+uses Git, run `./scripts/doctor.sh` before approving removal of `.template-state`,
+even if you have no remote. Check the working copy, the push hook and all push
+destinations. Expect exit code 1 with only `.template-state` pending.
 
 If you chose automated project checks, review the passing test and the
 deliberately failing test in an isolated copy. Run `./scripts/doctor.sh` and

@@ -6,7 +6,10 @@
   ist und was du selbst entscheiden musst. Kannst du etwa eine beschriebene
   Übung allein nachvollziehen? Öffne die [Übergabe](UEBERGABE.md). Vergleiche
   den nächsten Schritt mit dem tatsächlichen Ergebnis. Nenne fehlende Belege.
-  Dafür brauchst du weder Terminal noch zusätzliche Software.
+  Für diese fachliche Prüfung brauchst du weder Terminal noch zusätzliche
+  Software. Verwendest du Git, prüfe vor der
+  [Freigabe](INITIALISIERUNG.md#3-abschluss) zusätzlich mit
+  `./scripts/doctor.sh` die Arbeitskopie, den Hook und die Push-Ziele.
 - **Mit Projektprüfungen** – Kombiniere diese Beurteilung mit wiederholbaren
   technischen Tests. Bei der Einrichtung gehört eine gezielte Gegenprobe dazu.
   Teste zum Beispiel, ob ein absichtlich falscher Gruß tatsächlich auffällt.
@@ -20,14 +23,15 @@
 
 `./scripts/doctor.sh --requirements` nennt die Werkzeuge für den aktuellen
 Zustand. In einer frischen Vorlage zeigt es die Voraussetzungen **für die
-Vorlagenprüfung**. Die Idee besprechen und ein Basisprojekt einrichten kannst
-du auch dann, wenn hier etwas fehlt.
+Vorlagenprüfung**. Für die Diagnose mit `./scripts/doctor.sh` brauchst du
+Bash, `dirname`, `grep` und `cat`.
 
-| Profil                               | Benötigte Werkzeuge                 |
-| ------------------------------------ | ----------------------------------- |
-| Freiwillige Diagnose im Basisprojekt | Bash, dirname, grep, cat            |
-| Lokale Projektprüfung                | Dazu cksum und eigene Prüfwerkzeuge |
-| GitHub-Projekt                       | Zusätzlich Git und Ruby mit YAML    |
+| Profil                | Voraussetzungen                                |
+| --------------------- | ---------------------------------------------- |
+| Basisprojekt ohne Git | Keine Prüfwerkzeuge nötig, Diagnose freiwillig |
+| Basisprojekt mit Git  | Diagnose vor der Freigabe erforderlich         |
+| Lokale Projektprüfung | Diagnose, cksum und eigene Prüfwerkzeuge       |
+| GitHub-Projekt        | Wie lokal, zusätzlich Git und Ruby mit YAML    |
 
 In einer Git-Arbeitskopie benötigen die lokalen Prüfungen auch ohne Remote
 Git, `sha256sum` und `sed`. Die Diagnose nennt Pfad, installierte und erwartete

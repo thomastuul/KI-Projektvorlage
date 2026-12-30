@@ -138,7 +138,12 @@ Lege im obersten Ordner die leere Datei `.basisprojekt` an. Du kannst
 versteckte Dateien im Dateimanager einblenden. Prüfe die genaue Endung.
 Lass `.local-only`, `scripts/project-check.sh` und `docs/PRUEFNACHWEIS.md`
 weg. Ein vorhandenes Prüfverfahren darf dabei nicht verloren gehen.
-Das Architekturmuster bleibt ungenutzt. Es sind keine Skripte erforderlich.
+Das Architekturmuster bleibt ungenutzt.
+
+- **Ohne Git** kannst du das Basisprojekt vollständig ohne Skripte einrichten.
+- **Mit Git** prüfst du vor der Freigabe zum Entfernen von `.template-state`
+  den [Push-Schutz](#git-push-ziel-prüfen-und-absichern) mit
+  `./scripts/doctor.sh`. Das gilt auch ohne eingerichtetes Remote.
 
 **Wenn du die Dateien selbst verwaltest**, prüfe nach den gemeinsamen Schritten
 in deiner Arbeitskopie Folgendes.
@@ -328,9 +333,11 @@ Eine Kopie an einem anderen Ort erhält keine Freigabe.
 Punkte. Prüfe je nach Profil zusätzlich die folgenden Nachweise.
 
 - **Basisprojekt** – Der nächste Schritt ist aus den Dateien nachvollziehbar.
-  Der Versuch und offene Abnahmen stehen in der Übergabe. Wenn das Projekt
-  Git verwendet, prüfe vor der Freigabe mit `./scripts/doctor.sh` auch die
-  Arbeitskopie, den Hook und alle eingerichteten Push-Ziele.
+  Der Versuch und offene Abnahmen stehen in der Übergabe. Ohne Git ist die
+  Diagnose freiwillig. Mit Git prüfe die Arbeitskopie, den Hook und alle
+  eingerichteten Push-Ziele mit `./scripts/doctor.sh`. Erst wenn die Diagnose
+  mit Code 1 endet und nur noch `.template-state` als offen meldet, kannst du
+  die Freigabe einholen.
 - **Mit Projektprüfungen** – Zeige den erfolgreichen Normalfall, die am
   vorgesehenen Fehler gescheiterte Gegenprobe und den Prüfnachweis.
   `./scripts/doctor.sh` muss mit Code 1 enden und darf nur noch
