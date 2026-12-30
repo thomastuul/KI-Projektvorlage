@@ -30,7 +30,9 @@ Repositorys. Klone anschließend dieses eigene Repository.
 
 Für eine lokale Kopie entpacke das ZIP der Vorlage in einen eigenen Ordner.
 Das ZIP enthält keine Git-Konfiguration. Richte Git nur ein, wenn du es für
-das Projekt brauchst. Verwende kein zufällig übergeordnetes Repository.
+das Projekt brauchst. Liegt die Kopie ohne eigenes Git in einem bestehenden
+Repository, verschiebe sie vor der Einrichtung aus dessen Arbeitskopie oder
+verwende ein eigenes Repository für das Projekt.
 
 Prüfe zuerst lesend den Ordner, die verfügbaren Rechte, eigene Inhalte und den
 aktuellen Stand. Prüfe bei vorhandenem Git die Arbeitskopie, den Branch und
@@ -223,8 +225,11 @@ Weiter zum [Abschluss](#3-abschluss).
 Führe in der Git-Arbeitskopie `git remote get-url --push --all origin` aus,
 wenn `origin` eingerichtet ist. Vergleiche die Adressen mit deinem bestätigten
 Projekt-Repository. Prüfe weitere Remotes genauso. `./scripts/doctor.sh` meldet
-die Originalvorlage als offenen Punkt. `./scripts/check.sh` bricht in diesem
-Fall ab. Aktiviere den Hook, um auch einen direkten `git push` abzusichern.
+die Originalvorlage als offenen Punkt und prüft bei eingerichteten Remotes,
+ob Git den Schutz im tatsächlich verwendeten Hook findet. `./scripts/check.sh`
+prüft auch die Lage der Arbeitskopie und die Push-Ziele. Solange `.template-state`
+vorhanden ist, prüft es zusätzlich den Hook. Aktiviere den Hook, um auch einen
+direkten `git push` abzusichern.
 
 Kopiere aus einer vertrauenswürdigen Vorlagenfassung `scripts/pre-push` in das
 von Git verwendete Hook-Verzeichnis. Ein gemeinsames Hook-Verzeichnis schützt
@@ -242,6 +247,21 @@ hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) &&
   fi
 ```
 
+Verwendet dein Projekt einen eigenen Shell-Hook, erhalte dessen Befehle
+und füge direkt nach der Zeile mit dem Shell-Interpreter in der wirksamen
+`pre-push`-Datei diese erste Anweisung ein.
+
+```bash
+bash ./scripts/pre-push "$@" || exit $?
+```
+
+Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
+`scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
+die eigenständige Kopie des Schutzes. Aktualisiere eine bereits installierte
+Kopie bei einem Versionswechsel aus der neuen vertrauenswürdigen Fassung.
+Führe nach Änderungen am Hook-Verzeichnis oder nach dessen Neuanlage
+`./scripts/doctor.sh` erneut aus.
+
 Der Hook prüft das tatsächliche Push-Ziel auch bei einer direkt angegebenen
 URL. Bei SSH erfasst er aus Vorsicht auch Host-Aliasse mit dem geschützten
 Repository-Pfad. Er greift bei Git-Aufrufen, die den Hook ausführen. GitHub-API
@@ -251,11 +271,13 @@ Nur für die **Pflege der Originalvorlage** registrierst du im Wurzelordner
 der autorisierten Arbeitskopie deren physischen Pfad:
 
 ```bash
-git config --local ki-vorlage.pflegearbeitskopie "$(pwd -P)"
+bash scripts/pre-push --register-maintenance
 ```
 
-Eine an einen anderen Ort kopierte Arbeitskopie übernimmt dadurch keine
-Push-Freigabe. Verwende den Eintrag ausschließlich für die Vorlagenpflege.
+Registriere verknüpfte Pflege-Worktrees bei Bedarf einzeln. Ihre Freigaben
+gelten parallel und sind an den jeweiligen physischen Pfad gebunden. Führe
+Pflege-Pushes im Stammordner des registrierten Worktrees aus. Bei einer Kopie
+an einen anderen Ort gilt die Freigabe am ursprünglichen Pfad.
 
 ## 3. Abschluss
 
@@ -263,7 +285,9 @@ Push-Freigabe. Verwende den Eintrag ausschließlich für die Vorlagenpflege.
 Punkte. Prüfe je nach Profil zusätzlich die folgenden Nachweise.
 
 - **Basisprojekt** – Der nächste Schritt ist aus den Dateien nachvollziehbar.
-  Der Versuch und offene Abnahmen stehen in der Übergabe.
+  Der Versuch und offene Abnahmen stehen in der Übergabe. Wenn das Projekt
+  Git verwendet, prüfe vor der Freigabe mit `./scripts/doctor.sh` auch die
+  Arbeitskopie und bei eingerichteten Remotes die Push-Ziele sowie den Hook.
 - **Mit Projektprüfungen** – Zeige den erfolgreichen Normalfall, die am
   vorgesehenen Fehler gescheiterte Gegenprobe und den Prüfnachweis.
   `./scripts/doctor.sh` muss mit Code 1 enden und darf nur noch

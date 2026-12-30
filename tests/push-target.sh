@@ -5,6 +5,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 export GIT_CONFIG_GLOBAL="$project/git-config" GIT_CONFIG_NOSYSTEM=1
+export GIT_ALLOW_PROTOCOL=ssh:file
 mkdir hooks
 install -m 755 scripts/pre-push hooks/pre-push
 git config --global core.hooksPath "$project/hooks"
@@ -16,26 +17,32 @@ git -c user.name=Test -c user.email=test@example.invalid -c commit.gpgsign=false
 
 # Eine GitHub-Adresse verwenden, aber den SSH-Transport lokal enden lassen.
 export TEMPLATE_TEST_REMOTE="$project/template.git"
-export GIT_SSH_VARIANT=ssh GIT_SSH="$project/local-ssh"
-cat > "$GIT_SSH" <<'SSH'
+export GIT_SSH_VARIANT=ssh GIT_SSH_COMMAND="$project/local-ssh"
+cat > "$GIT_SSH_COMMAND" <<'SSH'
 #!/usr/bin/env bash
 set -euo pipefail
 [[ ${!#} == 'git-receive-pack '* ]]
 exec git-receive-pack "$TEMPLATE_TEST_REMOTE"
 SSH
-chmod +x "$GIT_SSH"
+chmod +x "$GIT_SSH_COMMAND"
 
 template_url=git@github.com:thomastuul/KI-Projektvorlage.git
 git remote add origin "$project/own-project.git"
 git remote set-url --add --push origin "$project/own-project.git"
 git remote set-url --add --push origin "$template_url"
 
-assert_blocked() {
+assert_rejected() {
+  local message=$1
+  shift
   local output
-  if output=$("$@" 2>&1) || [[ $output != *'Push-Ziel ist die KI-Projektvorlage.'* ]]; then
+  if output=$("$@" 2>&1) || [[ $output != *"$message"* ]]; then
     printf 'Sperre fehlt bei %s\n%s\n' "$*" "$output" >&2
     exit 1
   fi
+}
+
+assert_blocked() {
+  assert_rejected 'Push-Ziel ist die KI-Projektvorlage.' "$@"
 }
 
 assert_blocked ./scripts/doctor.sh
@@ -54,18 +61,55 @@ hooks/pre-push origin 'https://github.com/thomastuul/anderes-projekt.git'
 
 git remote remove pflege
 git config --unset-all remote.origin.pushurl
+touch .local-only
+git config --local core.hooksPath project-hooks
+mkdir project-hooks
+assert_rejected 'Im wirksamen pre-push-Hook fehlt der Push-Schutz.' ./scripts/doctor.sh
+printf '#!/bin/sh\nexit 0\n' > project-hooks/pre-push
+chmod +x project-hooks/pre-push
+assert_rejected 'Im wirksamen pre-push-Hook fehlt der Push-Schutz.' ./scripts/doctor.sh
+touch .template-state
+assert_rejected 'Im wirksamen pre-push-Hook fehlt der Push-Schutz.' ./scripts/check.sh
+mv .template-state marker-erledigt
+cat > project-hooks/pre-push <<'HOOK'
+#!/bin/sh
+bash ./scripts/pre-push "$@" || exit $?
+cat > vorhandener-hook.log
+HOOK
+./scripts/doctor.sh >/dev/null
+assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+[[ ! -e vorhandener-hook.log ]]
 git push -q origin HEAD:refs/heads/eigenes-projekt
 [[ $(git --git-dir=own-project.git rev-parse refs/heads/eigenes-projekt) == "$(git rev-parse HEAD)" ]]
+grep -Fq 'refs/heads/eigenes-projekt' vorhandener-hook.log
+git config --local --unset core.hooksPath
 
-# Die Freigabe gehört nur dem registrierten Pfad, auch bei einer Kopie von .git.
-git config --local ki-vorlage.pflegearbeitskopie "$(pwd -P)"
+# Die Freigabe gehört nur dem registrierten Worktree und dessen Pfad.
 git remote set-url origin "$template_url"
+git config --local ki-vorlage.pflegearbeitskopie "$(pwd -P)"
 scripts/pre-push --check-remotes
 git push -q origin HEAD:refs/heads/vorlagenpflege
 [[ $(git --git-dir=template.git rev-parse refs/heads/vorlagenpflege) == "$(git rev-parse HEAD)" ]]
+git config --local --unset ki-vorlage.pflegearbeitskopie
+scripts/pre-push --register-maintenance
+git worktree add -qb nebenarbeit "$project/nebenarbeit"
+assert_blocked git -C nebenarbeit push origin HEAD:refs/heads/abgelehnt
+(cd nebenarbeit && "$project/scripts/pre-push" --register-maintenance)
+git -C nebenarbeit push -q origin HEAD:refs/heads/nebenarbeit
+git push -q origin HEAD:refs/heads/hauptarbeit
+[[ $(git --git-dir=template.git rev-parse refs/heads/nebenarbeit) == "$(git -C nebenarbeit rev-parse HEAD)" ]]
+[[ $(git --git-dir=template.git rev-parse refs/heads/hauptarbeit) == "$(git rev-parse HEAD)" ]]
+
+# Ein ZIP-Projekt unter der freigegebenen Vorlage darf deren Git nicht übernehmen.
+mkdir zip-projekt
+cp -a .local-only README.md AGENTS.md docs scripts prompts zip-projekt/
+assert_rejected 'Der Projektordner liegt in einem übergeordneten Git-Repository.' zip-projekt/scripts/doctor.sh
+assert_rejected 'Der Projektordner liegt in einem übergeordneten Git-Repository.' zip-projekt/scripts/check.sh
+assert_blocked git -C zip-projekt push origin HEAD:refs/heads/abgelehnt
+
 mkdir kopie
 cp -a .git kopie/
 assert_blocked git -C kopie push origin HEAD:refs/heads/abgelehnt
 [[ -z $(git --git-dir=template.git for-each-ref refs/heads/abgelehnt) ]]
 
-echo "Push-Schutz für Projektkopie, eigenes Projekt und Pflege-Arbeitskopie geprüft."
+echo "Push-Schutz für wirksame Hooks, verschachtelte Kopien und Pflege-Worktrees geprüft."

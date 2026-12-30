@@ -115,8 +115,8 @@ project_links_ready || report_open "Fehlende lokale Linkziele in den Projektunte
 if [[ -f README.md ]] && ! readme_ready; then
   report_open "README-Statusanzeigen auf das Zielprojekt umstellen oder weglassen." "Projektbeschreibung und Statusanzeigen anpassen."
 fi
-if ! bash scripts/pre-push --check-remotes; then
-  report_open "Git-Push-Ziele prüfen und das eigene Projekt-Repository eintragen."
+if ! bash scripts/pre-push --check-setup; then
+  report_open "Git-Arbeitskopie, Push-Ziele und wirksamen Push-Hook prüfen."
 fi
 if [[ -n "$finish_task" ]]; then printf '[ ] %s\n' "$finish_task"; fi
 

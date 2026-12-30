@@ -26,34 +26,107 @@ targets_template() {
   [[ ${host%.} =~ ^((www|ssh)\.)?github\.com$ ]]
 }
 
+worktree_root() {
+  local root
+  root=$(git rev-parse --show-toplevel) || return 1
+  (cd -- "$root" && pwd -P)
+}
+
+maintenance_config() {
+  local git_dir
+  git_dir=$(git rev-parse --absolute-git-dir) || return 1
+  printf '%s/ki-vorlage-pflege.conf\n' "$git_dir"
+}
+
+register_maintenance() {
+  local root config
+  root=$(worktree_root) || return 1
+  if [[ $root != "$(pwd -P)" ]]; then
+    echo "Registriere die Pflege-Arbeitskopie in ihrem Stammordner." >&2
+    return 1
+  fi
+  config=$(maintenance_config) || return 1
+  git config --file "$config" ki-vorlage.pflegearbeitskopie "$root"
+}
+
 check_target() {
   targets_template "$1" || return 0
-  local root allowed
-  root=$(git rev-parse --show-toplevel) || return 1
-  root=$(cd -- "$root" && pwd -P) || return 1
-  allowed=$(git config --local --get ki-vorlage.pflegearbeitskopie) || allowed=
+  local root config allowed
+  root=$(worktree_root) || return 1
+  config=$(maintenance_config) || return 1
+  if [[ -e $config ]]; then
+    allowed=$(git config --file "$config" --get ki-vorlage.pflegearbeitskopie) || return 1
+  else
+    # Bereits registrierte Haupt-Arbeitskopien können ihre Freigabe weiterverwenden.
+    allowed=$(git config --local --get ki-vorlage.pflegearbeitskopie) || allowed=
+  fi
   if [[ $root == "$allowed" ]]; then
-    return 0
+    if [[ -z ${GIT_PREFIX:-} ]]; then
+      return 0
+    fi
+    echo "Push-Ziel ist die KI-Projektvorlage. Starte Pflege-Pushes im Stammordner." >&2
+    return 1
   fi
 
   echo "Push-Ziel ist die KI-Projektvorlage. Verwende das eigene Projekt-Repository." >&2
   return 1
 }
 
-if [[ $# == 2 ]]; then
-  check_target "$2"
-elif [[ $# == 1 && $1 == --check-remotes ]]; then
-  # Eine ZIP-Kopie kann in einem übergeordneten Repository liegen.
-  [[ -e .git ]] || exit 0
-  remotes=$(git remote) || exit 1
+hook_is_active() {
+  local hook shebang first_command
+  hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) || return 1
+  [[ -f $hook && -x $hook ]] || return 1
+  if cmp -s -- "${BASH_SOURCE[0]}" "$hook"; then
+    return 0
+  fi
+
+  # Einen eingebundenen Hook prüfen, ohne fremden Projektcode auszuführen.
+  { IFS= read -r shebang && IFS= read -r first_command; } < "$hook" || return 1
+  case "$shebang" in
+    '#!/bin/sh'|'#!/bin/bash'|'#!/usr/bin/env sh'|'#!/usr/bin/env bash')
+      [[ $first_command == 'bash ./scripts/pre-push "$@" || exit $?' ]]
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+check_repository() {
+  local root remotes remote urls url
+  if ! root=$(worktree_root 2>/dev/null); then
+    if [[ -e .git || -L .git ]]; then
+      echo "Die Git-Arbeitskopie des Projektordners konnte nicht geprüft werden." >&2
+      return 1
+    fi
+    return 0
+  fi
+  if [[ $root != "$(pwd -P)" ]]; then
+    echo "Der Projektordner liegt in einem übergeordneten Git-Repository. Nutze eine eigene Arbeitskopie oder einen Ordner außerhalb dieses Repositorys." >&2
+    return 1
+  fi
+
+  remotes=$(git remote) || return 1
   while IFS= read -r remote; do
     [[ -n $remote ]] || continue
-    urls=$(git remote get-url --push --all "$remote") || exit 1
+    urls=$(git remote get-url --push --all "$remote") || return 1
     while IFS= read -r url; do
-      check_target "$url" || exit 1
+      check_target "$url" || return 1
     done <<< "$urls"
   done <<< "$remotes"
+  if [[ $1 == --check-setup && -n $remotes ]] && ! hook_is_active; then
+    echo "Im wirksamen pre-push-Hook fehlt der Push-Schutz. Siehe docs/INITIALISIERUNG.md." >&2
+    return 1
+  fi
+}
+
+if [[ $# == 2 ]]; then
+  check_target "$2"
 else
-  echo "Aufruf als Git-Hook oder mit --check-remotes im Projektordner." >&2
-  exit 2
+  case "${1:-}" in
+    --check-remotes|--check-setup) check_repository "$1" ;;
+    --register-maintenance) register_maintenance ;;
+    *)
+      echo "Aufruf als Git-Hook oder mit --check-setup, --check-remotes oder --register-maintenance im Projektordner." >&2
+      exit 2
+      ;;
+  esac
 fi
