@@ -48,8 +48,8 @@ my approval before drafting it. I will save the files and run any checks.
 
 ## Start a project
 
-1. Open [the template on GitHub](https://github.com/thomastuul/KI-Projektvorlage).
-   Choose **Code → Download ZIP**. You can do this without a GitHub account.
+1. [Download stable version 2.0.1 as a ZIP file][stable-version].
+   You can do this without a GitHub account.
 2. Extract the ZIP into a **new folder**. Open it until you see `README.md`,
    `docs` and `prompts` together. Keep the ZIP as a clean copy.
 3. Open this folder in your assistant and send the starter prompt above.
@@ -57,6 +57,12 @@ my approval before drafting it. I will save the files and run any checks.
    The source instructions and script output are in German. Ask the assistant
    to translate any relevant details. You can set up a basic project from
    the ZIP without installing Bash or using Git.
+
+[Find earlier versions on GitHub][earlier-versions]. Choose **Source code (zip)**
+for the version you want.
+
+[stable-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v2.0.1.zip
+[earlier-versions]: https://github.com/thomastuul/KI-Projektvorlage/releases
 
 For a new GitHub project, choose **Use this template** and **Create a new
 repository**, then clone your own repository. If you already have a Git
@@ -252,5 +258,6 @@ Python 3 and Ruby with YAML, even in a ZIP copy without Git history.
 [video]: https://ki-projektvorlage.boersenfundament.de/?lang=en#anchor=video&utm_source=github&utm_campaign=release_2_0_0&utm_content=en_readme
 [preview]: assets/video-en.jpg
 
-The website, videos and analytics are maintained separately. The GitHub ZIP
-contains the template from the default branch.
+The website, videos and analytics are maintained separately. GitHub's
+**Code → Download ZIP** menu downloads the selected branch. The link in
+[Start a project](#start-a-project) downloads version 2.0.1.
