@@ -222,18 +222,22 @@ Weiter zum [Abschluss](#3-abschluss).
 
 ### Git-Push-Ziel prüfen und absichern
 
-Vergleiche `git remote get-url --push --all origin` und die Push-Adressen
-aller weiteren Remotes mit deinem bestätigten Projekt-Repository. Ist noch die
-Vorlage eingetragen, korrigiere zuerst das Ziel. `./scripts/doctor.sh` und
-`./scripts/check.sh` prüfen bei eingerichteten Remotes auch die lokale
-Installation. In GitHub Actions prüft der Projektcheck die Arbeitskopie und
-die Ziele ohne lokalen Hook. Eine eigenständige ZIP-Kopie braucht kein Git.
+Wenn `origin` eingerichtet ist, vergleiche `git remote get-url --push --all origin`
+mit deinem bestätigten Projekt-Repository. Prüfe weitere Remotes genauso.
+Ist noch die Vorlage eingetragen, korrigiere zuerst das Ziel.
+`./scripts/doctor.sh` und `./scripts/check.sh` prüfen den lokalen Hook
+auch in Git-Arbeitskopien ohne Remote, weil du direkt an eine URL pushen
+kannst. In GitHub Actions prüft der Projektcheck die Arbeitskopie und die
+Ziele ohne lokalen Hook. Eine eigenständige ZIP-Kopie braucht kein Git.
 
 #### Schutz aktivieren
 
 Verwende eine vertrauenswürdige Vorlagenfassung. Prüfe im Stammordner mit
-`git rev-parse --path-format=absolute --git-path hooks/pre-push`, welchen
-Hook Git verwendet. Ein gemeinsames Hook-Verzeichnis betrifft **alle**
+`git rev-parse --git-path hooks/pre-push`, welchen Hook Git verwendet.
+Ein relativer Pfad beginnt im Stammordner. Bei einem Pfad wie
+`tools/../.githooks` muss auch `tools` erreichbar bleiben. Fehlt dieser
+Ordner, halte an und prüfe die Einstellung `core.hooksPath`.
+Ein gemeinsames Hook-Verzeichnis betrifft **alle**
 Arbeitskopien, die es verwenden. Andernfalls installiere den Schutz in jeder
 Git-Arbeitskopie. Für die Installation brauchst du Bash, Git, `sha256sum`,
 `mktemp`, GNU `ln -T` und ein Dateisystem mit Hardlinks.
@@ -250,7 +254,7 @@ an. Er ersetzt keine vorhandenen Dateien oder Links. Nach einem Abbruch
 kann eine vollständige, inaktive Schutzdatei zurückbleiben. Bei einem
 erneuten Aufruf wird sie nur mit passender Prüfsumme verwendet.
 
-Bei eingerichtetem Remote muss die Diagnose den erwarteten Pfad,
+In jeder Git-Arbeitskopie muss die Diagnose den erwarteten Pfad,
 **installiert 5**, **erwartet 5** und **Integrität OK** melden. Behebe
 weitere Meldungen zum Ziel oder zur Arbeitskopie vor dem Push. Wiederhole
 die Diagnose nach jeder Änderung am Hook-Verzeichnis. Ein Update der
@@ -320,7 +324,7 @@ Punkte. Prüfe je nach Profil zusätzlich die folgenden Nachweise.
 - **Basisprojekt** – Der nächste Schritt ist aus den Dateien nachvollziehbar.
   Der Versuch und offene Abnahmen stehen in der Übergabe. Wenn das Projekt
   Git verwendet, prüfe vor der Freigabe mit `./scripts/doctor.sh` auch die
-  Arbeitskopie und bei eingerichteten Remotes die Push-Ziele sowie den Hook.
+  Arbeitskopie, den Hook und alle eingerichteten Push-Ziele.
 - **Mit Projektprüfungen** – Zeige den erfolgreichen Normalfall, die am
   vorgesehenen Fehler gescheiterte Gegenprobe und den Prüfnachweis.
   `./scripts/doctor.sh` muss mit Code 1 enden und darf nur noch

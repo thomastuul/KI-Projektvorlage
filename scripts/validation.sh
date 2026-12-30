@@ -175,7 +175,8 @@ requirements() {
     tools+=(cksum)
     if [[ ! -f .local-only ]]; then tools+=(ruby git); fi
   fi
-  if [[ " ${tools[*]} " != *" sha256sum "* ]] && [[ -n $(git remote 2>/dev/null) ]]; then
+  if [[ " ${tools[*]} " != *" sha256sum "* && ( -e .git || -L .git ) ]]; then
+    if [[ " ${tools[*]} " != *" git "* ]]; then tools+=(git); fi
     tools+=(sha256sum sed)
   fi
   for tool in "${tools[@]}"; do

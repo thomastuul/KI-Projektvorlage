@@ -21,17 +21,28 @@ push_sources_ready() {
   fi
 }
 
+# Beide Aufrufer stehen im Stammordner. --path-format=absolute würde
+# fehlende Zwischenordner vor .. verbergen, die Git beim Push durchläuft.
+push_hook_path() {
+  local hook root
+  hook=$(git rev-parse --git-path hooks/pre-push) || return 1
+  if [[ $hook != /* ]]; then
+    root=$(pwd -P) || return 1
+    hook=$root/$hook
+  fi
+  printf '%s\n' "$hook"
+}
+
 push_hook_ready() {
-  local directory hook version=unbekannt integrity=fehlerhaft
-  directory=$(git rev-parse --path-format=absolute --git-path hooks) || return 1
-  hook=$directory/pre-push
+  local hook version=unbekannt integrity=fehlerhaft
+  hook=$(push_hook_path) || return 1
   if [[ ! -e $hook && ! -L $hook ]]; then
     version=fehlt
   elif [[ -f $hook && ! -L $hook && -r $hook ]]; then
     # Nur zur Anzeige auch bei alten Fassungen. Die Kennung gibt nichts frei.
     version=$(sed -n '1,3s/^# KI-Projektvorlage pre-push: \([0-9][0-9]*\)$/\1/p;3q' "$hook") || return 1
     if [[ $version == "$push_version" && -x $hook ]] && push_matches "$hook" "$push_hook_sha" &&
-       push_matches "$directory/$push_guard_name" "$push_guard_sha"; then
+       push_matches "${hook%/*}/$push_guard_name" "$push_guard_sha"; then
       integrity=OK
     fi
   fi
@@ -73,11 +84,12 @@ check_push_repository() {
     return 1
   fi
 
-  remotes=$(git remote) || return 1
-  [[ -n $remotes ]] || return 0
+  # Auch ohne Remote kann Git direkt an eine URL pushen.
   if [[ $1 == --check-setup ]]; then
     push_hook_ready || failed=1
   fi
+  remotes=$(git remote) || return 1
+  [[ -n $remotes ]] || return "$failed"
   push_sources_ready || return 1
   # shellcheck source=scripts/push-guard.sh
   source scripts/push-guard.sh || return 1

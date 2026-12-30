@@ -13,7 +13,6 @@ git config --global core.hooksPath "$project/hooks"
 git init -q --bare own.git
 git init -q -b master
 git -c user.name=Test -c user.email=test@example.invalid commit --allow-empty -qm Start
-git remote add origin "$project/own.git"
 hook=hooks/pre-push
 guard=hooks/ki-push-guard-v5.sh
 installer=(bash scripts/install-push-hook.sh)
@@ -29,6 +28,10 @@ reject_setup() {
   done
 }
 
+# C06/E02: Auch ohne Remote sind direkte Pushes möglich.
+reject_setup "$project/$hook | installiert fehlt | erwartet 5 | Integrität fehlerhaft"
+GITHUB_ACTIONS=true ./scripts/check.sh >/dev/null
+git remote add origin "$project/own.git"
 reject_setup 'installiert fehlt | erwartet 5'
 GITHUB_ACTIONS=true ./scripts/check.sh >/dev/null
 
@@ -96,7 +99,14 @@ output=$(./scripts/doctor.sh)
 ./scripts/check.sh >/dev/null
 chmod -x "$hook"
 reject_setup 'Integrität fehlerhaft'
+git remote remove origin
+reject_setup 'installiert 5 | erwartet 5 | Integrität fehlerhaft'
 chmod +x "$hook"
+for command in ./scripts/doctor.sh ./scripts/check.sh; do
+  output=$("$command")
+  [[ $output == *"$project/$hook | installiert 5 | erwartet 5 | Integrität OK"* ]]
+done
+git remote add origin "$project/own.git"
 for mutation in '2s/: 5/: 1/' '2s/: 5/: 9/' '1c#!/bin/bash' '/^check_target /d' "\$d" '2q'; do
   sed "$mutation" scripts/pre-push > "$hook"
   reject_setup 'Integrität fehlerhaft'

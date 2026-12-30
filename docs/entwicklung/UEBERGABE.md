@@ -7,7 +7,9 @@ starten. Für Git-Arbeitskopien gilt die
 [Einrichtung und Migration](../INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
 Version 5 trennt die einzige Zielentscheidung in `scripts/push-guard.sh`
 vom Einstieg `scripts/pre-push` und der Diagnose in `scripts/push-setup.sh`.
-Lokale Prüfungen prüfen bei konfigurierten Remotes den wirksamen Hook.
+Die lokale Diagnose und der Projektcheck prüfen den wirksamen Hook auch
+ohne Remote. Installation und Diagnose verwenden den von Git gelieferten
+Pfad einschließlich aller Zwischenordner vor `..`.
 Der Projektcheck in GitHub Actions prüft nur Arbeitskopie und Ziele.
 Pflegefreigaben bleiben an den physischen Worktree und Pushes aus dessen
 Stammordner gebunden.

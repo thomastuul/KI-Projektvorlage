@@ -22,9 +22,14 @@ case "${1:-}" in
   *) echo "Aufruf ohne Option, mit --with-local oder --register-maintenance." >&2; exit 2 ;;
 esac
 
-# Nur das Verzeichnis auflösen. Auch defekte Symlinks bleiben erhalten.
-directory=$(git rev-parse --path-format=absolute --git-path hooks)
-hook=$directory/pre-push
+hook=$(push_hook_path)
+directory=${hook%/*}
+# mkdir -p darf keine fehlenden Zwischenordner vor .. neu anlegen.
+# Prüfe den Pfad bis zum letzten .. einschließlich aller Vorgänger.
+if [[ -z $directory || ( $hook == */../* && ! -d ${hook%/../*}/.. ) ]]; then
+  echo "Hook-Pfad nicht erreichbar. Prüfe core.hooksPath: $hook" >&2
+  exit 1
+fi
 guard=$directory/$push_guard_name
 if [[ -e $hook || -L $hook ]]; then
   echo "Vorhandenen pre-push-Hook erhalten. Siehe Migration in docs/INITIALISIERUNG.md." >&2

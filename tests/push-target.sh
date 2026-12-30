@@ -180,6 +180,26 @@ hooks/pre-push origin 'ssh://git@github.com/thomastuul/anderes%2Dprojekt.git'
 assert_rejected 'Push-Ziel konnte nicht geprüft werden.' hooks/pre-push origin \
   'https://github.com/thomastuul/KI%00-Projektvorlage.git'
 
+# D05: Der von Git durchlaufene Pfad muss erreichbar bleiben.
+git config --local core.hooksPath 'tools/../.githooks'
+expect 1 bash scripts/install-push-hook.sh
+[[ ! -e tools && ! -e .githooks/pre-push ]]
+mkdir tools
+bash scripts/install-push-hook.sh
+./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
+assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+mv tools verschoben
+for command in ./scripts/doctor.sh ./scripts/check.sh; do
+  assert_rejected 'tools/../.githooks/pre-push | installiert fehlt' "$command"
+done
+git config --local core.hooksPath .githooks
+git remote remove origin
+./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
+assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+git remote add origin "$project/own-project.git"
+
 # D01–D07: Migration eines individuellen Hooks an einem relativen hooksPath.
 git config --local core.hooksPath project-hooks
 mkdir project-hooks

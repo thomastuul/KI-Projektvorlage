@@ -29,8 +29,8 @@ du auch dann, wenn hier etwas fehlt.
 | Lokale Projektprüfung                | Dazu cksum und eigene Prüfwerkzeuge |
 | GitHub-Projekt                       | Zusätzlich Git und Ruby mit YAML    |
 
-Bei eingerichtetem Git-Remote benötigen die lokalen Prüfungen zusätzlich
-`sha256sum` und `sed`. Die Diagnose nennt Pfad, installierte und erwartete
+In einer Git-Arbeitskopie benötigen die lokalen Prüfungen auch ohne Remote
+Git, `sha256sum` und `sed`. Die Diagnose nennt Pfad, installierte und erwartete
 Version sowie den Integritätsstatus des [Push-Schutzes](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
 Die Vorlagenprüfung testet in getrennten Kopien. Prüfe die tatsächlich
 verwendete Installation separat mit `./scripts/doctor.sh`.
@@ -95,8 +95,8 @@ Starte die Befehle im Hauptverzeichnis deiner Kopie.
   Nach der Einrichtung kontrolliert es Plan, Übergabe, Verweise und gewähltes
   Profil. Im Basisprojekt endet die optionale Prüfung hier. In den technischen
   Varianten folgen Architektur, Workflow, Nachweis und die eigene Projektprüfung.
-  Bei Git prüft es die Arbeitskopie und die Push-Ziele. Bei einem lokalen Aufruf
-  mit eingerichtetem Remote prüft es zusätzlich den
+  Bei Git prüft es die Arbeitskopie und alle eingerichteten Push-Ziele.
+  Bei einem lokalen Aufruf prüft es auch ohne Remote den
   [wirksamen Push-Hook](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
 
 Die Linkprüfung erfasst einfache relative Markdown-Dateilinks in den
