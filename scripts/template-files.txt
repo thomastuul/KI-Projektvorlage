@@ -103,6 +103,7 @@ scripts/ci-scanner.sh
 scripts/docs-check.rb
 scripts/doctor.sh
 scripts/download-check-exceptions.json
+scripts/pre-push
 scripts/project-check.sh.example
 scripts/secrets.sh
 scripts/template-check.sh
@@ -129,5 +130,6 @@ tests/helpers.sh
 tests/initialization.sh
 tests/profiles.sh
 tests/project-check.sh
+tests/push-target.sh
 tests/secrets.sh
 tests/template-check.sh

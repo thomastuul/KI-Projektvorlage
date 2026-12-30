@@ -46,7 +46,7 @@ case "${1:-}" in
     exec ./scripts/template-check.sh
     ;;
   --minimal|--structure-only)
-    for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/validation.sh; do
+    for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/validation.sh scripts/pre-push; do
       if [[ -f "$script" ]]; then
         bash -n "$script"
       fi
@@ -75,6 +75,8 @@ case "${1:-}" in
     exit 2
     ;;
 esac
+
+bash scripts/pre-push --check-remotes
 
 if [[ $state == template || $state == preparing ]]; then
   echo "Das Projekt ist noch nicht fertig eingerichtet." >&2

@@ -88,6 +88,8 @@ einzeln prüfen, sichern und abschließen. [Der Projektablauf](docs/PROJEKTABLAU
 
 ## Checkliste zur Projekteinrichtung
 
+- [Eigene Kopie anlegen](docs/INITIALISIERUNG.md#1-vorlage). Nutze auf GitHub
+  **Use this template** oder entpacke lokal das ZIP.
 - [Projektart, Umfang und Arbeitsweise vereinbaren](docs/PROJEKTABLAUF.md).
 - [Einrichtung als Basisprojekt oder mit Projektprüfungen wählen](docs/INITIALISIERUNG.md).
 - [Ergebnis prüfen](docs/PRUEFUNGEN.md) und [Stand festhalten](docs/UEBERGABE.md).

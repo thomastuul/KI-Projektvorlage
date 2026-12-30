@@ -58,6 +58,11 @@ my approval before drafting it. I will save the files and run any checks.
    to translate any relevant details. A basic project needs no installation,
    Bash or Git.
 
+For a new GitHub project, choose **Use this template** and **Create a new
+repository**, then clone your own repository. If you already have a Git
+checkout, check its actual push destinations and set up the
+[local push guard](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
+
 ### Example conversation about a video series
 
 **You** – I want to make six photography lessons.

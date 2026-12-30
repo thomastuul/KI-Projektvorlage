@@ -1,5 +1,17 @@
 # Übergabe zur Vorlagenpflege
 
+## Git-Ziele bei Einrichtung und Pflege
+
+Für neue Projekte empfiehlt die Anleitung ein eigenes GitHub-Repository über
+**Use this template** oder eine lokale ZIP-Kopie. Die Einrichtungsprüfungen und
+der lokale Hook verwenden dieselbe Prüfung der Push-Ziele. Nur eine ausdrücklich
+registrierte Pflege-Arbeitskopie darf bei aktivem Hook an das Originalziel
+pushen. Die Vorlagenprüfung deckt Projektkopie, eigenes Remote und
+Pflege-Arbeitskopie mit lokalen Test-Remotes ab. Bei Änderungen am Hook auch seine
+installierten Kopien berücksichtigen. Beim nächsten Projektseiten-Update die
+Einstiegstexte auf diese Einrichtung abstimmen. ZIP- und Filmziele sowie
+Reichweitenmessung benötigen dafür keine technischen Änderungen.
+
 ## Anleitungen für Mensch und KI
 
 Die Einstiegstabelle in AGENTS.md führt zur passenden Anleitung. Für die

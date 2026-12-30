@@ -179,6 +179,10 @@ automatisch zu GitHub Dark. Prüfe die Lesbarkeit in beiden Ansichten.
 - Bei Git prüfe den Stand der Arbeitskopie und den Zielbranch vor Änderungen. Nutze
   einen eigenen Entwicklungsbranch und schütze Hauptbranches und fremde
   Änderungen.
+- Prüfe vor dem Push die tatsächliche Push-Adresse gegen das beauftragte
+  Repository. Kläre in einer Projektkopie ein auf die Vorlage zeigendes
+  Push-Ziel vor dem Abschluss der Einrichtung. Beachte den
+  [lokalen Push-Schutz](docs/INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
 - Nur beauftragte Pfade vormerken. Vor dem Commit vorgemerkten Diff und
   `git diff --cached --check` prüfen. Veröffentlichung und destruktive Aktionen
   erfordern einen ausdrücklichen Auftrag.

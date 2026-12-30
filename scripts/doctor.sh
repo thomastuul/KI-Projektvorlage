@@ -115,10 +115,10 @@ project_links_ready || report_open "Fehlende lokale Linkziele in den Projektunte
 if [[ -f README.md ]] && ! readme_ready; then
   report_open "README-Statusanzeigen auf das Zielprojekt umstellen oder weglassen." "Projektbeschreibung und Statusanzeigen anpassen."
 fi
-if [[ -n "$finish_task" ]]; then printf '[ ] %s\n' "$finish_task"; fi
-if [[ -e .git && ! -L .git ]] && git remote get-url origin 2>/dev/null | grep -Eiq "[:/]thomastuul/(KI-Projektvorlage|CodexVorlage)(\.git)?$"; then
-  echo "[Hinweis] Das Git-Ziel (origin) ist die Originalvorlage. Prüfe vor dem Veröffentlichen die Adresse."
+if ! bash scripts/pre-push --check-remotes; then
+  report_open "Git-Push-Ziele prüfen und das eigene Projekt-Repository eintragen."
 fi
+if [[ -n "$finish_task" ]]; then printf '[ ] %s\n' "$finish_task"; fi
 
 case $(project_state "$open_items") in
   invalid) echo "Projektstatus: Ungültig (widersprüchliche Profile)" ;;

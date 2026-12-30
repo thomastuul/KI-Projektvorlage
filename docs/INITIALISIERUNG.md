@@ -24,12 +24,18 @@ Einrichtung kann mit ausstehender fachlicher Abnahme abgeschlossen sein.
 
 ## 1. Vorlage
 
-Öffne eine eigene Kopie. Prüfe zuerst lesend den Ordner, die verfügbaren
-Rechte, eigene Inhalte und den aktuellen Stand. Eine ZIP-Kopie ohne eigenes
-Git hat keinen eigenen Branch und kein `origin`. Verwende auch kein zufällig
-übergeordnetes Repository. Kläre vor Git-Schritten, ob Versionsverwaltung
-gewünscht ist. Prüfe bei vorhandenem Git die Arbeitskopie, den Branch und die
-Adresse von `origin` lokal. Ändere das Ziel nur mit Auftrag.
+Wähle für ein neues GitHub-Projekt auf der Vorlagenseite **Use this template**
+und **Create a new repository**. Prüfe Sichtbarkeit und Name des neuen
+Repositorys. Klone anschließend dieses eigene Repository.
+
+Für eine lokale Kopie entpacke das ZIP der Vorlage in einen eigenen Ordner.
+Das ZIP enthält keine Git-Konfiguration. Richte Git nur ein, wenn du es für
+das Projekt brauchst. Verwende kein zufällig übergeordnetes Repository.
+
+Prüfe zuerst lesend den Ordner, die verfügbaren Rechte, eigene Inhalte und den
+aktuellen Stand. Prüfe bei vorhandenem Git die Arbeitskopie, den Branch und
+die [Push-Ziele](#git-push-ziel-prüfen-und-absichern). Kläre ein übernommenes
+Push-Ziel vor dem Abschluss der Einrichtung. Ändere es nur mit Auftrag.
 
 `.template-state` bedeutet, dass die Einrichtung offen ist. Vereinbare nur
 die benötigten Werkzeuge. Für ein Buch, eine Recherche oder eine Reihe von
@@ -211,6 +217,45 @@ Weiter zum [Abschluss](#3-abschluss).
 5. Führe `./scripts/doctor.sh` aus. Kläre offene Punkte bis auf die noch
    vorhandene Datei `.template-state`. Prüfe auch die Adresse des
    Zielrepositorys, bevor du veröffentlichst.
+
+### Git-Push-Ziel prüfen und absichern
+
+Führe in der Git-Arbeitskopie `git remote get-url --push --all origin` aus,
+wenn `origin` eingerichtet ist. Vergleiche die Adressen mit deinem bestätigten
+Projekt-Repository. Prüfe weitere Remotes genauso. `./scripts/doctor.sh` meldet
+die Originalvorlage als offenen Punkt. `./scripts/check.sh` bricht in diesem
+Fall ab. Aktiviere den Hook, um auch einen direkten `git push` abzusichern.
+
+Kopiere aus einer vertrauenswürdigen Vorlagenfassung `scripts/pre-push` in das
+von Git verwendete Hook-Verzeichnis. Ein gemeinsames Hook-Verzeichnis schützt
+die Arbeitskopien, die dieses Verzeichnis verwenden. Ohne gemeinsames
+Verzeichnis aktiviere den Hook in jeder Git-Arbeitskopie. Der folgende Aufruf
+installiert ihn in der aktuellen Git-Konfiguration.
+
+```bash
+hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) &&
+  if [ -e "$hook" ] || [ -L "$hook" ]; then
+    printf '%s\n' 'Vorhandenen pre-push-Hook erhalten und die Prüfungen zusammenführen.'
+  else
+    mkdir -p -- "$(dirname -- "$hook")" &&
+      install -m 755 scripts/pre-push "$hook"
+  fi
+```
+
+Der Hook prüft das tatsächliche Push-Ziel auch bei einer direkt angegebenen
+URL. Bei SSH erfasst er aus Vorsicht auch Host-Aliasse mit dem geschützten
+Repository-Pfad. Er greift bei Git-Aufrufen, die den Hook ausführen. GitHub-API
+und Weboberfläche führen lokale Hooks nicht aus.
+
+Nur für die **Pflege der Originalvorlage** registrierst du im Wurzelordner
+der autorisierten Arbeitskopie deren physischen Pfad:
+
+```bash
+git config --local ki-vorlage.pflegearbeitskopie "$(pwd -P)"
+```
+
+Eine an einen anderen Ort kopierte Arbeitskopie übernimmt dadurch keine
+Push-Freigabe. Verwende den Eintrag ausschließlich für die Vorlagenpflege.
 
 ## 3. Abschluss
 

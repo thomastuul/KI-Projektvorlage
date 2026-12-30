@@ -16,7 +16,7 @@ ruby scripts/docs-check.rb
 python3 -B tests/download-check.py
 python3 -B scripts/check-template-download.py
 
-for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh docs/examples/minimal/*.sh; do
+for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/pre-push docs/examples/minimal/*.sh; do
   if [[ ! -x "$script" ]]; then
     echo "$script ist nicht ausführbar." >&2
     exit 1
@@ -48,7 +48,7 @@ for document in docs/ARCHITECTURE.md docs/PROJECT_PLAN.md docs/UEBERGABE.md; do
 done
 workflow_ready --template
 ./docs/examples/minimal/test.sh
-for suite in tests/{assistants,ci-check,doctor,documentation,end-to-end,initialization,profiles,secrets,project-check,template-check}.sh; do
+for suite in tests/{assistants,ci-check,doctor,documentation,end-to-end,initialization,profiles,push-target,secrets,project-check,template-check}.sh; do
   bash "$suite"
 done
 
