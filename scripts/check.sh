@@ -76,14 +76,17 @@ case "${1:-}" in
     ;;
 esac
 
+push_check=--check-setup
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+  push_check=--check-remotes
+fi
+bash scripts/pre-push "$push_check"
+
 if [[ $state == template || $state == preparing ]]; then
-  bash scripts/pre-push --check-setup
   echo "Das Projekt ist noch nicht fertig eingerichtet." >&2
   echo "Öffne docs/INITIALISIERUNG.md oder starte ./scripts/doctor.sh." >&2
   exit 2
 fi
-
-bash scripts/pre-push --check-remotes
 
 documents=(docs/PROJECT_PLAN.md)
 if [[ ! -f .basisprojekt ]]; then documents+=(docs/ARCHITECTURE.md); fi

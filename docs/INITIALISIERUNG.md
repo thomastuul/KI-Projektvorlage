@@ -226,10 +226,11 @@ Führe in der Git-Arbeitskopie `git remote get-url --push --all origin` aus,
 wenn `origin` eingerichtet ist. Vergleiche die Adressen mit deinem bestätigten
 Projekt-Repository. Prüfe weitere Remotes genauso. `./scripts/doctor.sh` meldet
 die Originalvorlage als offenen Punkt und prüft bei eingerichteten Remotes,
-ob Git den Schutz im tatsächlich verwendeten Hook findet. `./scripts/check.sh`
-prüft auch die Lage der Arbeitskopie und die Push-Ziele. Solange `.template-state`
-vorhanden ist, prüft es zusätzlich den Hook. Aktiviere den Hook, um auch einen
-direkten `git push` abzusichern.
+ob Git den Schutz im tatsächlich verwendeten Hook findet. Der lokale
+`./scripts/check.sh` prüft das auch nach Abschluss der Einrichtung. In GitHub
+Actions prüft der Befehl die Lage der Arbeitskopie und die Push-Ziele. Auf dem
+Runner ist dafür kein lokaler Hook erforderlich. Aktiviere den Hook, um auch
+einen direkten `git push` abzusichern.
 
 Kopiere aus einer vertrauenswürdigen Vorlagenfassung `scripts/pre-push` in das
 von Git verwendete Hook-Verzeichnis. Ein gemeinsames Hook-Verzeichnis schützt
@@ -257,10 +258,12 @@ bash ./scripts/pre-push "$@" || exit $?
 
 Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
 `scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
-die eigenständige Kopie des Schutzes. Aktualisiere eine bereits installierte
-Kopie bei einem Versionswechsel aus der neuen vertrauenswürdigen Fassung.
-Führe nach Änderungen am Hook-Verzeichnis oder nach dessen Neuanlage
-`./scripts/doctor.sh` erneut aus.
+die eigenständige Kopie des Schutzes. Die Diagnose erkennt Fassungen mit
+derselben Schutzversion anhand der Kennung in der zweiten Zeile des Hooks.
+So kann ein gemeinsamer Hook mehrere kompatible Vorlagenstände abdecken.
+Aktualisiere eine fehlende oder inkompatible Fassung aus einer
+vertrauenswürdigen Vorlage. Führe nach Änderungen am Hook-Verzeichnis oder
+nach dessen Neuanlage `./scripts/doctor.sh` erneut aus.
 
 Der Hook prüft das tatsächliche Push-Ziel auch bei einer direkt angegebenen
 URL. Bei SSH erfasst er aus Vorsicht auch Host-Aliasse mit dem geschützten

@@ -89,6 +89,9 @@ Starte die Befehle im Hauptverzeichnis deiner Kopie.
   Nach der Einrichtung kontrolliert es Plan, Übergabe, Verweise und gewähltes
   Profil. Im Basisprojekt endet die optionale Prüfung hier. In den technischen
   Varianten folgen Architektur, Workflow, Nachweis und die eigene Projektprüfung.
+  Bei Git prüft es die Arbeitskopie und die Push-Ziele. Bei einem lokalen Aufruf
+  mit eingerichtetem Remote prüft es zusätzlich den
+  [wirksamen Push-Hook](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
 
 Die Linkprüfung erfasst einfache relative Markdown-Dateilinks in den
 Hauptdokumenten, direkt in `docs/`, in den Entscheidungen, Aufträgen und

@@ -6,6 +6,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 
 export GIT_CONFIG_GLOBAL="$project/git-config" GIT_CONFIG_NOSYSTEM=1
 export GIT_ALLOW_PROTOCOL=ssh:file
+unset GITHUB_ACTIONS
 mkdir hooks
 install -m 755 scripts/pre-push hooks/pre-push
 git config --global core.hooksPath "$project/hooks"
@@ -47,7 +48,23 @@ assert_blocked() {
 
 assert_blocked ./scripts/doctor.sh
 assert_blocked ./scripts/check.sh
+assert_blocked env GITHUB_ACTIONS=true ./scripts/check.sh
 assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+
+mkdir locales
+if command -v localedef >/dev/null &&
+   localedef -i tr_TR -f UTF-8 "$project/locales/tr_TR.UTF-8" 2>/dev/null; then
+  turkish=(env "LOCPATH=$project/locales" LC_ALL=tr_TR.UTF-8)
+  # shellcheck disable=SC2016 # Die Expansion gehört zum Bash-Prozess mit türkischem Locale.
+  [[ $("${turkish[@]}" bash -c 'printf "%s" "${1,,}"' _ I) == ı ]]
+  assert_blocked "${turkish[@]}" ./scripts/doctor.sh
+  assert_blocked "${turkish[@]}" ./scripts/check.sh
+  assert_blocked "${turkish[@]}" git push "$template_url" HEAD:refs/heads/abgelehnt
+  echo "Vorlagen-Push unter türkischem Locale blockiert."
+else
+  echo "Türkisches Locale: Testfall übersprungen (Locale-Daten fehlen)."
+fi
+
 git remote add pflege "$template_url"
 assert_blocked git push pflege HEAD:refs/heads/abgelehnt
 git config url."$template_url".pushInsteadOf short:vorlage
@@ -62,14 +79,30 @@ hooks/pre-push origin 'https://github.com/thomastuul/anderes-projekt.git'
 git remote remove pflege
 git config --unset-all remote.origin.pushurl
 touch .local-only
+
+printf '\n# Kommentar einer kompatiblen Fassung\n' >> hooks/pre-push
+./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
+assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+hook_missing='Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz.'
+printf '\nif\n' >> hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+install -m 755 scripts/pre-push hooks/pre-push
+sed -i '2s/: 1$/: 2/' hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
+install -m 755 scripts/pre-push hooks/pre-push
+
 git config --local core.hooksPath project-hooks
 mkdir project-hooks
-assert_rejected 'Im wirksamen pre-push-Hook fehlt der Push-Schutz.' ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/doctor.sh
 printf '#!/bin/sh\nexit 0\n' > project-hooks/pre-push
 chmod +x project-hooks/pre-push
-assert_rejected 'Im wirksamen pre-push-Hook fehlt der Push-Schutz.' ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
+GITHUB_ACTIONS=true ./scripts/check.sh >/dev/null
 touch .template-state
-assert_rejected 'Im wirksamen pre-push-Hook fehlt der Push-Schutz.' ./scripts/check.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
 mv .template-state marker-erledigt
 cat > project-hooks/pre-push <<'HOOK'
 #!/bin/sh

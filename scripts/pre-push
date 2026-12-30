@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
+# KI-Projektvorlage pre-push: 1
 set -euo pipefail
 
 targets_template() {
+  local LC_ALL=C
   local url=${1,,} scheme=ssh authority host path
   if [[ $url == *://* ]]; then
     scheme=${url%%://*}
@@ -73,18 +75,20 @@ check_target() {
 }
 
 hook_is_active() {
-  local hook shebang first_command
+  local hook shebang first_line
   hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) || return 1
   [[ -f $hook && -x $hook ]] || return 1
-  if cmp -s -- "${BASH_SOURCE[0]}" "$hook"; then
-    return 0
-  fi
 
-  # Einen eingebundenen Hook prüfen, ohne fremden Projektcode auszuführen.
-  { IFS= read -r shebang && IFS= read -r first_command; } < "$hook" || return 1
+  # Die Kennung gilt für alle Fassungen mit derselben Schutzschnittstelle.
+  # Einen vorhandenen Hook dabei nicht ausführen.
+  { IFS= read -r shebang && IFS= read -r first_line; } < "$hook" || return 1
+  if [[ $shebang == '#!/usr/bin/env bash' && $first_line == '# KI-Projektvorlage pre-push: 1' ]]; then
+    bash -n -- "$hook" 2>/dev/null
+    return
+  fi
   case "$shebang" in
     '#!/bin/sh'|'#!/bin/bash'|'#!/usr/bin/env sh'|'#!/usr/bin/env bash')
-      [[ $first_command == 'bash ./scripts/pre-push "$@" || exit $?' ]]
+      [[ $first_line == 'bash ./scripts/pre-push "$@" || exit $?' ]]
       ;;
     *) return 1 ;;
   esac
@@ -113,7 +117,7 @@ check_repository() {
     done <<< "$urls"
   done <<< "$remotes"
   if [[ $1 == --check-setup && -n $remotes ]] && ! hook_is_active; then
-    echo "Im wirksamen pre-push-Hook fehlt der Push-Schutz. Siehe docs/INITIALISIERUNG.md." >&2
+    echo "Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz. Siehe docs/INITIALISIERUNG.md." >&2
     return 1
   fi
 }
