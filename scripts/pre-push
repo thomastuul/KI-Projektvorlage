@@ -2,6 +2,9 @@
 # KI-Projektvorlage pre-push: 1
 set -euo pipefail
 
+# Eine beim Kopieren abgeschnittene Datei darf nicht still erfolgreich enden.
+trap 'if (( $? == 0 )); then echo "Push-Schutz unvollständig." >&2; exit 1; fi' EXIT
+
 targets_template() {
   local LC_ALL=C
   local url=${1,,} scheme=ssh authority host path
@@ -52,8 +55,17 @@ register_maintenance() {
 }
 
 check_target() {
-  targets_template "$1" || return 0
-  local root config allowed
+  local root config allowed status=127
+  if declare -F targets_template >/dev/null; then
+    status=0
+    targets_template "$1" || status=$?
+  fi
+  # Nur der reguläre Rückgabecode 1 bezeichnet ein anderes Ziel.
+  case "$status" in
+    0) ;;
+    1) return 0 ;;
+    *) echo "Push-Ziel konnte nicht geprüft werden." >&2; return 1 ;;
+  esac
   root=$(worktree_root) || return 1
   config=$(maintenance_config) || return 1
   if [[ -e $config ]]; then
@@ -74,25 +86,48 @@ check_target() {
   return 1
 }
 
+standalone_hook_ready() {
+  local hook=$1 line function_name code=""
+  local -a words
+  bash -n -- "$hook" 2>/dev/null || return 1
+  # Kommentare, Leerzeilen und Einrückung gehören nicht zur Schutzschnittstelle.
+  while read -r -a words || (( ${#words[@]} )); do
+    line=${words[*]}
+    [[ -n $line && $line != '#'* ]] || continue
+    code+=$'\n'"${line%% #*}"
+  done < "$hook"
+  for function_name in targets_template check_target worktree_root maintenance_config; do
+    [[ $code == *$'\n'"$function_name() {"* ]] || return 1
+  done
+  [[ $code == *$'\ntargets_template "$1"'* &&
+     $code == *$'\nif [[ $# == 2 ]]; then\ncheck_target "$2"\nelse\n'* ]]
+}
+
 hook_is_active() {
-  local hook shebang first_line
+  local hook shebang line=""
+  local -a words
   hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) || return 1
   [[ -f $hook && -x $hook ]] || return 1
 
   # Die Kennung gilt für alle Fassungen mit derselben Schutzschnittstelle.
   # Einen vorhandenen Hook dabei nicht ausführen.
-  { IFS= read -r shebang && IFS= read -r first_line; } < "$hook" || return 1
-  if [[ $shebang == '#!/usr/bin/env bash' && $first_line == '# KI-Projektvorlage pre-push: 1' ]]; then
-    bash -n -- "$hook" 2>/dev/null || return 1
-    # Ein vor dem Einstiegspunkt abgeschnittener Hook kann syntaktisch gültig sein.
-    local push_entry=$'\nif [[ $# == 2 ]]; then\n  check_target "$2"\nelse\n'
-    [[ $(<"$hook") == *"$push_entry"* ]]
-    return
-  fi
-  case "$shebang" in
-    '#!/bin/sh'|'#!/bin/bash'|'#!/usr/bin/env sh'|'#!/usr/bin/env bash')
-      [[ $first_line == 'bash ./scripts/pre-push "$@" || exit $?' ]]
-      ;;
+  {
+    IFS= read -r shebang || return 1
+    case "$shebang" in
+      '#!/bin/sh'|'#!/bin/bash'|'#!/usr/bin/env sh'|'#!/usr/bin/env bash') ;;
+      *) return 1 ;;
+    esac
+    while read -r -a words || (( ${#words[@]} )); do
+      line=${words[*]}
+      [[ $line == '# KI-Projektvorlage pre-push: '* ]] && break
+      [[ -z $line || $line == '#'* ]] || break
+    done
+  } < "$hook"
+  case "${line%% #*}" in
+    '# KI-Projektvorlage pre-push: 1')
+      [[ $shebang == '#!/usr/bin/env bash' ]] && standalone_hook_ready "$hook" ;;
+    'bash ./scripts/pre-push "$@" || exit $?')
+      standalone_hook_ready scripts/pre-push ;;
     *) return 1 ;;
   esac
 }
@@ -129,7 +164,10 @@ if [[ $# == 2 ]]; then
   check_target "$2"
 else
   case "${1:-}" in
-    --check-remotes|--check-setup) check_repository "$1" ;;
+    --check-remotes|--check-setup)
+      check_repository "$1"
+      echo "Push-Prüfung abgeschlossen."
+      ;;
     --register-maintenance) register_maintenance ;;
     *)
       echo "Aufruf als Git-Hook oder mit --check-setup, --check-remotes oder --register-maintenance im Projektordner." >&2
@@ -137,3 +175,4 @@ else
       ;;
   esac
 fi
+trap - EXIT

@@ -65,6 +65,15 @@ project_links_ready() {
   return "$failed"
 }
 
+push_guard_ready() {
+  local result
+  result=$(bash scripts/pre-push "$1") || return 1
+  if [[ $result != 'Push-Prüfung abgeschlossen.' ]]; then
+    echo "Push-Schutz unvollständig." >&2
+    return 1
+  fi
+}
+
 project_ready() {
   local script=scripts/project-check.sh
   local inert='^[[:space:]]*(#.*|(set([[:space:]][^;&|]*)?|(echo|printf)([[:space:]][^;&|]*)?|true|:|exit([[:space:]]+0)?)[[:space:]]*(#.*)?)?[[:space:]]*$'

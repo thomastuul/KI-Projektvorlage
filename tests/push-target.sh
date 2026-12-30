@@ -80,6 +80,8 @@ git remote remove pflege
 git config --unset-all remote.origin.pushurl
 touch .local-only
 
+sed -i '/^  check_target /i\    # Vor dem Push prüfen.\n
+  s/^  check_target /    check_target   /' hooks/pre-push
 printf '\n# Kommentar einer kompatiblen Fassung\n' >> hooks/pre-push
 ./scripts/doctor.sh >/dev/null
 ./scripts/check.sh >/dev/null
@@ -88,11 +90,18 @@ git push -q origin HEAD:refs/heads/kompatibler-hook
 [[ $(git --git-dir=own-project.git rev-parse refs/heads/kompatibler-hook) == "$(git rev-parse HEAD)" ]]
 
 hook_missing='Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz.'
+sed '/^targets_template() {$/,/^}$/d' scripts/pre-push > hooks/pre-push
+bash -n hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
+assert_rejected 'Push-Ziel konnte nicht geprüft werden.' git push "$template_url" HEAD:refs/heads/abgelehnt
+
 # Alle Funktionen und die Versionskennung bleiben erhalten, aber der Aufruf fehlt.
 sed '/^if \[\[ \$# == 2 \]\]; then$/,$d' scripts/pre-push > hooks/pre-push
 bash -n hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 assert_rejected "$hook_missing" ./scripts/check.sh
+assert_rejected 'Push-Schutz unvollständig.' git push "$template_url" HEAD:refs/heads/abgelehnt
 install -m 755 scripts/pre-push hooks/pre-push
 
 printf '\nif\n' >> hooks/pre-push
@@ -116,12 +125,31 @@ assert_rejected "$hook_missing" ./scripts/check.sh
 mv .template-state marker-erledigt
 cat > project-hooks/pre-push <<'HOOK'
 #!/bin/sh
+
+# Schutz vor den bisherigen Projektprüfungen einbinden.
 bash ./scripts/pre-push "$@" || exit $?
 cat > vorhandener-hook.log
 HOOK
 ./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
 assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
 [[ ! -e vorhandener-hook.log ]]
+
+# Die Projektprüfung muss auch bei einem stillen Abbruch mit Code 0 fehlschlagen.
+cp scripts/pre-push original-hook
+sed -e '/^trap /d' -e '/^if \[\[ \$# == 2 \]\]; then$/,$d' original-hook > scripts/pre-push
+expect 0 bash scripts/pre-push --check-setup
+assert_rejected 'Push-Schutz unvollständig.' ./scripts/doctor.sh
+assert_rejected 'Push-Schutz unvollständig.' ./scripts/check.sh
+sed '/^if \[\[ \$# == 2 \]\]; then$/,$d' original-hook > scripts/pre-push
+bash -n scripts/pre-push
+git remote set-url origin "$template_url"
+assert_rejected 'Push-Schutz unvollständig.' ./scripts/doctor.sh
+assert_rejected 'Push-Schutz unvollständig.' ./scripts/check.sh
+assert_rejected 'Push-Schutz unvollständig.' git push origin HEAD:refs/heads/abgelehnt
+[[ ! -e vorhandener-hook.log ]]
+mv original-hook scripts/pre-push
+git remote set-url origin "$project/own-project.git"
 git push -q origin HEAD:refs/heads/eigenes-projekt
 [[ $(git --git-dir=own-project.git rev-parse refs/heads/eigenes-projekt) == "$(git rev-parse HEAD)" ]]
 grep -Fq 'refs/heads/eigenes-projekt' vorhandener-hook.log

@@ -80,7 +80,7 @@ push_check=--check-setup
 if [[ ${GITHUB_ACTIONS:-} == true ]]; then
   push_check=--check-remotes
 fi
-bash scripts/pre-push "$push_check"
+push_guard_ready "$push_check"
 
 if [[ $state == template || $state == preparing ]]; then
   echo "Das Projekt ist noch nicht fertig eingerichtet." >&2
