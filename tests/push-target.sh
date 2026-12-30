@@ -23,6 +23,7 @@ cat > "$GIT_SSH_COMMAND" <<'SSH'
 #!/usr/bin/env bash
 set -euo pipefail
 [[ ${!#} == 'git-receive-pack '* ]]
+printf '%s\n' "${!#}" > "$TEMPLATE_TEST_REMOTE/transport"
 exec git-receive-pack "$TEMPLATE_TEST_REMOTE"
 SSH
 chmod +x "$GIT_SSH_COMMAND"
@@ -80,6 +81,27 @@ git remote remove pflege
 git config --unset-all remote.origin.pushurl
 touch .local-only
 
+# Git übergibt für beide URL-Schreibweisen denselben Pfad an SSH.
+ssh_url=ssh://git@github.com/thomastuul/KI-Projektvorlage.git
+assert_blocked git push "$ssh_url" HEAD:refs/heads/abgelehnt
+transport=$(<template.git/transport)
+encoded_path='%74homastuul%2f%4B%49-Projektvorlage.git'
+for encoded in 'thomastuul/KI%2DProjektvorlage.git' "$encoded_path"; do
+  git remote set-url origin "ssh://git@github.com/$encoded"
+  assert_blocked ./scripts/doctor.sh
+  assert_blocked ./scripts/check.sh
+  assert_blocked env GITHUB_ACTIONS=true ./scripts/check.sh
+  assert_blocked git push origin HEAD:refs/heads/abgelehnt
+  [[ $(<template.git/transport) == "$transport" ]]
+done
+git remote set-url origin "$project/own-project.git"
+assert_blocked hooks/pre-push origin 'https://github.com/thomastuul/Codex%56orlage.git'
+assert_blocked hooks/pre-push origin 'https://test%2Fname@github.com/thomastuul/KI-Projektvorlage.git'
+assert_blocked hooks/pre-push origin 'ssh://git@github.com%2Fthomastuul/KI-Projektvorlage.git'
+hooks/pre-push origin 'ssh://git@github.com/thomastuul/KI%252DProjektvorlage.git'
+hooks/pre-push origin 'git@github.com:thomastuul/KI%2DProjektvorlage.git'
+hooks/pre-push origin 'ssh://git@github.com/thomastuul/anderes%2Dprojekt.git'
+
 sed -i '/^  check_target /i\    # Vor dem Push prüfen.\n
   s/^  check_target /    check_target   /' hooks/pre-push
 printf '\n# Kommentar einer kompatiblen Fassung\n' >> hooks/pre-push
@@ -88,6 +110,18 @@ printf '\n# Kommentar einer kompatiblen Fassung\n' >> hooks/pre-push
 assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
 git push -q origin HEAD:refs/heads/kompatibler-hook
 [[ $(git --git-dir=own-project.git rev-parse refs/heads/kompatibler-hook) == "$(git rev-parse HEAD)" ]]
+
+sed -i '1c#!/bin/bash' hooks/pre-push
+./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
+assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+git push -q origin HEAD:refs/heads/bin-bash
+[[ $(git --git-dir=own-project.git rev-parse refs/heads/bin-bash) == "$(git rev-parse HEAD)" ]]
+
+# Ein abgelehnter Push muss auch ohne errexit mit einem Fehler enden.
+sed -i '/^set -euo pipefail$/d' hooks/pre-push
+assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+[[ -z $(git --git-dir=template.git for-each-ref) ]]
 
 hook_missing='Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz.'
 sed '/^targets_template() {$/,/^}$/d' scripts/pre-push > hooks/pre-push
@@ -107,7 +141,7 @@ install -m 755 scripts/pre-push hooks/pre-push
 printf '\nif\n' >> hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 install -m 755 scripts/pre-push hooks/pre-push
-sed -i '2s/: 1$/: 2/' hooks/pre-push
+sed -i '2s/: 2$/: 1/' hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 assert_rejected "$hook_missing" ./scripts/check.sh
 install -m 755 scripts/pre-push hooks/pre-push
@@ -128,6 +162,16 @@ cat > project-hooks/pre-push <<'HOOK'
 
 # Schutz vor den bisherigen Projektprüfungen einbinden.
 bash ./scripts/pre-push "$@" || exit $?
+HOOK
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
+
+# Exakt die dokumentierte Einbindung testen, auch mit fehlender zweiter Zeile.
+sed -i '$d' project-hooks/pre-push
+sed -n '/^ki_push=/p' "$root/docs/INITIALISIERUNG.md" >> project-hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+sed -n '/^ki_push=/{n;p;}' "$root/docs/INITIALISIERUNG.md" >> project-hooks/pre-push
+cat >> project-hooks/pre-push <<'HOOK'
 cat > vorhandener-hook.log
 HOOK
 ./scripts/doctor.sh >/dev/null
@@ -135,19 +179,33 @@ HOOK
 assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
 [[ ! -e vorhandener-hook.log ]]
 
-# Die Projektprüfung muss auch bei einem stillen Abbruch mit Code 0 fehlschlagen.
 cp scripts/pre-push original-hook
+sed '/^set -euo pipefail$/d' original-hook > scripts/pre-push
+git remote set-url origin "$template_url"
+assert_blocked ./scripts/doctor.sh
+assert_blocked ./scripts/check.sh
+assert_blocked git push origin HEAD:refs/heads/abgelehnt
+
+# Ohne Abschlussmeldung darf der Projekthook selbst bei Code 0 nicht fortfahren.
+sed -n '1,2p' original-hook > scripts/pre-push
+expect 0 bash scripts/pre-push --check-push origin "$template_url"
+assert_rejected 'Push-Schutz unvollständig.' ./scripts/doctor.sh
+assert_rejected 'Push-Schutz unvollständig.' ./scripts/check.sh
+assert_rejected 'Push-Schutz unvollständig.' git push origin HEAD:refs/heads/abgelehnt
+sed -n '1,3p' original-hook > scripts/pre-push
+assert_rejected 'Push-Schutz unvollständig.' git push origin HEAD:refs/heads/abgelehnt
 sed -e '/^trap /d' -e '/^if \[\[ \$# == 2 \]\]; then$/,$d' original-hook > scripts/pre-push
 expect 0 bash scripts/pre-push --check-setup
 assert_rejected 'Push-Schutz unvollständig.' ./scripts/doctor.sh
 assert_rejected 'Push-Schutz unvollständig.' ./scripts/check.sh
+assert_rejected 'Push-Schutz unvollständig.' git push origin HEAD:refs/heads/abgelehnt
 sed '/^if \[\[ \$# == 2 \]\]; then$/,$d' original-hook > scripts/pre-push
 bash -n scripts/pre-push
-git remote set-url origin "$template_url"
 assert_rejected 'Push-Schutz unvollständig.' ./scripts/doctor.sh
 assert_rejected 'Push-Schutz unvollständig.' ./scripts/check.sh
 assert_rejected 'Push-Schutz unvollständig.' git push origin HEAD:refs/heads/abgelehnt
 [[ ! -e vorhandener-hook.log ]]
+[[ -z $(git --git-dir=template.git for-each-ref) ]]
 mv original-hook scripts/pre-push
 git remote set-url origin "$project/own-project.git"
 git push -q origin HEAD:refs/heads/eigenes-projekt
@@ -163,6 +221,8 @@ git push -q origin HEAD:refs/heads/vorlagenpflege
 [[ $(git --git-dir=template.git rev-parse refs/heads/vorlagenpflege) == "$(git rev-parse HEAD)" ]]
 git config --local --unset ki-vorlage.pflegearbeitskopie
 scripts/pre-push --register-maintenance
+git push -q "ssh://git@github.com/$encoded_path" HEAD:refs/heads/kodierte-pflege
+[[ $(git --git-dir=template.git rev-parse refs/heads/kodierte-pflege) == "$(git rev-parse HEAD)" ]]
 git worktree add -qb nebenarbeit "$project/nebenarbeit"
 assert_blocked git -C nebenarbeit push origin HEAD:refs/heads/abgelehnt
 (cd nebenarbeit && "$project/scripts/pre-push" --register-maintenance)

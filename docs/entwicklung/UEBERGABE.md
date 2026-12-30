@@ -8,11 +8,14 @@ der lokale Hook verwenden dieselbe Prüfung der Push-Ziele. Die Einrichtung
 erkennt ein übergeordnetes Git-Repository und prüft, ob der tatsächlich
 verwendete Hook den Schutz enthält. Der laufende lokale Check prüft den Hook
 ebenfalls. GitHub Actions prüft Repository und Push-Ziele ohne Hook-Installation.
-Die URL-Erkennung verwendet die C-Locale. Diagnose und Projektprüfung prüfen
-die Funktionen und Aufrufe im gemeinsamen oder eingebundenen Schutzskript.
-Sie verlangen eine Abschlussmeldung des lokalen Skripts. Die Prüfung des
-installierten Hooks erfolgt statisch. Die Push-Tests decken auch fehlende
-Zielerkennung, abgeschnittene Skripte und Kommentare am Aufruf ab.
+Die URL-Erkennung dekodiert Prozentangaben in URLs einmal und verwendet die
+C-Locale. Für den Wechsel auf Schutzversion 2 die installierte Kopie oder
+die Einbindung nach [Anleitung](../INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern)
+aktualisieren. Diagnose und Projektprüfung prüfen den installierten Hook
+statisch. Auch der Projekthook verlangt beim Push eine Abschlussmeldung des
+eingebundenen Skripts. Lokale Push-Tests decken kodierte Ziele, fehlende
+Zielerkennung, abgeschnittene Skripte, Fehler ohne `set -e`, beide
+Bash-Interpreterpfade und Kommentare am Aufruf ab.
 Für die Vorlagenpflege gilt die Freigabe je Worktree und nur für Pushes aus
 dessen Stammordner. Die Vorlagenprüfung deckt diese Fälle mit lokalen
 Test-Remotes ab. Beim nächsten Projektseiten-Update die Einstiegstexte auf

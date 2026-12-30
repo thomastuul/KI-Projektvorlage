@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
-# KI-Projektvorlage pre-push: 1
+# KI-Projektvorlage pre-push: 2
+trap 'if (( $? == 0 )); then echo "Push-Schutz unvollständig." >&2; exit 1; fi' EXIT
 set -euo pipefail
 
-# Eine beim Kopieren abgeschnittene Datei darf nicht still erfolgreich enden.
-trap 'if (( $? == 0 )); then echo "Push-Schutz unvollständig." >&2; exit 1; fi' EXIT
+# Nur URL-Escapes und genau einmal dekodieren. Die Kurzform host:pfad
+# übergibt Git dagegen wörtlich. NUL lässt sich in Bash nicht darstellen.
+decode_url() {
+  local rest=$1 decoded="" escape byte
+  while [[ $rest =~ %[[:xdigit:]]{2} ]]; do
+    escape=${BASH_REMATCH[0]}
+    [[ $escape != %00 ]] || return 2
+    printf -v byte '%b' "\\x${escape#%}" || return 2
+    decoded+="${rest%%"$escape"*}$byte"
+    rest=${rest#*"$escape"}
+  done
+  printf '%s' "$decoded$rest"
+}
 
 targets_template() {
   local LC_ALL=C
@@ -11,8 +23,24 @@ targets_template() {
   if [[ $url == *://* ]]; then
     scheme=${url%%://*}
     url=${url#*://}
+    # Bei SSH dekodiert Git auch den Trenner vor dem Repository-Pfad.
+    case "$scheme" in
+      ssh|git+ssh|ssh+git)
+        if [[ $url == *%* ]]; then
+          url=$(decode_url "$url") || return 2
+          url=${url,,}
+        fi ;;
+    esac
     authority=${url%%/*}
     path=${url#*/}
+    # Bei HTTP darf ein kodierter Schrägstrich in den Zugangsdaten
+    # nicht den Anfang des Pfads verschieben.
+    if [[ $scheme == http || $scheme == https ]]; then
+      if [[ $path == *%* ]]; then
+        path=$(decode_url "$path") || return 2
+        path=${path,,}
+      fi
+    fi
   elif [[ $url =~ ^([^/:]+):(.*)$ ]]; then
     authority=${BASH_REMATCH[1]}
     path=${BASH_REMATCH[2]}
@@ -96,16 +124,31 @@ standalone_hook_ready() {
     [[ -n $line && $line != '#'* ]] || continue
     code+=$'\n'"${line%% #*}"
   done < "$hook"
-  for function_name in targets_template check_target worktree_root maintenance_config; do
+  for function_name in decode_url targets_template check_target worktree_root maintenance_config; do
     [[ $code == *$'\n'"$function_name() {"* ]] || return 1
   done
-  [[ $code == *$'\ntargets_template "$1"'* &&
-     $code == *$'\nif [[ $# == 2 ]]; then\ncheck_target "$2"\nelse\n'* ]]
+  [[ $code == *$'\nurl=$(decode_url "$url") || return 2\n'* &&
+     $code == *$'\ntargets_template "$1"'* &&
+     $code == *$'\ncheck_target "$3" || exit 1\necho PUSH_OK\n'* &&
+     $code == *$'\nif [[ $# == 2 ]]; then\ncheck_target "$2" || exit 1\nelse\n'* ]]
+}
+
+# Lies nur den Einstieg des installierten Hooks, ohne ihn auszuführen.
+hook_line() {
+  local line
+  local -a words
+  while read -r -a words || (( ${#words[@]} )); do
+    line=${words[*]}
+    if [[ $line == '# KI-Projektvorlage pre-push: '* || ( -n $line && $line != '#'* ) ]]; then
+      printf '%s' "${line%% #*}"
+      return 0
+    fi
+  done
+  return 1
 }
 
 hook_is_active() {
-  local hook shebang line=""
-  local -a words
+  local hook shebang line confirmation script
   hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) || return 1
   [[ -f $hook && -x $hook ]] || return 1
 
@@ -117,19 +160,20 @@ hook_is_active() {
       '#!/bin/sh'|'#!/bin/bash'|'#!/usr/bin/env sh'|'#!/usr/bin/env bash') ;;
       *) return 1 ;;
     esac
-    while read -r -a words || (( ${#words[@]} )); do
-      line=${words[*]}
-      [[ $line == '# KI-Projektvorlage pre-push: '* ]] && break
-      [[ -z $line || $line == '#'* ]] || break
-    done
+    line=$(hook_line) || return 1
+    # shellcheck disable=SC2016 # Die Anweisungen aus der Anleitung wörtlich vergleichen.
+    case "$line" in
+      '# KI-Projektvorlage pre-push: 2')
+        [[ $shebang == '#!/usr/bin/env bash' || $shebang == '#!/bin/bash' ]] || return 1
+        script=$hook ;;
+      'ki_push=$(bash ./scripts/pre-push --check-push "$@") || exit $?')
+        confirmation=$(hook_line) || return 1
+        [[ $confirmation == '[ "$ki_push" = PUSH_OK ] || { echo "Push-Schutz unvollständig." >&2; exit 1; }' ]] || return 1
+        script=scripts/pre-push ;;
+      *) return 1 ;;
+    esac
   } < "$hook"
-  case "${line%% #*}" in
-    '# KI-Projektvorlage pre-push: 1')
-      [[ $shebang == '#!/usr/bin/env bash' ]] && standalone_hook_ready "$hook" ;;
-    'bash ./scripts/pre-push "$@" || exit $?')
-      standalone_hook_ready scripts/pre-push ;;
-    *) return 1 ;;
-  esac
+  standalone_hook_ready "$script"
 }
 
 check_repository() {
@@ -161,14 +205,19 @@ check_repository() {
 }
 
 if [[ $# == 2 ]]; then
-  check_target "$2"
+  check_target "$2" || exit 1
 else
   case "${1:-}" in
+    --check-push)
+      [[ $# == 3 ]] || exit 2
+      check_target "$3" || exit 1
+      echo PUSH_OK
+      ;;
     --check-remotes|--check-setup)
-      check_repository "$1"
+      check_repository "$1" || exit 1
       echo "Push-Prüfung abgeschlossen."
       ;;
-    --register-maintenance) register_maintenance ;;
+    --register-maintenance) register_maintenance || exit 1 ;;
     *)
       echo "Aufruf als Git-Hook oder mit --check-setup, --check-remotes oder --register-maintenance im Projektordner." >&2
       exit 2

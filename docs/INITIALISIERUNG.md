@@ -248,24 +248,29 @@ hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) &&
   fi
 ```
 
-Verwendet dein Projekt einen eigenen Shell-Hook, erhalte dessen Befehle
-und füge direkt nach der Zeile mit dem Shell-Interpreter in der wirksamen
-`pre-push`-Datei diese erste Anweisung ein.
+Verwendet dein Projekt einen eigenen Shell-Hook, erhalte dessen Befehle.
+Füge in der wirksamen `pre-push`-Datei direkt nach der Zeile mit dem
+Shell-Interpreter die beiden folgenden Anweisungen ein. Falls dort noch
+der bisherige einzeilige Aufruf steht, ersetze ihn durch beide Zeilen.
 
 ```bash
-bash ./scripts/pre-push "$@" || exit $?
+ki_push=$(bash ./scripts/pre-push --check-push "$@") || exit $?
+[ "$ki_push" = PUSH_OK ] || { echo "Push-Schutz unvollständig." >&2; exit 1; }
 ```
 
 Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
 `scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
-die eigenständige Kopie des Schutzes.
+die eigenständige Kopie des Schutzes. Aktualisiere eine dort installierte
+Version 1 auf Version 2, damit auch URL-kodierte Ziele erkannt werden.
+Eine Änderung im Projektordner aktualisiert die installierte Kopie nicht.
 
 Die Diagnose prüft die Schutzversion des gemeinsamen Hooks, die Bash-Syntax
-und die benötigten Funktionen und Aufrufe. Kommentare und Einrückung am
-Prüfaufruf dürfen abweichen. Bei der Einbindung in einen Projekthook prüft
-sie auch das aufgerufene Skript. Diagnose und Projektprüfung verlangen
-eine Bestätigung, dass dieses Skript die Prüfung abgeschlossen hat.
-Fehlt die Zielerkennung, stoppt der aktualisierte Hook den Push.
+und die benötigten Funktionen und Aufrufe. Eigenständige Hooks dürfen mit
+`#!/usr/bin/env bash` oder `#!/bin/bash` beginnen. Kommentare und Einrückung
+am Prüfaufruf dürfen abweichen. Bei einem Projekthook prüft die Diagnose
+beide Anweisungen und das aufgerufene Skript. Auch beim Push verlangt der
+Projekthook die Abschlussmeldung. So stoppt er selbst dann, wenn eine
+unvollständige Skriptkopie ohne Fehlermeldung endet.
 
 Aktualisiere eine fehlende oder inkompatible Fassung aus einer
 vertrauenswürdigen Vorlage. Führe nach Änderungen am Hook-Verzeichnis oder
