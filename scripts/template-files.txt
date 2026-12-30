@@ -106,6 +106,8 @@ scripts/download-check-exceptions.json
 scripts/install-push-hook.sh
 scripts/pre-push
 scripts/project-check.sh.example
+scripts/push-guard.sh
+scripts/push-setup.sh
 scripts/secrets.sh
 scripts/template-check.sh
 scripts/template-files.txt
@@ -131,6 +133,7 @@ tests/helpers.sh
 tests/initialization.sh
 tests/profiles.sh
 tests/project-check.sh
+tests/push-install.sh
 tests/push-target.sh
 tests/secrets.sh
 tests/template-check.sh

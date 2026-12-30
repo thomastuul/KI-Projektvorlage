@@ -222,86 +222,95 @@ Weiter zum [Abschluss](#3-abschluss).
 
 ### Git-Push-Ziel prüfen und absichern
 
-Führe in der Git-Arbeitskopie `git remote get-url --push --all origin` aus,
-wenn `origin` eingerichtet ist. Vergleiche die Adressen mit deinem bestätigten
-Projekt-Repository. Prüfe weitere Remotes genauso. `./scripts/doctor.sh` meldet
-die Originalvorlage als offenen Punkt und prüft bei eingerichteten Remotes,
-ob Git den Schutz im tatsächlich verwendeten Hook findet. Der lokale
-`./scripts/check.sh` prüft das auch nach Abschluss der Einrichtung. In GitHub
-Actions prüft der Befehl die Lage der Arbeitskopie und die Push-Ziele. Auf dem
-Runner ist dafür kein lokaler Hook erforderlich. Aktiviere den Hook, um auch
-einen direkten `git push` abzusichern.
+Vergleiche `git remote get-url --push --all origin` und die Push-Adressen
+aller weiteren Remotes mit deinem bestätigten Projekt-Repository. Ist noch die
+Vorlage eingetragen, korrigiere zuerst das Ziel. `./scripts/doctor.sh` und
+`./scripts/check.sh` prüfen bei eingerichteten Remotes auch die lokale
+Installation. In GitHub Actions prüft der Projektcheck die Arbeitskopie und
+die Ziele ohne lokalen Hook. Eine eigenständige ZIP-Kopie braucht kein Git.
 
-Verwende eine vertrauenswürdige Vorlagenfassung. Ein gemeinsames
-Hook-Verzeichnis schützt alle Arbeitskopien, die es verwenden. Ohne
-gemeinsames Verzeichnis installiere den Hook in jeder Git-Arbeitskopie.
-Starte im Stammordner des Repositorys mit folgendem Aufruf.
+#### Schutz aktivieren
+
+Verwende eine vertrauenswürdige Vorlagenfassung. Prüfe im Stammordner mit
+`git rev-parse --path-format=absolute --git-path hooks/pre-push`, welchen
+Hook Git verwendet. Ein gemeinsames Hook-Verzeichnis betrifft **alle**
+Arbeitskopien, die es verwenden. Andernfalls installiere den Schutz in jeder
+Git-Arbeitskopie. Für die Installation brauchst du Bash, Git, `sha256sum`,
+`mktemp`, GNU `ln -T` und ein Dateisystem mit Hardlinks.
 
 ```bash
 bash scripts/install-push-hook.sh
+./scripts/doctor.sh
 ```
 
-Die Installation prüft die Kopie von `scripts/pre-push` unter einem
-temporären Namen im wirksamen Hook-Verzeichnis. Erst danach macht sie die
-Datei per Hardlink als `pre-push` sichtbar. Dafür brauchst du `mktemp`,
-`cmp`, GNU `ln -T` und ein Dateisystem mit Hardlinks. Bei einem Fehler
-halte vor dem Push an. Vorhandene Hooks und symbolische Links bleiben
-erhalten. Prüfe den verwendeten Pfad bei Bedarf mit
-`git rev-parse --path-format=absolute --git-path hooks/pre-push`.
+Der Installer prüft die beiden Dateien anhand fester SHA-256-Prüfsummen aus
+`scripts/push-setup.sh`. Er legt zuerst `ki-push-guard-v5.sh` und zuletzt
+den ausführbaren Einstiegspunkt `pre-push` im wirksamen Hook-Verzeichnis
+an. Er ersetzt keine vorhandenen Dateien oder Links. Nach einem Abbruch
+kann eine vollständige, inaktive Schutzdatei zurückbleiben. Bei einem
+erneuten Aufruf wird sie nur mit passender Prüfsumme verwendet.
 
-Verwendet dein Projekt einen eigenen Shell-Hook, erhalte dessen Befehle.
-Füge in der wirksamen `pre-push`-Datei direkt nach der Zeile mit dem
-Shell-Interpreter die beiden folgenden Anweisungen ein. Falls dort noch
-der bisherige einzeilige Aufruf steht, ersetze ihn durch beide Zeilen.
+Bei eingerichtetem Remote muss die Diagnose den erwarteten Pfad,
+**installiert 5**, **erwartet 5** und **Integrität OK** melden. Behebe
+weitere Meldungen zum Ziel oder zur Arbeitskopie vor dem Push. Wiederhole
+die Diagnose nach jeder Änderung am Hook-Verzeichnis. Ein Update der
+Projektdateien aktualisiert die installierte Kopie nicht.
 
-```bash
-ki_push=$(bash ./scripts/pre-push --check-push "$@") || exit $?
-[ "$ki_push" = PUSH_OK ] || { echo "Push-Schutz unvollständig." >&2; exit 1; }
-```
+#### Bestehende Hooks auf Version 5 umstellen
 
-Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
-`scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
-die eigenständige Kopie des Schutzes. Aktualisiere dort ältere Fassungen
-auf Version 4. Prüfe dazu den vorhandenen Hook auf eigene Befehle. Sichere
-ihn vor einem freigegebenen Austausch unter einem anderen Namen und
-installiere die neue Fassung. Übernimm eigene Prüfungen nach Absprache.
-Eine Änderung im Projektordner aktualisiert die installierte Kopie nicht.
+1. Prüfe Geltungsbereich und Inhalt des vorhandenen Hooks. Sichere ihn vor
+   dem freigegebenen Wechsel separat. Pausiere während der Umstellung alle
+   Pushes in den betroffenen Arbeitskopien. Verschiebe den alten Einstieg
+   erst nach Freigabe an einen freien Sicherungspfad.
+2. Ersetze frühere eigenständige Schutzfassungen einschließlich Varianten mit
+   Kommentaren, anderer Einrückung oder anderem Bash-Pfad vollständig.
+   Übernimm eigene Prüfungen mit ihrem Interpreter unverändert in eine
+   ausführbare reguläre Datei `pre-push.local` neben dem neuen Hook.
+   Entferne dabei nur die alte Schutzeinbindung (ein Bash-Aufruf oder die
+   beiden Zeilen mit `--check-push` und `PUSH_OK`). Erhalte vorhandene
+   Zusatzdateien und führe Prüfungen bei Bedarf nach Absprache zusammen.
+   Bei gemeinsamen Hooks muss der Zusatz für alle betroffenen Projekte passen.
+3. Verwende mit geprüftem Zusatz `bash scripts/install-push-hook.sh --with-local`,
+   sonst die normale Installation. Prüfe die Diagnose und den eigenen Hook.
+   Bei einem Fehler halte an und stelle den gesicherten Stand vor einer
+   weiteren Verwendung wieder her.
 
-Die Diagnose prüft die Schutzversion des gemeinsamen Hooks, die Bash-Syntax,
-die benötigten Funktionen und Aufrufe sowie den Abschluss mit `trap - EXIT`.
-Fehlt dieser Abschluss, scheitern auch erlaubte Pushes.
-Eigenständige Hooks dürfen mit
-`#!/usr/bin/env bash` oder `#!/bin/bash` beginnen. Kommentare und Einrückung
-am Prüfaufruf dürfen abweichen. Bei einem Projekthook prüft die Diagnose
-beide Anweisungen und das aufgerufene Skript. Auch beim Push verlangt der
-Projekthook die Abschlussmeldung. So stoppt er selbst dann, wenn eine
-unvollständige Skriptkopie ohne Fehlermeldung endet.
+Ändere die beiden verwalteten Dateien auch für Kommentare nicht. Jede
+Änderung macht die Prüfsumme ungültig. Der Einstieg prüft bei jedem Push die
+installierte Schutzlogik. Erst bei Freigabe erhält `pre-push.local` beide
+Git-Argumente und die unveränderte Standardeingabe. Sein Fehler stoppt den Push.
 
-Führe nach der Installation und nach Änderungen am Hook-Verzeichnis
-`./scripts/doctor.sh` aus. Ein nachträglich gelöschter oder bis auf die
-Interpreterzeile beschädigter eigenständiger Hook kann einen Push selbst
-nicht mehr stoppen. Bei einem Diagnosefehler stelle vor dem nächsten Push
-die vollständige Fassung wieder her.
+#### Reichweite des Schutzes
 
-Der Hook prüft das tatsächliche Push-Ziel auch bei einer direkt angegebenen
-URL. Bei HTTP und HTTPS berücksichtigt er einen zusätzlichen Schrägstrich
-vor dem Hostnamen, kodierte Hostnamen und die Pfadsegmente `.` und `..`.
-Bei SSH erfasst er aus Vorsicht auch Host-Aliasse
-und IPv6-Adressen mit dem geschützten Repository-Pfad. Er greift bei
-Git-Aufrufen, die den Hook ausführen. GitHub-API und Weboberfläche führen
-lokale Hooks nicht aus.
+Der Hook prüft das tatsächliche Ziel einschließlich direkt angegebener URLs.
+Er schützt die Namen `thomastuul/KI-Projektvorlage` und `thomastuul/CodexVorlage`.
+Bei HTTP und HTTPS berücksichtigt er einen zusätzlichen Schrägstrich vor dem
+Hostnamen, kodierte Hostnamen und die Pfadsegmente `.` und `..`. Bei SSH
+erfasst er vorsorglich auch Host-Aliasse und IPv6-Adressen mit geschütztem
+Repository-Pfad. Bei mehreren Push-Zielen kann Git erlaubte Ziele schon
+aktualisiert haben, bevor es das Vorlagenziel ablehnt.
 
-Nur für die **Pflege der Originalvorlage** registrierst du im Wurzelordner
+Der Schutz setzt voraus, dass Git den intakten Einstiegspunkt ausführt.
+Ein gelöschter oder beschädigter Einstieg kann den Push selbst nicht
+zuverlässig stoppen. Die Diagnose erkennt diese Abweichung. Aufrufe mit
+`--no-verify`, GitHub-API und Weboberfläche umgehen lokale Hooks.
+Prüfsummen schützen vor versehentlichen Änderungen. Wer auch die
+Vertrauensreferenzen austauscht, kann die Prüfung verändern.
+
+#### Freigabe zur Vorlagenpflege
+
+Nur für die **Pflege der Originalvorlage** registrierst du im Stammordner
 der autorisierten Arbeitskopie deren physischen Pfad:
 
 ```bash
-bash scripts/pre-push --register-maintenance
+bash scripts/install-push-hook.sh --register-maintenance
 ```
 
-Registriere verknüpfte Pflege-Worktrees bei Bedarf einzeln. Ihre Freigaben
-gelten parallel und sind an den jeweiligen physischen Pfad gebunden. Führe
-Pflege-Pushes im Stammordner des registrierten Worktrees aus. Bei einer Kopie
-an einen anderen Ort gilt die Freigabe am ursprünglichen Pfad.
+Die Registrierung installiert keinen Hook. Bestehende Freigaben bleiben
+gültig. Registriere verknüpfte Pflege-Worktrees bei Bedarf einzeln. Ihre
+Freigaben gelten parallel und sind an den jeweiligen physischen Pfad
+gebunden. Starte Pflege-Pushes im Stammordner des registrierten Worktrees.
+Eine Kopie an einem anderen Ort erhält keine Freigabe.
 
 ## 3. Abschluss
 

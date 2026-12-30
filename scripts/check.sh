@@ -46,7 +46,7 @@ case "${1:-}" in
     exec ./scripts/template-check.sh
     ;;
   --minimal|--structure-only)
-    for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/validation.sh scripts/pre-push scripts/install-push-hook.sh; do
+    for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/validation.sh scripts/pre-push scripts/push-guard.sh scripts/push-setup.sh scripts/install-push-hook.sh; do
       if [[ -f "$script" ]]; then
         bash -n "$script"
       fi

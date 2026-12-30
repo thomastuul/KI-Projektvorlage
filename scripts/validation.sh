@@ -65,14 +65,11 @@ project_links_ready() {
   return "$failed"
 }
 
-push_guard_ready() {
-  local result
-  result=$(bash scripts/pre-push "$1") || return 1
-  if [[ $result != 'Push-Prüfung abgeschlossen.' ]]; then
-    echo "Push-Schutz unvollständig." >&2
-    return 1
-  fi
-}
+push_guard_ready() (
+  # shellcheck source=scripts/push-setup.sh
+  source scripts/push-setup.sh || exit 1
+  check_push_repository "$1"
+)
 
 project_ready() {
   local script=scripts/project-check.sh
@@ -177,6 +174,9 @@ requirements() {
   elif [[ ! -f .basisprojekt ]]; then
     tools+=(cksum)
     if [[ ! -f .local-only ]]; then tools+=(ruby git); fi
+  fi
+  if [[ " ${tools[*]} " != *" sha256sum "* ]] && [[ -n $(git remote 2>/dev/null) ]]; then
+    tools+=(sha256sum sed)
   fi
   for tool in "${tools[@]}"; do
     if command -v "$tool" >/dev/null; then

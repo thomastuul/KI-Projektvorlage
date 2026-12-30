@@ -2,29 +2,41 @@
 
 ## Git-Ziele bei Einrichtung und Pflege
 
-Für neue Projekte empfiehlt die Anleitung ein eigenes GitHub-Repository über
-**Use this template** oder eine lokale ZIP-Kopie. Die Einrichtungsprüfungen und
-der lokale Hook verwenden dieselbe Prüfung der Push-Ziele. Die Einrichtung
-erkennt ein übergeordnetes Git-Repository und prüft, ob der tatsächlich
-verwendete Hook den Schutz enthält. Der laufende lokale Check prüft den Hook
-ebenfalls. GitHub Actions prüft Repository und Push-Ziele ohne Hook-Installation.
-Die URL-Erkennung dekodiert Prozentangaben in URLs einmal und verwendet die
-C-Locale. Schutzversion 4 erkennt auch einen dritten Schrägstrich vor dem
-HTTP- oder HTTPS-Hostnamen. Die Diagnose meldet eine fehlende
-Abschlussanweisung `trap - EXIT` im installierten Hook. Die Kopie nach
-[Anleitung](../INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern)
-aktualisieren. Die zweizeilige Einbindung aus Version 2 bleibt gültig.
-`scripts/install-push-hook.sh` aktiviert nur eine vollständig geprüfte Kopie
-und erhält bestehende Hooks. Diagnose und Projektprüfung prüfen den Hook
-statisch. Auch der Projekthook verlangt beim Push eine Abschlussmeldung des
-eingebundenen Skripts. Lokale Push-Tests decken kodierte Ziele, fehlende
-Zielerkennung, abgeschnittene Skripte, Fehler ohne `set -e`, beide
-Bash-Interpreterpfade und Kommentare am Aufruf ab.
-Für die Vorlagenpflege gilt die Freigabe je Worktree und nur für Pushes aus
-dessen Stammordner. Die Vorlagenprüfung deckt diese Fälle mit lokalen
-Test-Remotes ab. Beim nächsten Projektseiten-Update die Einstiegstexte auf
-diese Einrichtung abstimmen. ZIP- und Filmziele sowie Reichweitenmessung
-benötigen dafür keine technischen Änderungen.
+Neue Projekte sollen über **Use this template** oder eine lokale ZIP-Kopie
+starten. Für Git-Arbeitskopien gilt die
+[Einrichtung und Migration](../INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
+Version 5 trennt die einzige Zielentscheidung in `scripts/push-guard.sh`
+vom Einstieg `scripts/pre-push` und der Diagnose in `scripts/push-setup.sh`.
+Lokale Prüfungen prüfen bei konfigurierten Remotes den wirksamen Hook.
+Der Projektcheck in GitHub Actions prüft nur Arbeitskopie und Ziele.
+Pflegefreigaben bleiben an den physischen Worktree und Pushes aus dessen
+Stammordner gebunden.
+
+Bei Änderungen der verwalteten Dateien eine neue Schutzversion vergeben.
+Zuerst die geprüfte Logik mit `sha256sum scripts/push-guard.sh` erfassen.
+Den Wert in Einstieg und Diagnose festlegen. Danach die Prüfsumme des
+fertigen Einstiegs mit `sha256sum scripts/pre-push` ermitteln und in der
+Diagnose aktualisieren. Die Installation darf diese Referenzen nie erzeugen.
+Versionsnummer, Dateinamen, Migration und Tests zusammen aktualisieren.
+
+Für die technische Abnahme gelten folgende Prüfungen in isolierten Kopien:
+
+- A01–A06, B01–B07 und D01–D07 in `bash tests/push-target.sh` prüfen
+  Zieladressen, tatsächliche Referenzen, Pflege und Ausführung der Zusätze.
+- C01–C10 und E01–E04 in `bash tests/push-install.sh` prüfen Installation,
+  Beschädigungen, Ausfälle, Diagnose, CI und eigenständige ZIP-Projekte.
+  E05 prüft der verschachtelte Projektordner im Zieltest.
+- E06–E09 im Diff prüfen. Es gibt eine fachliche Entscheidung, keine
+  Suche nach Shell-Anweisungen und keine Auswertung von Meldungen als
+  Schnittstelle. Anleitung und Diagnose unterscheiden Quellstand,
+  Installation und tatsächliche Schutzwirkung.
+- Nach den gezielten Prüfungen `./scripts/check.sh --template` ausführen.
+  Diese Abnahme aktualisiert keine Installation. Gemeinsame Hooks erst
+  nach eigener Freigabe migrieren und am Einsatzort separat prüfen.
+
+Beim nächsten Projektseiten-Update die Einstiegstexte auf diese Einrichtung
+abstimmen. ZIP- und Filmziele sowie Reichweitenmessung benötigen dafür keine
+technischen Änderungen.
 
 ## Anleitungen für Mensch und KI
 

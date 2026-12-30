@@ -6,7 +6,7 @@ root=$PWD
 project="$(mktemp -d)"
 trap 'rm -rf -- "$project"' EXIT
 mkdir "$project/scripts"
-cp scripts/{secrets.sh,check.sh,doctor.sh,ci-check.rb,validation.sh,pre-push} "$project/scripts/"
+cp scripts/{secrets.sh,check.sh,doctor.sh,ci-check.rb,validation.sh,pre-push,push-guard.sh,push-setup.sh} "$project/scripts/"
 cd "$project"
 cp "$root/scripts/template-check.sh" scripts/
 mkdir -p docs prompts .github/workflows

@@ -29,6 +29,12 @@ du auch dann, wenn hier etwas fehlt.
 | Lokale Projektprüfung                | Dazu cksum und eigene Prüfwerkzeuge |
 | GitHub-Projekt                       | Zusätzlich Git und Ruby mit YAML    |
 
+Bei eingerichtetem Git-Remote benötigen die lokalen Prüfungen zusätzlich
+`sha256sum` und `sed`. Die Diagnose nennt Pfad, installierte und erwartete
+Version sowie den Integritätsstatus des [Push-Schutzes](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
+Die Vorlagenprüfung testet in getrennten Kopien. Prüfe die tatsächlich
+verwendete Installation separat mit `./scripts/doctor.sh`.
+
 Die vollständige Vorlagenprüfung benötigt auch im entpackten ZIP Git für
 die Testprojekte, Ruby mit YAML, Python 3 und Unix-Werkzeuge wie GNU sed,
 sha256sum und mktemp.

@@ -3,34 +3,58 @@ set -euo pipefail
 
 # Nur aus dem Stammordner einer vertrauenswürdigen Arbeitskopie aufrufen.
 root=$(git rev-parse --show-toplevel)
-if [[ $(cd -- "$root" && pwd -P) != "$(pwd -P)" ]]; then
+if [[ ! $root -ef . ]]; then
   echo "Starte die Installation im Stammordner der Git-Arbeitskopie." >&2
   exit 1
 fi
 
-# Nur das Verzeichnis auflösen. Git würde sonst auch einem symbolischen
-# Link namens pre-push folgen, dessen Ziel noch gar nicht existiert.
+# shellcheck source=scripts/push-setup.sh
+source scripts/push-setup.sh
+(( $# <= 1 )) || exit 2
+case "${1:-}" in
+  --register-maintenance)
+    push_sources_ready
+    # shellcheck source=scripts/push-guard.sh
+    source scripts/push-guard.sh
+    register_maintenance
+    exit 0 ;;
+  ""|--with-local) ;;
+  *) echo "Aufruf ohne Option, mit --with-local oder --register-maintenance." >&2; exit 2 ;;
+esac
+
+# Nur das Verzeichnis auflösen. Auch defekte Symlinks bleiben erhalten.
 directory=$(git rev-parse --path-format=absolute --git-path hooks)
 hook=$directory/pre-push
+guard=$directory/$push_guard_name
 if [[ -e $hook || -L $hook ]]; then
-  echo "Vorhandenen pre-push-Hook erhalten und die Prüfungen zusammenführen." >&2
+  echo "Vorhandenen pre-push-Hook erhalten. Siehe Migration in docs/INITIALISIERUNG.md." >&2
   exit 1
 fi
-
-# Erst die vollständige Kopie im selben Verzeichnis prüfen. Git darf
-# während des Kopierens keine teilweise geschriebene Datei ausführen.
+push_local_ready "$hook.local"
+if [[ -e $hook.local && ${1:-} != --with-local ]]; then
+  echo "Vorhandenen pre-push.local prüfen und mit --with-local bestätigen." >&2
+  exit 1
+fi
+push_sources_ready
 mkdir -p -- "$directory"
-temp=$(mktemp "$hook.tmp.XXXXXXXX")
-trap 'rm -f -- "$temp"' EXIT
-cat scripts/pre-push > "$temp"
-chmod 755 "$temp"
-if ! cmp -s scripts/pre-push "$temp" || ! bash -n "$temp" ||
-   ! result=$(bash "$temp" --check-standalone) || [[ $result != 'Push-Prüfung abgeschlossen.' ]]; then
-  echo "Push-Schutz unvollständig. Hook wurde nicht installiert." >&2
-  exit 1
-fi
+stage=$(mktemp -d "$directory/.ki-push.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+cat scripts/push-guard.sh > "$stage/guard"
+cat scripts/pre-push > "$stage/hook"
+chmod 644 "$stage/guard"
+chmod 755 "$stage/hook"
+push_matches "$stage/guard" "$push_guard_sha"
+push_matches "$stage/hook" "$push_hook_sha"
 
-# Ein Hardlink macht die Datei in einem Schritt sichtbar und ersetzt
-# auch einen zwischenzeitlich angelegten Hook nicht.
-ln -T -- "$temp" "$hook"
-echo "Push-Schutz installiert. Prüfe die Einrichtung mit ./scripts/doctor.sh."
+# Ein abgebrochener Versuch darf eine vollständige, inaktive Logik hinterlassen.
+# Keine vorhandene Datei ersetzen. Erst der letzte Hardlink aktiviert den Hook.
+if [[ -e $guard || -L $guard ]]; then
+  if ! push_matches "$guard" "$push_guard_sha"; then
+    echo "Vorhandene Schutzlogik weicht ab. Installation angehalten." >&2
+    exit 1
+  fi
+else
+  ln -T -- "$stage/guard" "$guard"
+fi
+ln -T -- "$stage/hook" "$hook"
+echo "Push-Schutz $push_version installiert. Prüfe die Einrichtung mit ./scripts/doctor.sh."
