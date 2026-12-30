@@ -232,21 +232,22 @@ Actions prüft der Befehl die Lage der Arbeitskopie und die Push-Ziele. Auf dem
 Runner ist dafür kein lokaler Hook erforderlich. Aktiviere den Hook, um auch
 einen direkten `git push` abzusichern.
 
-Kopiere aus einer vertrauenswürdigen Vorlagenfassung `scripts/pre-push` in das
-von Git verwendete Hook-Verzeichnis. Ein gemeinsames Hook-Verzeichnis schützt
-die Arbeitskopien, die dieses Verzeichnis verwenden. Ohne gemeinsames
-Verzeichnis aktiviere den Hook in jeder Git-Arbeitskopie. Der folgende Aufruf
-installiert ihn in der aktuellen Git-Konfiguration.
+Verwende eine vertrauenswürdige Vorlagenfassung. Ein gemeinsames
+Hook-Verzeichnis schützt alle Arbeitskopien, die es verwenden. Ohne
+gemeinsames Verzeichnis installiere den Hook in jeder Git-Arbeitskopie.
+Starte im Stammordner des Repositorys mit folgendem Aufruf.
 
 ```bash
-hook=$(git rev-parse --path-format=absolute --git-path hooks/pre-push) &&
-  if [ -e "$hook" ] || [ -L "$hook" ]; then
-    printf '%s\n' 'Vorhandenen pre-push-Hook erhalten und die Prüfungen zusammenführen.'
-  else
-    mkdir -p -- "$(dirname -- "$hook")" &&
-      install -m 755 scripts/pre-push "$hook"
-  fi
+bash scripts/install-push-hook.sh
 ```
+
+Die Installation prüft die Kopie von `scripts/pre-push` unter einem
+temporären Namen im wirksamen Hook-Verzeichnis. Erst danach macht sie die
+Datei per Hardlink als `pre-push` sichtbar. Dafür brauchst du `mktemp`,
+`cmp`, GNU `ln -T` und ein Dateisystem mit Hardlinks. Bei einem Fehler
+halte vor dem Push an. Vorhandene Hooks und symbolische Links bleiben
+erhalten. Prüfe den verwendeten Pfad bei Bedarf mit
+`git rev-parse --path-format=absolute --git-path hooks/pre-push`.
 
 Verwendet dein Projekt einen eigenen Shell-Hook, erhalte dessen Befehle.
 Füge in der wirksamen `pre-push`-Datei direkt nach der Zeile mit dem
@@ -260,8 +261,10 @@ ki_push=$(bash ./scripts/pre-push --check-push "$@") || exit $?
 
 Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
 `scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
-die eigenständige Kopie des Schutzes. Aktualisiere eine dort installierte
-Version 1 auf Version 2, damit auch URL-kodierte Ziele erkannt werden.
+die eigenständige Kopie des Schutzes. Aktualisiere dort Version 1 oder 2
+auf Version 3. Prüfe dazu den vorhandenen Hook auf eigene Befehle. Sichere
+ihn vor einem freigegebenen Austausch unter einem anderen Namen und
+installiere die neue Fassung. Übernimm eigene Prüfungen nach Absprache.
 Eine Änderung im Projektordner aktualisiert die installierte Kopie nicht.
 
 Die Diagnose prüft die Schutzversion des gemeinsamen Hooks, die Bash-Syntax
@@ -272,14 +275,18 @@ beide Anweisungen und das aufgerufene Skript. Auch beim Push verlangt der
 Projekthook die Abschlussmeldung. So stoppt er selbst dann, wenn eine
 unvollständige Skriptkopie ohne Fehlermeldung endet.
 
-Aktualisiere eine fehlende oder inkompatible Fassung aus einer
-vertrauenswürdigen Vorlage. Führe nach Änderungen am Hook-Verzeichnis oder
-nach dessen Neuanlage `./scripts/doctor.sh` erneut aus.
+Führe nach der Installation und nach Änderungen am Hook-Verzeichnis
+`./scripts/doctor.sh` aus. Ein nachträglich gelöschter oder bis auf die
+Interpreterzeile beschädigter eigenständiger Hook kann einen Push selbst
+nicht mehr stoppen. Bei einem Diagnosefehler stelle vor dem nächsten Push
+die vollständige Fassung wieder her.
 
 Der Hook prüft das tatsächliche Push-Ziel auch bei einer direkt angegebenen
-URL. Bei SSH erfasst er aus Vorsicht auch Host-Aliasse mit dem geschützten
-Repository-Pfad. Er greift bei Git-Aufrufen, die den Hook ausführen. GitHub-API
-und Weboberfläche führen lokale Hooks nicht aus.
+URL. Bei HTTP und HTTPS berücksichtigt er kodierte Hostnamen und die
+Pfadsegmente `.` und `..`. Bei SSH erfasst er aus Vorsicht auch Host-Aliasse
+und IPv6-Adressen mit dem geschützten Repository-Pfad. Er greift bei
+Git-Aufrufen, die den Hook ausführen. GitHub-API und Weboberfläche führen
+lokale Hooks nicht aus.
 
 Nur für die **Pflege der Originalvorlage** registrierst du im Wurzelordner
 der autorisierten Arbeitskopie deren physischen Pfad:

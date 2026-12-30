@@ -103,6 +103,7 @@ scripts/ci-scanner.sh
 scripts/docs-check.rb
 scripts/doctor.sh
 scripts/download-check-exceptions.json
+scripts/install-push-hook.sh
 scripts/pre-push
 scripts/project-check.sh.example
 scripts/secrets.sh

@@ -25,6 +25,7 @@ for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scrip
 done
 
 bash -n scripts/project-check.sh.example
+bash -n scripts/install-push-hook.sh
 
 if [[ -e docs/templates/ISSUE.md || -e docs/templates/PULL_REQUEST.md ]]; then
   echo "GitHub-Vorlagen liegen noch im nicht automatisch erkannten docs/templates-Verzeichnis." >&2

@@ -7,8 +7,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/helpers.sh"
 export GIT_CONFIG_GLOBAL="$project/git-config" GIT_CONFIG_NOSYSTEM=1
 export GIT_ALLOW_PROTOCOL=ssh:file
 unset GITHUB_ACTIONS
-mkdir hooks
-install -m 755 scripts/pre-push hooks/pre-push
+cp "$root/scripts/install-push-hook.sh" scripts/
 git config --global core.hooksPath "$project/hooks"
 
 git init -q --bare template.git
@@ -47,6 +46,34 @@ assert_blocked() {
   assert_rejected 'Push-Ziel ist die KI-Projektvorlage.' "$@"
 }
 
+# Abgeschnittene Quellen und eine unterbrochene Kopie nie aktivieren.
+cp scripts/pre-push original-hook
+for lines in 1 2 3; do
+  sed -n "1,${lines}p" original-hook > scripts/pre-push
+  assert_rejected 'Push-Schutz unvollständig.' bash scripts/install-push-hook.sh
+  [[ ! -e hooks/pre-push ]]
+done
+mv original-hook scripts/pre-push
+mkdir partial
+cat > partial/cat <<'SH'
+#!/bin/sh
+sed -n '1,2p' "$1"
+exit 1
+SH
+chmod +x partial/cat
+PATH="$project/partial:$PATH" expect 1 bash scripts/install-push-hook.sh
+[[ ! -e hooks/pre-push && -z $(compgen -G 'hooks/pre-push.tmp.*') ]]
+ln -s missing hooks/pre-push
+assert_rejected 'Vorhandenen pre-push-Hook erhalten' bash scripts/install-push-hook.sh
+[[ -L hooks/pre-push && ! -e hooks/missing ]]
+mv hooks/pre-push hooks/saved-link
+bash scripts/install-push-hook.sh
+cmp scripts/pre-push hooks/pre-push
+[[ -x hooks/pre-push ]]
+printf '\n# Lokaler Zusatz\n' >> hooks/pre-push
+assert_rejected 'Vorhandenen pre-push-Hook erhalten' bash scripts/install-push-hook.sh
+grep -q 'Lokaler Zusatz' hooks/pre-push
+
 assert_blocked ./scripts/doctor.sh
 assert_blocked ./scripts/check.sh
 assert_blocked env GITHUB_ACTIONS=true ./scripts/check.sh
@@ -80,6 +107,52 @@ hooks/pre-push origin 'https://github.com/thomastuul/anderes-projekt.git'
 git remote remove pflege
 git config --unset-all remote.origin.pushurl
 touch .local-only
+
+# Die HTTPS-Adresse bleibt für Git und den Hook erhalten. Nur der lokale
+# Testhelfer spricht mit git-receive-pack, HTTP und HTTPS bleiben gesperrt.
+mkdir transport
+cat > transport/git-remote-fixture <<'HELPER'
+#!/usr/bin/env bash
+set -euo pipefail
+while IFS= read -r line; do
+  case "$line" in
+    capabilities) printf 'connect\n\n' ;;
+    'connect git-receive-pack')
+      printf '\n'
+      exec git-receive-pack "$TEMPLATE_TEST_REMOTE" ;;
+    *) exit 1 ;;
+  esac
+done
+HELPER
+chmod +x transport/git-remote-fixture
+export PATH="$project/transport:$PATH" GIT_ALLOW_PROTOCOL=ssh:file:fixture
+git config remote.origin.vcs fixture
+for prefix in 'github.com/thomastuul/.' 'github.com/other/../thomastuul' \
+              'github%2Ecom/thomastuul' 'git%2Fuser@%47itHub.com:443/../thomastuul'; do
+  git remote set-url origin "https://$prefix/KI-Projektvorlage.git"
+  assert_blocked ./scripts/doctor.sh
+  assert_blocked ./scripts/check.sh
+  assert_blocked git push origin HEAD:refs/heads/abgelehnt
+done
+git remote set-url origin 'https://github.com/thomastuul/../other/KI-Projektvorlage.git'
+TEMPLATE_TEST_REMOTE="$project/own-project.git" git push -q origin HEAD:refs/heads/web
+[[ $(git --git-dir=own-project.git rev-parse refs/heads/web) == "$(git rev-parse HEAD)" ]]
+git config --unset remote.origin.vcs
+hooks/pre-push origin 'https://github.com.example.invalid/thomastuul/KI-Projektvorlage.git'
+
+# Die Doppelpunkte im IPv6-Literal gehören zum Host.
+ipv6='git@[2001:db8::1]'
+for prefix in "ssh://$ipv6/" "$ipv6:/" "$ipv6:" '[2001:db8::1]:'; do
+  git remote set-url origin "${prefix}thomastuul/KI-Projektvorlage.git"
+  assert_blocked ./scripts/doctor.sh
+  assert_blocked ./scripts/check.sh
+  assert_blocked git push origin HEAD:refs/heads/abgelehnt
+done
+git remote set-url origin "$ipv6:thomastuul/anderes-projekt.git"
+TEMPLATE_TEST_REMOTE="$project/own-project.git" git push -q origin HEAD:refs/heads/ipv6
+[[ $(git --git-dir=own-project.git rev-parse refs/heads/ipv6) == "$(git rev-parse HEAD)" ]]
+git remote set-url origin "$project/own-project.git"
+[[ -z $(git --git-dir=template.git for-each-ref) ]]
 
 # Git übergibt für beide URL-Schreibweisen denselben Pfad an SSH.
 ssh_url=ssh://git@github.com/thomastuul/KI-Projektvorlage.git
@@ -124,6 +197,13 @@ assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
 [[ -z $(git --git-dir=template.git for-each-ref) ]]
 
 hook_missing='Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz.'
+for lines in 1 2; do
+  sed -n "1,${lines}p" scripts/pre-push > hooks/pre-push
+  assert_rejected "$hook_missing" ./scripts/doctor.sh
+  assert_rejected "$hook_missing" ./scripts/check.sh
+done
+assert_rejected 'Push-Schutz unvollständig.' git push "$template_url" HEAD:refs/heads/abgelehnt
+
 sed '/^targets_template() {$/,/^}$/d' scripts/pre-push > hooks/pre-push
 bash -n hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
@@ -141,7 +221,7 @@ install -m 755 scripts/pre-push hooks/pre-push
 printf '\nif\n' >> hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 install -m 755 scripts/pre-push hooks/pre-push
-sed -i '2s/: 2$/: 1/' hooks/pre-push
+sed -i '3s/: 3$/: 2/' hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 assert_rejected "$hook_missing" ./scripts/check.sh
 install -m 755 scripts/pre-push hooks/pre-push
@@ -187,7 +267,7 @@ assert_blocked ./scripts/check.sh
 assert_blocked git push origin HEAD:refs/heads/abgelehnt
 
 # Ohne Abschlussmeldung darf der Projekthook selbst bei Code 0 nicht fortfahren.
-sed -n '1,2p' original-hook > scripts/pre-push
+sed -n '1p' original-hook > scripts/pre-push
 expect 0 bash scripts/pre-push --check-push origin "$template_url"
 assert_rejected 'Push-Schutz unvollständig.' ./scripts/doctor.sh
 assert_rejected 'Push-Schutz unvollständig.' ./scripts/check.sh
