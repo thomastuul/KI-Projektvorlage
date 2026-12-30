@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 trap 'if (( $? == 0 )); then echo "Push-Schutz unvollständig." >&2; exit 1; fi' EXIT
-# KI-Projektvorlage pre-push: 3
+# KI-Projektvorlage pre-push: 4
 set -euo pipefail
 
 # Nur URL-Escapes und genau einmal dekodieren. Die Kurzform host:pfad
@@ -39,8 +39,10 @@ targets_template() {
   if [[ $url == *://* ]]; then
     scheme=${url%%://*}
     url=${url#*://}
-    # Bei SSH dekodiert Git auch den Trenner vor dem Repository-Pfad.
     case "$scheme" in
+      # libcurl akzeptiert vor dem Host auch einen dritten Schrägstrich.
+      http|https) url=${url#/} ;;
+      # Bei SSH dekodiert Git auch den Trenner vor dem Repository-Pfad.
       ssh|git+ssh|ssh+git)
         if [[ $url == *%* ]]; then
           url=$(decode_url "$url") || return 2
@@ -151,12 +153,14 @@ standalone_hook_ready() {
   for function_name in decode_url normalize_http_path targets_template check_target worktree_root maintenance_config; do
     [[ $code == *$'\n'"$function_name() {"* ]] || return 1
   done
+  code+=$'\n'
   [[ $code == *$'\nurl=$(decode_url "$url") || return 2\n'* &&
      $code == *$'\nhost=$(decode_url "$host") || return 2\n'* &&
      $code == *$'\npath=$(normalize_http_path "$path") || return 2\n'* &&
      $code == *$'\ntargets_template "$1"'* &&
      $code == *$'\ncheck_target "$3" || exit 1\necho PUSH_OK\n'* &&
-     $code == *$'\nif [[ $# == 2 ]]; then\ncheck_target "$2" || exit 1\nelse\n'* ]]
+     $code == *$'\nif [[ $# == 2 ]]; then\ncheck_target "$2" || exit 1\nelse\n'* &&
+     $code == *$'\nesac\nfi\ntrap - EXIT\n'* ]]
 }
 
 # Lies nur den Einstieg des installierten Hooks, ohne ihn auszuführen.
@@ -190,7 +194,7 @@ hook_file_ready() {
     case "$line" in
       'trap '*" EXIT")
         [[ $shebang == '#!/usr/bin/env bash' || $shebang == '#!/bin/bash' ]] || return 1
-        [[ $(hook_line) == '# KI-Projektvorlage pre-push: 3' ]] || return 1
+        [[ $(hook_line) == '# KI-Projektvorlage pre-push: 4' ]] || return 1
         script=$hook ;;
       'ki_push=$(bash ./scripts/pre-push --check-push "$@") || exit $?')
         confirmation=$(hook_line) || return 1

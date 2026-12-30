@@ -9,8 +9,9 @@ erkennt ein übergeordnetes Git-Repository und prüft, ob der tatsächlich
 verwendete Hook den Schutz enthält. Der laufende lokale Check prüft den Hook
 ebenfalls. GitHub Actions prüft Repository und Push-Ziele ohne Hook-Installation.
 Die URL-Erkennung dekodiert Prozentangaben in URLs einmal und verwendet die
-C-Locale. Schutzversion 3 erkennt auch kodierte HTTP-Hostnamen, relative
-Pfadsegmente und die SSH-Kurzform mit IPv6. Die installierte Kopie nach
+C-Locale. Schutzversion 4 erkennt auch einen dritten Schrägstrich vor dem
+HTTP- oder HTTPS-Hostnamen. Die Diagnose meldet eine fehlende
+Abschlussanweisung `trap - EXIT` im installierten Hook. Die Kopie nach
 [Anleitung](../INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern)
 aktualisieren. Die zweizeilige Einbindung aus Version 2 bleibt gültig.
 `scripts/install-push-hook.sh` aktiviert nur eine vollständig geprüfte Kopie

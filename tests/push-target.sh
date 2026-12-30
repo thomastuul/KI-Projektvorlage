@@ -127,13 +127,21 @@ HELPER
 chmod +x transport/git-remote-fixture
 export PATH="$project/transport:$PATH" GIT_ALLOW_PROTOCOL=ssh:file:fixture
 git config remote.origin.vcs fixture
-for prefix in 'github.com/thomastuul/.' 'github.com/other/../thomastuul' \
-              'github%2Ecom/thomastuul' 'git%2Fuser@%47itHub.com:443/../thomastuul'; do
-  git remote set-url origin "https://$prefix/KI-Projektvorlage.git"
+for prefix in 'https://github.com/thomastuul/.' 'https://github.com/other/../thomastuul' \
+              'https://github%2Ecom/thomastuul' 'https://git%2Fuser@%47itHub.com:443/../thomastuul' \
+              'https:///github.com/thomastuul' 'http:///github.com/thomastuul' \
+              'https:///git%2Fuser@github%2Ecom:443/other/../thomastuul'; do
+  git remote set-url origin "$prefix/KI-Projektvorlage.git"
   assert_blocked ./scripts/doctor.sh
   assert_blocked ./scripts/check.sh
+  assert_blocked env GITHUB_ACTIONS=true ./scripts/check.sh
   assert_blocked git push origin HEAD:refs/heads/abgelehnt
 done
+git remote set-url origin 'https:///github.com/thomastuul/anderes-projekt.git'
+./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
+TEMPLATE_TEST_REMOTE="$project/own-project.git" git push -q origin HEAD:refs/heads/drei-schraegstriche
+[[ $(git --git-dir=own-project.git rev-parse refs/heads/drei-schraegstriche) == "$(git rev-parse HEAD)" ]]
 git remote set-url origin 'https://github.com/thomastuul/../other/KI-Projektvorlage.git'
 TEMPLATE_TEST_REMOTE="$project/own-project.git" git push -q origin HEAD:refs/heads/web
 [[ $(git --git-dir=own-project.git rev-parse refs/heads/web) == "$(git rev-parse HEAD)" ]]
@@ -197,6 +205,22 @@ assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
 [[ -z $(git --git-dir=template.git for-each-ref) ]]
 
 hook_missing='Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz.'
+# Ohne das Zurücksetzen des EXIT-Traps scheitert selbst ein erlaubter Push.
+sed '$d' scripts/pre-push > hooks/pre-push
+bash -n hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
+assert_rejected 'Push-Schutz unvollständig.' git push origin HEAD:refs/heads/ohne-abschluss
+[[ -z $(git --git-dir=own-project.git for-each-ref refs/heads/ohne-abschluss) ]]
+# Ein Kommentar ersetzt die Anweisung nicht. Leerraum und Kommentare sind erlaubt.
+printf '\n# trap - EXIT\n' >> hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+printf '  trap   - EXIT  # Prüfung abgeschlossen\n\n' >> hooks/pre-push
+./scripts/doctor.sh >/dev/null
+./scripts/check.sh >/dev/null
+git push -q origin HEAD:refs/heads/mit-abschluss
+[[ $(git --git-dir=own-project.git rev-parse refs/heads/mit-abschluss) == "$(git rev-parse HEAD)" ]]
+
 for lines in 1 2; do
   sed -n "1,${lines}p" scripts/pre-push > hooks/pre-push
   assert_rejected "$hook_missing" ./scripts/doctor.sh
@@ -221,7 +245,7 @@ install -m 755 scripts/pre-push hooks/pre-push
 printf '\nif\n' >> hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 install -m 755 scripts/pre-push hooks/pre-push
-sed -i '3s/: 3$/: 2/' hooks/pre-push
+sed -i '3s/: 4$/: 3/' hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 assert_rejected "$hook_missing" ./scripts/check.sh
 install -m 755 scripts/pre-push hooks/pre-push

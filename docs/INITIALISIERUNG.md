@@ -261,14 +261,16 @@ ki_push=$(bash ./scripts/pre-push --check-push "$@") || exit $?
 
 Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
 `scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
-die eigenständige Kopie des Schutzes. Aktualisiere dort Version 1 oder 2
-auf Version 3. Prüfe dazu den vorhandenen Hook auf eigene Befehle. Sichere
+die eigenständige Kopie des Schutzes. Aktualisiere dort ältere Fassungen
+auf Version 4. Prüfe dazu den vorhandenen Hook auf eigene Befehle. Sichere
 ihn vor einem freigegebenen Austausch unter einem anderen Namen und
 installiere die neue Fassung. Übernimm eigene Prüfungen nach Absprache.
 Eine Änderung im Projektordner aktualisiert die installierte Kopie nicht.
 
-Die Diagnose prüft die Schutzversion des gemeinsamen Hooks, die Bash-Syntax
-und die benötigten Funktionen und Aufrufe. Eigenständige Hooks dürfen mit
+Die Diagnose prüft die Schutzversion des gemeinsamen Hooks, die Bash-Syntax,
+die benötigten Funktionen und Aufrufe sowie den Abschluss mit `trap - EXIT`.
+Fehlt dieser Abschluss, scheitern auch erlaubte Pushes.
+Eigenständige Hooks dürfen mit
 `#!/usr/bin/env bash` oder `#!/bin/bash` beginnen. Kommentare und Einrückung
 am Prüfaufruf dürfen abweichen. Bei einem Projekthook prüft die Diagnose
 beide Anweisungen und das aufgerufene Skript. Auch beim Push verlangt der
@@ -282,8 +284,9 @@ nicht mehr stoppen. Bei einem Diagnosefehler stelle vor dem nächsten Push
 die vollständige Fassung wieder her.
 
 Der Hook prüft das tatsächliche Push-Ziel auch bei einer direkt angegebenen
-URL. Bei HTTP und HTTPS berücksichtigt er kodierte Hostnamen und die
-Pfadsegmente `.` und `..`. Bei SSH erfasst er aus Vorsicht auch Host-Aliasse
+URL. Bei HTTP und HTTPS berücksichtigt er einen zusätzlichen Schrägstrich
+vor dem Hostnamen, kodierte Hostnamen und die Pfadsegmente `.` und `..`.
+Bei SSH erfasst er aus Vorsicht auch Host-Aliasse
 und IPv6-Adressen mit dem geschützten Repository-Pfad. Er greift bei
 Git-Aufrufen, die den Hook ausführen. GitHub-API und Weboberfläche führen
 lokale Hooks nicht aus.
