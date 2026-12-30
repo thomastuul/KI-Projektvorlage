@@ -83,7 +83,10 @@ hook_is_active() {
   # Einen vorhandenen Hook dabei nicht ausführen.
   { IFS= read -r shebang && IFS= read -r first_line; } < "$hook" || return 1
   if [[ $shebang == '#!/usr/bin/env bash' && $first_line == '# KI-Projektvorlage pre-push: 1' ]]; then
-    bash -n -- "$hook" 2>/dev/null
+    bash -n -- "$hook" 2>/dev/null || return 1
+    # Ein vor dem Einstiegspunkt abgeschnittener Hook kann syntaktisch gültig sein.
+    local push_entry=$'\nif [[ $# == 2 ]]; then\n  check_target "$2"\nelse\n'
+    [[ $(<"$hook") == *"$push_entry"* ]]
     return
   fi
   case "$shebang" in

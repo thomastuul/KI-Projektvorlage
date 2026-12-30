@@ -84,7 +84,17 @@ printf '\n# Kommentar einer kompatiblen Fassung\n' >> hooks/pre-push
 ./scripts/doctor.sh >/dev/null
 ./scripts/check.sh >/dev/null
 assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+git push -q origin HEAD:refs/heads/kompatibler-hook
+[[ $(git --git-dir=own-project.git rev-parse refs/heads/kompatibler-hook) == "$(git rev-parse HEAD)" ]]
+
 hook_missing='Im wirksamen pre-push-Hook fehlt ein kompatibler Push-Schutz.'
+# Alle Funktionen und die Versionskennung bleiben erhalten, aber der Aufruf fehlt.
+sed '/^if \[\[ \$# == 2 \]\]; then$/,$d' scripts/pre-push > hooks/pre-push
+bash -n hooks/pre-push
+assert_rejected "$hook_missing" ./scripts/doctor.sh
+assert_rejected "$hook_missing" ./scripts/check.sh
+install -m 755 scripts/pre-push hooks/pre-push
+
 printf '\nif\n' >> hooks/pre-push
 assert_rejected "$hook_missing" ./scripts/doctor.sh
 install -m 755 scripts/pre-push hooks/pre-push

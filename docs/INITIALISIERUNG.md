@@ -258,9 +258,10 @@ bash ./scripts/pre-push "$@" || exit $?
 
 Diese Einbindung gilt für Hooks der Projektkopie, deren Stammordner
 `scripts/pre-push` enthält. Bei einem gemeinsamen Hook-Verzeichnis verwende
-die eigenständige Kopie des Schutzes. Die Diagnose erkennt Fassungen mit
-derselben Schutzversion anhand der Kennung in der zweiten Zeile des Hooks.
-So kann ein gemeinsamer Hook mehrere kompatible Vorlagenstände abdecken.
+die eigenständige Kopie des Schutzes. Die Diagnose prüft die Schutzversion
+in der zweiten Zeile, die Bash-Syntax und den Aufruf der Push-Zielprüfung.
+So kann ein vollständiger gemeinsamer Hook mehrere kompatible
+Vorlagenstände abdecken.
 Aktualisiere eine fehlende oder inkompatible Fassung aus einer
 vertrauenswürdigen Vorlage. Führe nach Änderungen am Hook-Verzeichnis oder
 nach dessen Neuanlage `./scripts/doctor.sh` erneut aus.

@@ -8,13 +8,13 @@ der lokale Hook verwenden dieselbe Prüfung der Push-Ziele. Die Einrichtung
 erkennt ein übergeordnetes Git-Repository und prüft, ob der tatsächlich
 verwendete Hook den Schutz enthält. Der laufende lokale Check prüft den Hook
 ebenfalls. GitHub Actions prüft Repository und Push-Ziele ohne Hook-Installation.
-Die URL-Erkennung verwendet die C-Locale. Der gemeinsame Hook deklariert seine
-kompatible Schutzversion in der zweiten Zeile. Für die Vorlagenpflege gilt
-die Freigabe je Worktree und nur für Pushes aus dessen Stammordner. Die
-Vorlagenprüfung deckt diese Fälle mit lokalen Test-Remotes ab. Beim nächsten
-Projektseiten-Update die Einstiegstexte auf diese Einrichtung abstimmen.
-ZIP- und Filmziele sowie Reichweitenmessung benötigen dafür keine technischen
-Änderungen.
+Die URL-Erkennung verwendet die C-Locale. Beim gemeinsamen Hook prüft die
+Diagnose die Schutzversion, Bash-Syntax und den Aufruf der Push-Zielprüfung.
+Für die Vorlagenpflege gilt die Freigabe je Worktree und nur für Pushes aus
+dessen Stammordner. Die Vorlagenprüfung deckt diese Fälle mit lokalen
+Test-Remotes ab. Beim nächsten Projektseiten-Update die Einstiegstexte auf
+diese Einrichtung abstimmen. ZIP- und Filmziele sowie Reichweitenmessung
+benötigen dafür keine technischen Änderungen.
 
 ## Anleitungen für Mensch und KI
 
