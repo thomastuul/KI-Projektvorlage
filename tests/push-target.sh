@@ -180,6 +180,32 @@ hooks/pre-push origin 'ssh://git@github.com/thomastuul/anderes%2Dprojekt.git'
 assert_rejected 'Push-Ziel konnte nicht geprüft werden.' hooks/pre-push origin \
   'https://github.com/thomastuul/KI%00-Projektvorlage.git'
 
+# D05/E02: Bei einem bloßen Namen kann Git ein anderes Programm im PATH
+# starten. Auch eine intakte Datei im Stammordner belegt dann keinen Schutz.
+(
+  mkdir suchpfad
+  printf '%s\n' '#!/bin/sh' 'touch fremder-hook-gestartet' > suchpfad/pre-push
+  chmod +x suchpfad/pre-push
+  export PATH="$project/suchpfad:$PATH"
+  git config --local core.hooksPath .
+  assert_rejected 'core.hooksPath' bash scripts/install-push-hook.sh
+  [[ ! -e pre-push && ! -e ki-push-guard-v5.sh ]]
+
+  git config --local core.hooksPath "$project"
+  bash scripts/install-push-hook.sh
+  ./scripts/doctor.sh >/dev/null
+  ./scripts/check.sh >/dev/null
+  assert_blocked git push "$template_url" HEAD:refs/heads/abgelehnt
+  for path in . ./; do
+    git config --local core.hooksPath "$path"
+    assert_rejected 'Integrität nicht prüfbar' ./scripts/doctor.sh
+    assert_rejected 'Integrität nicht prüfbar' ./scripts/check.sh
+    assert_rejected 'core.hooksPath' bash scripts/install-push-hook.sh
+  done
+  [[ ! -e fremder-hook-gestartet ]]
+  cmp scripts/pre-push pre-push
+)
+
 # D05: Der von Git durchlaufene Pfad muss erreichbar bleiben.
 git config --local core.hooksPath 'tools/../.githooks'
 expect 1 bash scripts/install-push-hook.sh

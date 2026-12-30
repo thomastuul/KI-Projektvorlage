@@ -26,6 +26,14 @@ push_sources_ready() {
 push_hook_path() {
   local hook root
   hook=$(git rev-parse --git-path hooks/pre-push) || return 1
+  # Ohne Schrägstrich kann Git den Hook über PATH suchen. Ein vorangestellter
+  # Stammordner würde dann eine andere Datei als die ausgeführte bestätigen.
+  if [[ $hook != */* ]]; then
+    printf 'Push-Hook %s | installiert unbekannt | erwartet %s | Integrität nicht prüfbar\n' \
+      "$hook" "$push_version" >&2
+    echo "Prüfe core.hooksPath. Verwende ein Unterverzeichnis oder einen absoluten Pfad." >&2
+    return 1
+  fi
   if [[ $hook != /* ]]; then
     root=$(pwd -P) || return 1
     hook=$root/$hook

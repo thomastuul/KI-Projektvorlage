@@ -234,6 +234,12 @@ Ziele ohne lokalen Hook. Eine eigenständige ZIP-Kopie braucht kein Git.
 
 Verwende eine vertrauenswürdige Vorlagenfassung. Prüfe im Stammordner mit
 `git rev-parse --git-path hooks/pre-push`, welchen Hook Git verwendet.
+Gibt Git nur `pre-push` aus, etwa bei `core.hooksPath=.`, halte vor dem
+Push an. Git kann dann ein gleichnamiges Programm im Suchpfad `PATH`
+starten. Installation und Diagnose lehnen diesen Fall ab. Verwende nach
+Freigabe ein eigenes Hook-Verzeichnis wie `.githooks` oder einen absoluten
+Verzeichnispfad und prüfe die Einrichtung erneut.
+
 Ein relativer Pfad beginnt im Stammordner. Bei einem Pfad wie
 `tools/../.githooks` muss auch `tools` erreichbar bleiben. Fehlt dieser
 Ordner, halte an und prüfe die Einstellung `core.hooksPath`.

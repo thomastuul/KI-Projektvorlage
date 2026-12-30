@@ -9,7 +9,8 @@ Version 5 trennt die einzige Zielentscheidung in `scripts/push-guard.sh`
 vom Einstieg `scripts/pre-push` und der Diagnose in `scripts/push-setup.sh`.
 Die lokale Diagnose und der Projektcheck prüfen den wirksamen Hook auch
 ohne Remote. Installation und Diagnose verwenden den von Git gelieferten
-Pfad einschließlich aller Zwischenordner vor `..`.
+Pfad einschließlich aller Zwischenordner vor `..`. Einen bloßen Dateinamen
+wie `pre-push` lehnen beide wegen der möglichen Suche über `PATH` ab.
 Der Projektcheck in GitHub Actions prüft nur Arbeitskopie und Ziele.
 Pflegefreigaben bleiben an den physischen Worktree und Pushes aus dessen
 Stammordner gebunden.
