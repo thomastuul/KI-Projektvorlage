@@ -8,7 +8,6 @@
 .template-state
 AGENTS.md
 AUTOR.md
-BEDIENUNG.md
 CHANGELOG.md
 CONTRIBUTING.md
 EINSTEIGER.md
@@ -75,10 +74,6 @@ docs/examples/minimal/test.sh
 docs/examples/sortieren.py
 docs/examples/test_examples.py
 examples/.gitkeep
-lehrvideo/aufnahme.sh
-lehrvideo/projekt-start.sh
-lehrvideo/vorlagen/DREHBUCH.md
-lehrvideo/vorlagen/PLANUNG.md
 prompts/README.md
 prompts/abhaengigkeiten.md
 prompts/abschluss.md

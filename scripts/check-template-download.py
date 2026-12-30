@@ -27,7 +27,6 @@ MAINTENANCE = {'.gitattributes', 'docs/entwicklung/PROJEKTPLAN.md',
 EXECUTABLES = {'scripts/assistants.sh', 'scripts/check.sh', 'scripts/doctor.sh',
                'scripts/project-check.sh.example', 'scripts/template-check.sh',
                'docs/examples/minimal/gruss.sh', 'docs/examples/minimal/test.sh'}
-OPTIONAL_EXECUTABLES = {'lehrvideo/aufnahme.sh', 'lehrvideo/projekt-start.sh'}
 
 
 def load_exceptions(data):
@@ -91,7 +90,7 @@ def inventory(files, modes, worktree=False):
         findings.append(f'{name}: fehlt laut Kopierliste')
     for name in sorted(files.keys() - expected):
         findings.append(f'{name}: nicht in der Kopierliste')
-    for name in sorted((EXECUTABLES | OPTIONAL_EXECUTABLES) & files.keys()):
+    for name in sorted(EXECUTABLES & files.keys()):
         if not modes[name] & stat.S_IXUSR:
             findings.append(f'{name}: nicht ausführbar')
     for name, mode in modes.items():
