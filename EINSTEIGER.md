@@ -12,7 +12,7 @@ Du hast schon eigene Dateien? [Vergleiche sie zuerst](prompts/uebernahme.md).
 
 ## 1. Hol dir eine eigene Kopie
 
-1. [Lade die stabile Version 2.0.1 als ZIP herunter][stabile-version].
+1. [Lade die stabile Version 3.0.0 als ZIP herunter][stabile-version].
    Dafür brauchst du kein GitHub-Konto.
 2. Entpacke die Datei in einen **neuen Ordner**, etwa unter Dokumente.
    Öffne den Ordner, bis du `README.md`, `docs` und `prompts` nebeneinander
@@ -23,7 +23,7 @@ Du hast schon eigene Dateien? [Vergleiche sie zuerst](prompts/uebernahme.md).
 [Frühere Versionen findest du auf GitHub][fruehere-versionen]. Wähle bei der
 gewünschten Version **Source code (zip)**.
 
-[stabile-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v2.0.1.zip
+[stabile-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v3.0.0.zip
 [fruehere-versionen]: https://github.com/thomastuul/KI-Projektvorlage/releases
 
 Hast du schon eine Kopie? Dann kannst du gleich

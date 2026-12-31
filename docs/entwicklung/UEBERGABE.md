@@ -1,11 +1,13 @@
 # Übergabe zur Vorlagenpflege
 
-## Vorbereitung von v3.0.0
+## Freigabe von v3.0.0
 
 Der Umstieg von 2.x ist im [Versionsleitfaden](../RELEASE.md#von-2x-zu-30)
 beschrieben. Die neue Hauptversion berücksichtigt, dass die lokalen
 Prüfskripte in Git-Arbeitskopien einen intakten Push-Hook voraussetzen.
-Das Änderungsprotokoll kennzeichnet die Version als in Vorbereitung.
+Das Änderungsprotokoll nennt den 31. Dezember 2026 als Releasedatum.
+README und beide Einsteigeranleitungen verlinken auf das ZIP zum Tag
+`v3.0.0`.
 
 In einer Archivkopie des Stands `5e9cb3b` wurde der Einstieg mit einem
 Anfängerprompt für sechs Fotolektionen geprüft. Der frische Codex-Chat
@@ -18,11 +20,10 @@ waren die Abschlussprüfungen nach simuliertem Entfernen erfolgreich.
 Das belegt den getesteten Ablauf. Eine Erprobung mit der Zielgruppe
 und eine fachliche Abnahme des Pilotentwurfs stehen aus.
 
-Vor einer späteren Freigabe das Datum im Änderungsprotokoll ergänzen
-und das beabsichtigte stabile Downloadziel in README und beiden
-Einsteigeranleitungen abstimmen. Die Projektwebseite wird separat
-aktualisiert. Vorlagenversion, Filminhalte und Reichweitenmessung werden
-getrennt gepflegt.
+Der tatsächliche Release-Stand ergibt sich aus der
+[Liste der veröffentlichten Versionen](https://github.com/thomastuul/KI-Projektvorlage/releases).
+Die Projektwebseite wird separat aktualisiert. Vorlagenversion, Filminhalte
+und Reichweitenmessung werden getrennt gepflegt.
 
 ## Git-Ziele bei Einrichtung und Pflege
 
