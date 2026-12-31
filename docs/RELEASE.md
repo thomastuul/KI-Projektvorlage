@@ -8,7 +8,8 @@
 
 Das [Änderungsprotokoll](../CHANGELOG.md) beschreibt die Änderungen je
 Version. Für bestehende Projekte gibt es eine
-[Anleitung zum Umstieg von 1.x auf 2.0](#von-1x-zu-20).
+[Anleitung zum Umstieg von 1.x auf 2.0](#von-1x-zu-20) und Hinweise
+[für den Wechsel von 2.x auf 3.0](#von-2x-zu-30).
 Maßgeblich für eine veröffentlichte Fassung ist die
 [Liste der Releases](https://github.com/thomastuul/KI-Projektvorlage/releases).
 Abgeleitete Projekte wählen ihre eigene Version.
@@ -75,6 +76,44 @@ Regeln und Prüfungen des vorhandenen Projekts.
    Vergleiche Diagnose und Prüfungen mit dem Ausgangsstand. Prüfe zusätzlich
    in einem neuen Chat, ob die nächste Aufgabe nachvollziehbar ist. Bestätige
    die Übernahme erst nach erfolgreichem Vergleich.
+
+### Von 2.x zu 3.0
+
+Beim Übernehmen der neuen Prüfskripte ändern sich die Voraussetzungen für
+lokale Git-Arbeitskopien. `./scripts/doctor.sh` und `./scripts/check.sh` ohne
+Option melden einen fehlenden oder fehlerhaften Push-Hook als Fehler, auch
+wenn kein Remote eingerichtet ist. In GitHub Actions prüft der Projektcheck
+die Arbeitskopie und die Push-Ziele ohne lokalen Hook.
+
+1. Sichere deinen Projektordner und probiere den Umstieg in einer getrennten
+   Kopie aus. Erhalte Plan, Übergabe, eigene Inhalte, Lizenzangaben und
+   Projektprofil. Lege in einem eingerichteten Projekt keine
+   `.template-state` an.
+2. Übernimm Anleitungen und Regeln gezielt. Wenn du die neuen Prüfungen
+   übernimmst, übernimm `check.sh`, `doctor.sh`, `validation.sh`,
+   `push-setup.sh`, `push-guard.sh`, `pre-push` und
+   `install-push-hook.sh` aus `scripts/` als zusammengehörigen Satz.
+   Erhalte deine eigene Projektprüfung und den aktiven CI-Workflow.
+3. Prüfe bei Git-Nutzung das tatsächliche Ziel jedes Remotes. Korrigiere ein
+   versehentlich zur Originalvorlage führendes Ziel. Führe dann
+   `./scripts/doctor.sh` aus und prüfe den wirksamen Hook.
+
+   - Steht am erwarteten Pfad `installiert 5 | erwartet 5 | Integrität OK`
+     und meldet die Diagnose kein weiteres Problem mit dem Hook, verwende
+     den vorhandenen Schutz weiter. Das gilt auch für einen globalen Hook.
+   - Fehlt der Hook, installiere den Schutz nach der
+     [Anleitung](INITIALISIERUNG.md#schutz-aktivieren).
+   - Bei einem vorhandenen inkompatiblen Hook folge der
+     [Migrationsanleitung](INITIALISIERUNG.md#bestehende-hooks-auf-version-5-umstellen).
+     Sichere den Hook vor der Umstellung und übernimm kompatible eigene
+     Prüfungen gemäß Anleitung in `pre-push.local`. Ein gemeinsames
+     Hook-Verzeichnis betrifft alle Arbeitskopien, die es verwenden.
+
+4. Kontrolliere nach einer Installation oder Umstellung den Pfad und die
+   Integrität erneut mit `./scripts/doctor.sh`. Wiederhole die zum Projekt
+   passenden Prüfungen, bei automatisierten Projektprüfungen auch
+   `./scripts/check.sh`. Ein Basisprojekt ohne Git kannst du weiter anhand
+   von Plan, Übergabe und Ergebnis ohne Skripte prüfen.
 
 ## Freigabe der Vorlage
 

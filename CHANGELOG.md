@@ -1,5 +1,29 @@
 # Änderungsprotokoll
 
+## v3.0.0 – in Vorbereitung
+
+### Git und Umstieg von 2.x
+
+- Der lokale Push-Hook Version 5 schützt die Originalvorlage vor
+  versehentlichen Pushes aus Projektkopien. Die Diagnose prüft den
+  wirksamen Hook und alle eingerichteten Push-Ziele.
+- In Git-Arbeitskopien verlangen die neuen lokalen Prüfskripte einen
+  intakten Hook, auch ohne Remote. Beim Umstieg können bisher erfolgreiche
+  Aufrufe von `./scripts/doctor.sh` und `./scripts/check.sh` dadurch zunächst
+  fehlschlagen. Basisprojekte ohne Git können weiterhin ohne Skripte
+  eingerichtet werden. Siehe [Umstieg von 2.x](docs/RELEASE.md#von-2x-zu-30).
+
+### Einstieg und Arbeitsablauf
+
+- README und beide Einsteigeranleitungen verlinken direkt auf ein stabiles
+  ZIP und auf frühere Versionen.
+- Die Einrichtung beschreibt den geführten Abschluss, trennt Basisprojekte
+  mit und ohne Git und bietet eine Checkliste für den Dateimanager.
+- Projektregeln und Aufträge zeigen klarer, wie der Assistent beginnt, welche
+  Änderungen eine Freigabe brauchen und wie er den Arbeitsstand prüft.
+- Die MCP-Dokumentation stellt Serena als optionales Werkzeug für die
+  Quellcode-Navigation vor.
+
 ## v2.0.1 – 26.12.2026
 
 - Beim Chatwechsel werden Ergebnisse, Aufgaben und verfügbare Versionen

@@ -1,5 +1,29 @@
 # Übergabe zur Vorlagenpflege
 
+## Vorbereitung von v3.0.0
+
+Der Umstieg von 2.x ist im [Versionsleitfaden](../RELEASE.md#von-2x-zu-30)
+beschrieben. Die neue Hauptversion berücksichtigt, dass die lokalen
+Prüfskripte in Git-Arbeitskopien einen intakten Push-Hook voraussetzen.
+Das Änderungsprotokoll kennzeichnet die Version als in Vorbereitung.
+
+In einer Archivkopie des Stands `5e9cb3b` wurde der Einstieg mit einem
+Anfängerprompt für sechs Fotolektionen geprüft. Der frische Codex-Chat
+stellte eine einzelne Frage zum Lernziel und wartete mit Änderungen.
+Danach wurde die Einrichtung eines privaten Basisprojekts ohne Git in
+einer getrennten Probe durchgespielt. Die eigene Lizenz blieb unvergeben,
+die Vorlagenlizenz wurde unverändert separat abgelegt. Vor dem Abschluss
+meldete die Diagnose nur den Einrichtungsmarker. In einer temporären Kopie
+waren die Abschlussprüfungen nach simuliertem Entfernen erfolgreich.
+Das belegt den getesteten Ablauf. Eine Erprobung mit der Zielgruppe
+und eine fachliche Abnahme des Pilotentwurfs stehen aus.
+
+Vor einer späteren Freigabe das Datum im Änderungsprotokoll ergänzen
+und das beabsichtigte stabile Downloadziel in README und beiden
+Einsteigeranleitungen abstimmen. Die Projektwebseite wird separat
+aktualisiert. Vorlagenversion, Filminhalte und Reichweitenmessung werden
+getrennt gepflegt.
+
 ## Git-Ziele bei Einrichtung und Pflege
 
 Neue Projekte sollen über **Use this template** oder eine lokale ZIP-Kopie
