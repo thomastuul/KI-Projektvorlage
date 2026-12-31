@@ -95,16 +95,25 @@ die Arbeitskopie und die Push-Ziele ohne lokalen Hook.
    `install-push-hook.sh` aus `scripts/` als zusammengehörigen Satz.
    Erhalte deine eigene Projektprüfung und den aktiven CI-Workflow.
 3. Prüfe bei Git-Nutzung das tatsächliche Ziel jedes Remotes. Korrigiere ein
-   versehentlich zur Originalvorlage führendes Ziel. Installiere den Schutz
-   nach der [Anleitung](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
-   Sichere einen vorhandenen Hook vor der Umstellung. Übernimm kompatible
-   eigene Prüfungen gemäß Anleitung in `pre-push.local`. Ein gemeinsames
-   Hook-Verzeichnis betrifft alle Arbeitskopien, die es verwenden.
-4. Führe in der umgestellten Git-Arbeitskopie `./scripts/doctor.sh` aus.
-   Prüfe den wirksamen Pfad, Version 5 und `Integrität OK`. Wiederhole die
-   zum Projekt passenden Prüfungen, bei automatisierten Projektprüfungen
-   auch `./scripts/check.sh`. Ein Basisprojekt ohne Git kannst du weiter
-   anhand von Plan, Übergabe und Ergebnis ohne Skripte prüfen.
+   versehentlich zur Originalvorlage führendes Ziel. Führe dann
+   `./scripts/doctor.sh` aus und prüfe den wirksamen Hook.
+
+   - Steht am erwarteten Pfad `installiert 5 | erwartet 5 | Integrität OK`
+     und meldet die Diagnose kein weiteres Problem mit dem Hook, verwende
+     den vorhandenen Schutz weiter. Das gilt auch für einen globalen Hook.
+   - Fehlt der Hook, installiere den Schutz nach der
+     [Anleitung](INITIALISIERUNG.md#schutz-aktivieren).
+   - Bei einem vorhandenen inkompatiblen Hook folge der
+     [Migrationsanleitung](INITIALISIERUNG.md#bestehende-hooks-auf-version-5-umstellen).
+     Sichere den Hook vor der Umstellung und übernimm kompatible eigene
+     Prüfungen gemäß Anleitung in `pre-push.local`. Ein gemeinsames
+     Hook-Verzeichnis betrifft alle Arbeitskopien, die es verwenden.
+
+4. Kontrolliere nach einer Installation oder Umstellung den Pfad und die
+   Integrität erneut mit `./scripts/doctor.sh`. Wiederhole die zum Projekt
+   passenden Prüfungen, bei automatisierten Projektprüfungen auch
+   `./scripts/check.sh`. Ein Basisprojekt ohne Git kannst du weiter anhand
+   von Plan, Übergabe und Ergebnis ohne Skripte prüfen.
 
 ## Freigabe der Vorlage
 
