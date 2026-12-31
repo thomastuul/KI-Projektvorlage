@@ -1,5 +1,54 @@
 # Übergabe zur Vorlagenpflege
 
+## Git-Ziele bei Einrichtung und Pflege
+
+Neue Projekte sollen über **Use this template** oder eine lokale ZIP-Kopie
+starten. Für Git-Arbeitskopien gilt die
+[Einrichtung und Migration](../INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
+Version 5 trennt die einzige Zielentscheidung in `scripts/push-guard.sh`
+vom Einstieg `scripts/pre-push` und der Diagnose in `scripts/push-setup.sh`.
+Die lokale Diagnose und der Projektcheck prüfen den wirksamen Hook auch
+ohne Remote. Installation und Diagnose verwenden den von Git gelieferten
+Pfad einschließlich aller Zwischenordner vor `..`. Einen bloßen Dateinamen
+wie `pre-push` lehnen beide wegen der möglichen Suche über `PATH` ab.
+Der Projektcheck in GitHub Actions prüft nur Arbeitskopie und Ziele.
+Pflegefreigaben bleiben an den physischen Worktree und Pushes aus dessen
+Stammordner gebunden.
+
+Bei Änderungen der verwalteten Dateien eine neue Schutzversion vergeben.
+Zuerst die geprüfte Logik mit `sha256sum scripts/push-guard.sh` erfassen.
+Den Wert in Einstieg und Diagnose festlegen. Danach die Prüfsumme des
+fertigen Einstiegs mit `sha256sum scripts/pre-push` ermitteln und in der
+Diagnose aktualisieren. Die Installation darf diese Referenzen nie erzeugen.
+Versionsnummer, Dateinamen, Migration und Tests zusammen aktualisieren.
+
+Für die technische Abnahme gelten folgende Prüfungen in isolierten Kopien:
+
+- A01–A06, B01–B07 und D01–D07 in `bash tests/push-target.sh` prüfen
+  Zieladressen, tatsächliche Referenzen, Pflege und Ausführung der Zusätze.
+- C01–C10 und E01–E04 in `bash tests/push-install.sh` prüfen Installation,
+  Beschädigungen, Ausfälle, Diagnose, CI und eigenständige ZIP-Projekte.
+  E05 prüft der verschachtelte Projektordner im Zieltest.
+- E06–E09 im Diff prüfen. Es gibt eine fachliche Entscheidung, keine
+  Suche nach Shell-Anweisungen und keine Auswertung von Meldungen als
+  Schnittstelle. Anleitung und Diagnose unterscheiden Quellstand,
+  Installation und tatsächliche Schutzwirkung.
+- Nach den gezielten Prüfungen `./scripts/check.sh --template` ausführen.
+  Diese Abnahme aktualisiert keine Installation. Gemeinsame Hooks erst
+  nach eigener Freigabe migrieren und am Einsatzort separat prüfen.
+
+Beim nächsten Projektseiten-Update die Einstiegstexte auf diese Einrichtung
+abstimmen. ZIP- und Filmziele sowie Reichweitenmessung benötigen dafür keine
+technischen Änderungen.
+
+## Anleitungen für Mensch und KI
+
+Die Einstiegstabelle in AGENTS.md führt zur passenden Anleitung. Für die
+Einrichtung gilt die Reihenfolge in docs/INITIALISIERUNG.md. Prüfe beim nächsten
+Praxistest auch die manuelle Einrichtung und ob ein Assistent ohne automatische
+Skill-Erkennung die verlinkte Anleitung findet. Für Projektseite, Filmablauf und
+Reichweitenmessung ergibt sich aus diesen Textänderungen kein neuer Ablauf.
+
 ## Wiederaufnahme der Vorlagenpflege
 
 - Stand: Die Übergabe trennt den fachlichen Kontext von veränderlichen

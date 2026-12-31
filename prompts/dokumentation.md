@@ -19,7 +19,8 @@ offen, bis die neue Fassung gemeinsam geprüft wurde.
 ## Anleitung zu einer Software prüfen
 
 ```text
-Vergleiche mit dokumentationspruefung die Anleitung […] mit dem Code.
+Nutze skills/dokumentationspruefung/SKILL.md. Fehlt der Zugriff, bitte
+mich um den bereinigten Text. Vergleiche die Anleitung […] mit dem Code.
 Prüfe Links und Beispiele. Zeige nur belegte Abweichungen und schlage
 mit Fundstelle eine Korrektur vor. Ändere bis zur Freigabe nichts.
 ```

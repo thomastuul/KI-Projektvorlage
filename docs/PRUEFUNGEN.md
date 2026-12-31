@@ -6,7 +6,10 @@
   ist und was du selbst entscheiden musst. Kannst du etwa eine beschriebene
   Übung allein nachvollziehen? Öffne die [Übergabe](UEBERGABE.md). Vergleiche
   den nächsten Schritt mit dem tatsächlichen Ergebnis. Nenne fehlende Belege.
-  Dafür brauchst du weder Terminal noch zusätzliche Software.
+  Für diese fachliche Prüfung brauchst du weder Terminal noch zusätzliche
+  Software. Verwendest du Git, prüfe vor der
+  [Freigabe](INITIALISIERUNG.md#3-abschluss) zusätzlich mit
+  `./scripts/doctor.sh` die Arbeitskopie, den Hook und die Push-Ziele.
 - **Mit Projektprüfungen** – Kombiniere diese Beurteilung mit wiederholbaren
   technischen Tests. Bei der Einrichtung gehört eine gezielte Gegenprobe dazu.
   Teste zum Beispiel, ob ein absichtlich falscher Gruß tatsächlich auffällt.
@@ -20,14 +23,21 @@
 
 `./scripts/doctor.sh --requirements` nennt die Werkzeuge für den aktuellen
 Zustand. In einer frischen Vorlage zeigt es die Voraussetzungen **für die
-Vorlagenprüfung**. Die Idee besprechen und ein Basisprojekt einrichten kannst
-du auch dann, wenn hier etwas fehlt.
+Vorlagenprüfung**. Für die Diagnose mit `./scripts/doctor.sh` brauchst du
+Bash, `dirname`, `grep` und `cat`.
 
-| Profil                               | Benötigte Werkzeuge                 |
-| ------------------------------------ | ----------------------------------- |
-| Freiwillige Diagnose im Basisprojekt | Bash, dirname, grep, cat            |
-| Lokale Projektprüfung                | Dazu cksum und eigene Prüfwerkzeuge |
-| GitHub-Projekt                       | Zusätzlich Git und Ruby mit YAML    |
+| Profil                | Voraussetzungen                                |
+| --------------------- | ---------------------------------------------- |
+| Basisprojekt ohne Git | Keine Prüfwerkzeuge nötig, Diagnose freiwillig |
+| Basisprojekt mit Git  | Diagnose vor der Freigabe erforderlich         |
+| Lokale Projektprüfung | Diagnose, cksum und eigene Prüfwerkzeuge       |
+| GitHub-Projekt        | Wie lokal, zusätzlich Git und Ruby mit YAML    |
+
+In einer Git-Arbeitskopie benötigen die lokalen Prüfungen auch ohne Remote
+Git, `sha256sum` und `sed`. Die Diagnose nennt Pfad, installierte und erwartete
+Version sowie den Integritätsstatus des [Push-Schutzes](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
+Die Vorlagenprüfung testet in getrennten Kopien. Prüfe die tatsächlich
+verwendete Installation separat mit `./scripts/doctor.sh`.
 
 Die vollständige Vorlagenprüfung benötigt auch im entpackten ZIP Git für
 die Testprojekte, Ruby mit YAML, Python 3 und Unix-Werkzeuge wie GNU sed,
@@ -73,19 +83,25 @@ eine Option. Für technische Details zur gewählten Arbeitsweise nutze
 
 Starte die Befehle im Hauptverzeichnis deiner Kopie.
 
-- `./scripts/check.sh --minimal` prüft die Grundstruktur, die mit Git erfassten
-  Änderungen (Diff) bei eigenem Git und die Bash-Syntax der Prüfskripte und
-  von `examples/*.sh`.
+- `./scripts/check.sh --minimal` prüft die Grundstruktur und die Bash-Syntax
+  der Prüfskripte und von `examples/*.sh`. Wenn die Projektkopie ein eigenes
+  Git-Repository hat, prüft der Befehl den Git-Diff der unvorgemerkten und
+  vorgemerkten Änderungen ausschließlich auf Konfliktmarker und Leerraumfehler.
 - `./scripts/check.sh --template` prüft die Vorlage samt CI-Konfiguration.
   Diesen Befehl nutzt die mitgelieferte CI.
 - `./scripts/check.sh --structure-only` prüft Grundstruktur, Skriptsyntax
   und einfache lokale Dateilinks. Das ist bei reinen Textänderungen nützlich.
 - `./scripts/doctor.sh` meldet offene Schritte und führt keinen Projektcode
   aus. Bei einer frischen Vorlage sind offene Aufgaben und Code 1 normal.
-- `./scripts/check.sh` bricht bei vorhandener `.template-state` mit Code 2 ab.
+- `./scripts/check.sh` bricht bei vorhandener `.template-state` mit Code 2 ab,
+  sofern alle vorherigen Prüfungen erfolgreich waren. Vergleiche vor der
+  [Freigabe](INITIALISIERUNG.md#3-abschluss) auch die Meldung.
   Nach der Einrichtung kontrolliert es Plan, Übergabe, Verweise und gewähltes
   Profil. Im Basisprojekt endet die optionale Prüfung hier. In den technischen
   Varianten folgen Architektur, Workflow, Nachweis und die eigene Projektprüfung.
+  Bei Git prüft es die Arbeitskopie und alle eingerichteten Push-Ziele.
+  Bei einem lokalen Aufruf prüft es auch ohne Remote den
+  [wirksamen Push-Hook](INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern).
 
 Die Linkprüfung erfasst einfache relative Markdown-Dateilinks in den
 Hauptdokumenten, direkt in `docs/`, in den Entscheidungen, Aufträgen und
@@ -133,12 +149,13 @@ your-format-check-command
 ## Schutz des Vorlagen-Downloads
 
 Die Vorlagenprüfung vergleicht den Arbeitsbaum mit
-`scripts/template-files.txt`. Bei eigenem Git prüft sie zusätzlich das
-ZIP von `HEAD` gegen die Liste aus **diesem Commit**. So bleiben lokale
-Änderungen und der letzte Commit getrennt. Unversionierte, von Git ignorierte
-Dateien zählen nicht zum Git-Bestand. Ohne eigenes Git wird nur die entpackte
-Kopie geprüft. Verwende für diesen Test einen frischen Ordner ohne zusätzliche
-Dateien. Ein übergeordnetes Git-Projekt gehört nicht dazu.
+`scripts/template-files.txt`. Wenn die Projektkopie ein eigenes Git-Repository
+hat, vergleicht sie das ZIP von `HEAD` mit der Liste aus **diesem Commit**.
+So bleiben lokale Änderungen und der letzte Commit getrennt. Unversionierte,
+von Git ignorierte Dateien zählen nicht zum Git-Bestand. Ohne eigenes
+Git-Repository wird nur die entpackte Kopie geprüft. Verwende für diesen Test
+einen frischen Ordner ohne zusätzliche Dateien. Ein übergeordnetes Git-Projekt
+gehört nicht dazu.
 
 Ein vorhandenes ZIP kannst du direkt prüfen. Ersetze den Beispielpfad.
 

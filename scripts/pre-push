@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# KI-Projektvorlage pre-push: 5
+set -euo pipefail
+
+[[ $# == 2 ]] || exit 2
+directory=$(dirname -- "$0")
+guard=$directory/ki-push-guard-v5.sh
+expected=0d1c36fcda50b3f0d591c89cbfbff711a8f7f54c808a49fb079de054c3c5b62d
+if [[ ! -f $guard || -L $guard ]] || ! sum=$(sha256sum < "$guard") ||
+   [[ $sum != "$expected  -" ]]; then
+  echo "Push-Schutz unvollständig. Installation und sha256sum prüfen." >&2
+  exit 1
+fi
+
+# Die Referenzen auf stdin gehören vollständig dem nachgelagerten Hook.
+# shellcheck source=scripts/push-guard.sh
+source "$guard" </dev/null || exit 1
+check_target "$2" </dev/null || exit 1
+
+extension=$directory/pre-push.local
+if [[ -e $extension || -L $extension ]]; then
+  if [[ ! -f $extension || -L $extension || ! -x $extension ]]; then
+    echo "pre-push.local muss eine ausführbare reguläre Datei sein." >&2
+    exit 1
+  fi
+  exec "$extension" "$@"
+fi

@@ -46,7 +46,7 @@ case "${1:-}" in
     exec ./scripts/template-check.sh
     ;;
   --minimal|--structure-only)
-    for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/validation.sh; do
+    for script in scripts/check.sh scripts/template-check.sh scripts/doctor.sh scripts/validation.sh scripts/pre-push scripts/push-guard.sh scripts/push-setup.sh scripts/install-push-hook.sh; do
       if [[ -f "$script" ]]; then
         bash -n "$script"
       fi
@@ -75,6 +75,12 @@ case "${1:-}" in
     exit 2
     ;;
 esac
+
+push_check=--check-setup
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+  push_check=--check-remotes
+fi
+push_guard_ready "$push_check"
 
 if [[ $state == template || $state == preparing ]]; then
   echo "Das Projekt ist noch nicht fertig eingerichtet." >&2

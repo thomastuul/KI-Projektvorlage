@@ -19,6 +19,13 @@ for mode in basis local github; do
   [[ $(grep -c '^\[ \]' <<< "$overview") == 5 ]]
   [[ $(grep -c '^\[OFFEN\]' <<< "$details") == 5 ]]
 
+  # Verweise auf die Übergabe müssen auch mit dem englischen Abschnitt funktionieren.
+  if [[ $mode == basis ]]; then
+    sed -i 's/^## Neuer Chat$/## New chat/' docs/UEBERGABE.md
+    grep -Fxq '## New chat' docs/UEBERGABE.md
+    ruby scripts/docs-check.rb
+  fi
+
   mkdir LICENSES
   mv LICENSE LICENSES/KI-Projektvorlage-Apache-2.0.txt
   mv AUTOR.md docs/HERKUNFT.md

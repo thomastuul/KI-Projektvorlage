@@ -12,6 +12,7 @@ expect 0 ./scripts/check.sh
   cd verlauf
   export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
   git init -q -b redaktion
+  bash "$root/scripts/install-push-hook.sh"
   git config user.name Beispiel
   git config user.email test@example.invalid
   git add .
@@ -94,7 +95,7 @@ cp -R .basisprojekt README.md AGENTS.md docs scripts prompts LICENSES copy/
 cd copy
 echo 'Hinweis  ' >> ../README.md
 git -C .. add README.md
-expect 0 ./scripts/check.sh
+expect 1 ./scripts/check.sh
 expect 0 ./scripts/check.sh --structure-only
 ln -s ../.git .git
 expect 1 ./scripts/check.sh

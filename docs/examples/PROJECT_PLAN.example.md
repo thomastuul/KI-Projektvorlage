@@ -37,11 +37,10 @@ der bei der Einrichtung übernommen werden muss.
 
 ## Technischer Rahmen
 
-- vorhandene Ausführungsumgebung und Werkzeuge: Wird bei der Projekteinrichtung
-  festgelegt.
+- Ausführungsumgebung und Werkzeuge werden bei der Projekteinrichtung festgelegt.
 - berührte Schnittstellen und Daten: Lokale CSV-Dateien; keine externen Dienste.
 - vorgesehene Prüfungen: Unit-Tests für Regeln, CLI-Aufruf mit Beispieldatei,
-  vollständiger `./scripts/check.sh`.
+  Aufruf von `./scripts/check.sh`.
 - Wo kann das Programm ausgeführt werden? Lokale Entwicklungsumgebung und CI
   unter Linux; weitere Plattformen nach Bedarf.
 

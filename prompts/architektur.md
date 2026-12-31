@@ -1,6 +1,10 @@
 # Architektur
 
+Die KI prüft nur lesend. Beispiel für deine Angaben – Verfolge die Eingabe eines
+Betrags bis zur Anzeige der neuen Summe.
+
 ```text
-Prüfe mit dem Skill architekturpruefung den Ablauf […] und priorisiere die
-Folgen für Nutzer.
+Arbeite nur lesend nach skills/architekturpruefung/SKILL.md.
+Fehlt der Zugriff, bitte mich um den bereinigten Anleitungstext.
+Verfolge den Nutzerablauf […]. Belege Abweichungen und ordne sie nach ihrer Auswirkung.
 ```

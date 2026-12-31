@@ -38,10 +38,12 @@ deiner Freigabe bleiben bestehen.
 
 ## Wenn die Werkzeugwahl noch unklar ist
 
-Beginne beim gewünschten Ergebnis. Für ein **Basisprojekt** reichen
-Projektplan, Übergabe und eine fachliche Prüfung. Eine komplette Kopie
-richtest du mit der [Anleitung zur Einrichtung](docs/INITIALISIERUNG.md)
-ein. Dafür brauchst du im Basisprojekt weder Bash noch Git.
+Beginne beim gewünschten Ergebnis. Für ein **Basisprojekt ohne Git** reichen
+Projektplan, Übergabe und eine fachliche Prüfung. Dafür brauchst du keine
+Skripte. Nutzt du Git, prüfe vor der Freigabe zusätzlich den
+[Push-Schutz](docs/INITIALISIERUNG.md#git-push-ziel-prüfen-und-absichern)
+mit `./scripts/doctor.sh`. Folge für eine vollständige Kopie der
+[Anleitung zur Einrichtung](docs/INITIALISIERUNG.md).
 
 Für ein Projekt **mit Projektprüfungen** vereinbart ihr zusätzlich die
 Werkzeuge, wiederholbare Tests und den Betrieb lokal oder auf GitHub.
@@ -69,7 +71,7 @@ noch offen.“
 Minute. Vor dem Dreh will ich die Übung mit einer Testperson ausprobieren.
 Erzeuge noch keine Medien.“
 
-[Zum Drehbuch und der Übergabe](docs/examples/fotografie/README.md)
+[Zum Drehbuch und zur Übergabe](docs/examples/fotografie/README.md)
 
 ## Kombiniertes Projekt
 
@@ -110,8 +112,10 @@ Vorlage. Die Skripte müssen ausführbar sein.
 ./scripts/check.sh --minimal
 ```
 
-Bei vorhandener `.template-state` prüft der Befehl die Grundstruktur,
-Bash-Syntax und gegebenenfalls Git-Änderungen. Er startet keine Projekttests.
+Bei vorhandener `.template-state` prüft der Befehl die Grundstruktur und die
+Bash-Syntax. Wenn die Projektkopie ein eigenes Git-Repository hat, prüft er den
+Git-Diff der unvorgemerkten und vorgemerkten Änderungen ausschließlich auf
+Konfliktmarker und Leerraumfehler. Er startet keine Projekttests.
 Ohne Option meldet `./scripts/check.sh` bis zum Abschluss der Einrichtung
 einen Fehler. Lass die Kennzeichnung während des Versuchs bestehen.
 

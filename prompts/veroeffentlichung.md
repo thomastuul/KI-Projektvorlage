@@ -1,5 +1,7 @@
 # Eine Veröffentlichung vorbereiten
 
+Nur die Weitergabe prüfen und im Chat vorbereiten.
+
 ```text
 Prüfe nur lesend, welche Fassung wir wem und wo zugänglich machen möchten.
 Vergleiche den geplanten Umfang mit den Abnahmen, Prüfergebnissen und
@@ -14,7 +16,9 @@ die Lizenzkopie, erforderliche Hinweise, Kennzeichnung geänderter Dateien
 und gegebenenfalls übernommene NOTICE-Angaben. Nenne ungeklärte Rechte und
 fehlende Einwilligungen ausdrücklich.
 
-Bei einem Git-Projekt verwende für die Prüfung zusätzlich git-abschluss.
+Bei einem Git-Projekt verwende für die Prüfung zusätzlich
+skills/git-abschluss/SKILL.md. Bitte bei fehlendem Zugriff um den
+bereinigten Anleitungstext.
 Entwirf eine kurze Beschreibung der Fassung im Chat. Ändere nichts,
 versende nichts und veröffentliche nichts.
 ```

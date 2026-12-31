@@ -33,6 +33,19 @@ hängt von den tatsächlich verwendeten Werkzeugen und Diensten ab.
 - **Relevant, wenn:** Das Projekt Bibliotheken, Frameworks oder Werkzeuge nutzt,
   deren aktuelle Dokumentation während der Implementierung geprüft werden muss.
 
+## Serena
+
+- **Zweck:** Gibt Entwicklungsassistenten Zugriff auf Quellcodesymbole wie
+  Funktionen, Klassen und ihre Referenzen.
+- **Hilft bei:** Dem Auffinden von Definitionen und Aufrufstellen, dem gezielten
+  Bearbeiten von Funktionen und dem Umbenennen von Symbolen.
+- **Relevant, wenn:** Ein Projekt viele zusammenhängende Quelldateien hat und
+  Serena die eingesetzte Sprache unterstützt. Für die KI-Projektvorlage ist
+  Serena optional. Die Einrichtung und die Projektprüfungen benötigen den
+  Server nicht.
+
+[Serena-Dokumentation](https://oraios.github.io/serena/01-about/025_features.html)
+
 ## Playwright MCP
 
 - **Zweck:** Ermöglicht die strukturierte Steuerung und Untersuchung eines
@@ -41,8 +54,8 @@ hängt von den tatsächlich verwendeten Werkzeugen und Diensten ab.
   Nachstellen von Browserfehlern und der Untersuchung interaktiver
   Nutzerabläufe.
 - **Relevant, wenn:** Das Projekt eine Weboberfläche, browsergestützte
-  Nutzerabläufe, HTTP-APIs mit UI-Bezug oder ein Administrationsfrontend hat;
-  für reine Kommandozeilenprogramme meist nicht erforderlich.
+  Nutzerabläufe, HTTP-APIs mit UI-Bezug oder ein Administrationsfrontend hat.
+  Für reine Kommandozeilenprogramme ist Playwright meist nicht erforderlich.
 
 ## Filesystem MCP
 
@@ -77,17 +90,17 @@ hängt von den tatsächlich verwendeten Werkzeugen und Diensten ab.
   Images, Deployments und Cluster bereit.
 - **Hilft bei:** Der Untersuchung von Logs, Containerzuständen,
   Deploymentfehlern und Unterschieden zwischen Entwicklungs- und
-  Ausführungsumgebungumgebungen.
+  Laufzeitumgebungen.
 - **Relevant, wenn:** Anwendungen in Containern gebaut, getestet oder betrieben
-  werden oder ihre Ausführungsumgebungumgebung über Kubernetes verwaltet wird.
+  werden oder Kubernetes ihre Laufzeitumgebung verwaltet.
 
 ## Sentry- und Monitoring-MCPs
 
-- **Zweck:** Binden Fehlerüberwachung, Ereignisse und
-  Ausführungsumgebungdiagnosen aus Monitoring-Plattformen ein.
+- **Zweck:** Binden Fehlerüberwachung, Ereignisse und Laufzeitdiagnosen aus
+  Monitoring-Plattformen ein.
 - **Hilft bei:** Der Zuordnung von Produktionsfehlern zu Quellcode, Releases und
-  auffälligen Ausführungsumgebungereignissen.
-- **Relevant, wenn:** Produktionsfehler, Ausführungsumgebungereignisse oder
+  auffälligen Ereignissen zur Laufzeit.
+- **Relevant, wenn:** Produktionsfehler, Ereignisse zur Laufzeit oder
   Releases mit dem Quellcode abgeglichen werden sollen. Bei nativen Programmen
   sind Symbole und Release-Zuordnung besonders wichtig.
 
@@ -121,7 +134,7 @@ benötigt nicht zwingend einen MCP-Server. Typische Beispiele sind:
 - Build- und Paketwerkzeuge wie `cmake`, `make`, `npm`, `uv`, `cargo` oder `go`,
 - Test- und Qualitätswerkzeuge wie `ctest`, `pytest`, `vitest`, `cargo test`,
   `go test`, `ruff`, `eslint`, `clang-tidy` oder `cppcheck`,
-- Debugger und Ausführungsumgebungprüfungen wie `gdb`, `lldb`, `debugpy`,
+- Debugger und Werkzeuge für Laufzeitprüfungen wie `gdb`, `lldb`, `debugpy`,
   AddressSanitizer, UndefinedBehaviorSanitizer, ThreadSanitizer oder `valgrind`.
 
 Direkte, im Repository dokumentierte Befehle sind für diese Werkzeuge häufig

@@ -12,13 +12,19 @@ Du hast schon eigene Dateien? [Vergleiche sie zuerst](prompts/uebernahme.md).
 
 ## 1. Hol dir eine eigene Kopie
 
-1. Öffne die [Vorlage auf GitHub](https://github.com/thomastuul/KI-Projektvorlage).
-   Wähle **Code → Download ZIP**. Dafür brauchst du kein GitHub-Konto.
+1. [Lade die stabile Version 2.0.1 als ZIP herunter][stabile-version].
+   Dafür brauchst du kein GitHub-Konto.
 2. Entpacke die Datei in einen **neuen Ordner**, etwa unter Dokumente.
    Öffne den Ordner, bis du `README.md`, `docs` und `prompts` nebeneinander
    siehst. Das ist dein Projektordner.
 3. Arbeite in diesem Ordner. Das ZIP bleibt als unveränderte Vorlage erhalten.
    Entpacke es nie über ein vorhandenes Projekt.
+
+[Frühere Versionen findest du auf GitHub][fruehere-versionen]. Wähle bei der
+gewünschten Version **Source code (zip)**.
+
+[stabile-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v2.0.1.zip
+[fruehere-versionen]: https://github.com/thomastuul/KI-Projektvorlage/releases
 
 Hast du schon eine Kopie? Dann kannst du gleich
 [dein Projekt starten](#3-starte-dein-eigenes-projekt).
@@ -102,13 +108,15 @@ Wenn der Vorschlag passt, gib genau diesen Umfang frei. Zum Beispiel
 erste Übung. Halte den Stand fest. Installiere und veröffentliche nichts.“
 Das restliche Buch bleibt offen.
 
-**Einrichtung abschließen** – Bei einer vollständigen Kopie kennzeichnet
-die versteckte Datei `.template-state` eine noch offene Einrichtung. Lass
-dir den Plan, die erste Übergabe und die Prüfergebnisse zeigen. Kannst du
-den nächsten Schritt allein aus den Dateien erkennen? Erst wenn das klappt
-und die [Prüfungen zum gewählten Projekt](docs/INITIALISIERUNG.md#3-abschluss)
-passen, gib das Entfernen von `.template-state` gesondert frei.
-Prüfe danach den Stand erneut. Die Abnahme deiner Übung folgt getrennt.
+**Einrichtung abschließen** – Bei einer vollständigen Kopie kennzeichnet die
+versteckte Datei `.template-state` eine noch offene Einrichtung. Lass dir den
+Plan, die erste Übergabe und die Prüfergebnisse zeigen. Kannst du den nächsten
+Schritt allein aus den Dateien erkennen? Erst wenn das klappt und die
+[Prüfungen zum gewählten Projekt](docs/INITIALISIERUNG.md#3-abschluss) passen,
+gib das Entfernen von `.template-state` gesondert frei. Prüfe danach den Stand
+erneut. Wenn du die Dateien selbst verwaltest, nutze die
+[Checkliste für den Dateimanager](docs/INITIALISIERUNG.md#basisprojekt). Die
+Abnahme deiner Übung folgt getrennt.
 
 ## 5. Nutze das Ergebnis
 

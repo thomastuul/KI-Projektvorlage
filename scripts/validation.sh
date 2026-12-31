@@ -65,6 +65,12 @@ project_links_ready() {
   return "$failed"
 }
 
+push_guard_ready() (
+  # shellcheck source=scripts/push-setup.sh
+  source scripts/push-setup.sh || exit 1
+  check_push_repository "$1"
+)
+
 project_ready() {
   local script=scripts/project-check.sh
   local inert='^[[:space:]]*(#.*|(set([[:space:]][^;&|]*)?|(echo|printf)([[:space:]][^;&|]*)?|true|:|exit([[:space:]]+0)?)[[:space:]]*(#.*)?)?[[:space:]]*$'
@@ -168,6 +174,10 @@ requirements() {
   elif [[ ! -f .basisprojekt ]]; then
     tools+=(cksum)
     if [[ ! -f .local-only ]]; then tools+=(ruby git); fi
+  fi
+  if [[ " ${tools[*]} " != *" sha256sum "* && ( -e .git || -L .git ) ]]; then
+    if [[ " ${tools[*]} " != *" git "* ]]; then tools+=(git); fi
+    tools+=(sha256sum sed)
   fi
   for tool in "${tools[@]}"; do
     if command -v "$tool" >/dev/null; then

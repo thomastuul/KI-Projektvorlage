@@ -9,6 +9,14 @@ Videoreihe planen oder eine Lernplattform mit Videos und Software entwickeln.
 [Projektwebseite][site] ·
 [Video ansehen · 1:24 Min.][video]
 
+**[Stabile Version 2.0.1 als ZIP herunterladen][stabile-version]** ·
+[Frühere Versionen][fruehere-versionen]
+
+Für den ZIP-Download brauchst du kein GitHub-Konto.
+
+[stabile-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v2.0.1.zip
+[fruehere-versionen]: https://github.com/thomastuul/KI-Projektvorlage/releases
+
 ## Was möchtest du tun?
 
 1. **[Kennenlernen](docs/examples/fotografie/README.md)** – Probiere einen
@@ -88,6 +96,8 @@ einzeln prüfen, sichern und abschließen. [Der Projektablauf](docs/PROJEKTABLAU
 
 ## Checkliste zur Projekteinrichtung
 
+- [Eigene Kopie anlegen](docs/INITIALISIERUNG.md#1-vorlage). Nutze auf GitHub
+  **Use this template** oder entpacke lokal das ZIP.
 - [Projektart, Umfang und Arbeitsweise vereinbaren](docs/PROJEKTABLAUF.md).
 - [Einrichtung als Basisprojekt oder mit Projektprüfungen wählen](docs/INITIALISIERUNG.md).
 - [Ergebnis prüfen](docs/PRUEFUNGEN.md) und [Stand festhalten](docs/UEBERGABE.md).
@@ -117,4 +127,5 @@ eigenen Inhalte entscheidest du getrennt. Beides kann offenbleiben.
 [![License](https://img.shields.io/github/license/thomastuul/KI-Projektvorlage)](LICENSE)
 
 Die Projektwebseite, ihre Filme und die Reichweitenanalyse werden getrennt
-gepflegt. Der ZIP-Download auf GitHub enthält die Vorlage aus dem Hauptbranch.
+gepflegt. Das GitHub-Menü **Code → Download ZIP** lädt den Stand des
+ausgewählten Branches. Der Download oben führt direkt zur Version 2.0.1.
