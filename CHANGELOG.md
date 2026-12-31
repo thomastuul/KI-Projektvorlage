@@ -1,6 +1,6 @@
 # Änderungsprotokoll
 
-## v3.0.0 – in Vorbereitung
+## v3.0.0 – 31.12.2026
 
 ### Git und Umstieg von 2.x
 
