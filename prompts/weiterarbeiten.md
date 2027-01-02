@@ -40,6 +40,8 @@ einplanen, später prüfen oder weglassen sollten. Lass mich entscheiden.
 
 ## Eine Fassung prüfen
 
+[Anleitung zur Ergebnisprüfung](../skills/ergebnispruefung/SKILL.md)
+
 ```text
 Prüfe […] anhand der vereinbarten Kriterien und vergleiche die Fassung
 mit dem bisherigen Stand. Ordne jeder Erwartung eine Beobachtung und

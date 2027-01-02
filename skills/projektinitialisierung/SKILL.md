@@ -46,6 +46,11 @@ Angaben einzeln in Alltagssprache. Überspringe Bekanntes und akzeptiere
 - Beim Basisprojekt prüfe die Verweise und den Wiedereinstieg ohne alten Chat.
   Prüfe die vereinbarten Kriterien am Ergebnis, soweit es vorliegt. Nenne
   fehlende fachliche Prüfungen und ausstehende Abnahmen.
+- Bei unklarem Prüfergebnis nutze die
+  [Ergebnisprüfung](../ergebnispruefung/SKILL.md). Wenn ein neuer Chat die
+  falsche Anleitung wählt, untersuche die
+  [Anweisungen](../anweisungspruefung/SKILL.md). Beides ist ohne Installation
+  anhand der zugänglichen Unterlagen möglich.
 - Bei automatisierten Projektprüfungen verlange zusätzlich den erfolgreichen
   Normalfall und die gezielt scheiternde Gegenprobe samt Nachweis.
 - Bei Git prüfe auch Arbeitskopie, Entwicklungszweig und Ziel. Bei Übernahmen

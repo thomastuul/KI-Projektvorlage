@@ -43,6 +43,19 @@ Anleitung. Falls du die Dateien nicht öffnen kannst, frage nach ihrem Inhalt.
 Ohne Dateizugriff gibst du die Regeln und die gewählte Anleitung als Text mit.
 Prüfe vor der Weitergabe, ob sie vertrauliche Projektdaten enthalten.
 
+## Findet ein neuer Chat die richtige Anleitung?
+
+Mit der [Anweisungsprüfung](../skills/anweisungspruefung/SKILL.md) kannst
+du einen Wechsel vor einer längeren Pause erproben. Notiere für dich,
+welchen Schritt der Assistent finden soll und wo er warten muss. Stelle
+in einem frischen Chat nur die übliche Frage. Vergleiche die gewählte
+Quelle und die erste Handlung mit deiner Erwartung.
+
+Probiere in einem anderen Chat auch eine verwandte Frage aus. Wer nur den
+Stand wissen möchte, hat damit keine Bearbeitung beauftragt. Fehlt der
+Dateizugriff, unterscheide diesen Fall von einer missverständlichen
+Anleitung. [Prüfauftrag für den Wechsel](../prompts/uebergabe.md#den-startauftrag-prüfen)
+
 ## Einrichtung in der Kopie der Vorlage
 
 Für ein Basisprojekt genügt der obige Auftrag. Lass die KI vor dem

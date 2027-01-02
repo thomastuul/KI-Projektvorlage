@@ -1,5 +1,17 @@
 # Änderungsprotokoll
 
+## v3.1.0 in Vorbereitung
+
+- Die [Ergebnisprüfung](skills/ergebnispruefung/SKILL.md) beurteilt einzelne
+  Aussagen und trennt Belege von der persönlichen Abnahme.
+- Die [Anweisungsprüfung](skills/anweisungspruefung/SKILL.md) prüft in einem
+  neuen Chat, ob die richtige Anleitung und der Haltepunkt erkennbar sind.
+- Die Änderungsprüfung verfolgt indirekte Folgen bis zu den betroffenen
+  Ergebnissen und früheren Abnahmen.
+- Testplanung und Architekturprüfung berücksichtigen wiederholte Aufträge,
+  Abbrüche und den Wiederanlauf. Das Einrichtungsformat bleibt erhalten.
+  [Umstieg von 3.0](docs/RELEASE.md#von-30-auf-31)
+
 ## v3.0.0 – 31.12.2026
 
 ### Git und Umstieg von 2.x

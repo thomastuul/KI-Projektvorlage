@@ -19,6 +19,37 @@
 [Werkzeuge für dein Betriebssystem](VORAUSSETZUNGEN.md) ·
 [Befehle ausführen](TERMINAL.md) · [Hilfe](HILFE.md)
 
+## Eine Aussage prüfen
+
+Nutze die [Ergebnisprüfung](../skills/ergebnispruefung/SKILL.md) für
+eine konkrete Fassung. Für eine [Fotolektion](examples/fotografie/PILOT.md)
+können drei Aussagen gleichzeitig zu verschiedenen Urteilen führen.
+
+- **Bestätigt.** Die vier geplanten Szenen dauern zusammen 60 Sekunden.
+  Die Abschnitte umfassen 10, 15, 15 und 20 Sekunden.
+- **Widerlegt.** Die Behauptung, alle vier Szenen seien gleich lang,
+  scheitert schon am Vergleich der ersten beiden Abschnitte.
+- **Nicht feststellbar.** Ob eine Anfängerin alle Schritte in einer Minute
+  schafft, bleibt ohne Praxisprobe offen.
+
+Die [Übergabe des Fotoprojekts](examples/fotografie/docs/UEBERGABE.md)
+hält die ausstehende Probe fest. Auch ein bestätigtes Kriterium ersetzt
+keine Abnahme. [Prüfauftrag zum Kopieren](../prompts/pruefung.md)
+
+## Wiederholbare Vorgänge testen
+
+Ein Import soll dieselbe Lieferung nach einem Abbruch fortsetzen können.
+Plane mit der [Testplanung](../skills/testplanung/SKILL.md) zunächst einen
+vollständigen Lauf mit erfundenen Daten. Vergleiche damit einen zweiten
+Lauf derselben Lieferung und einen Neustart nach der Buchung, aber vor
+dem Export. In beiden Fällen muss der Bericht vollständig sein und jede
+Buchung genau einmal vorkommen. Eine neue Lieferung mit eigener Kennung
+und demselben Betrag muss dagegen eine weitere Buchung erzeugen.
+
+Bei möglichen gleichzeitigen Läufen prüfe auch diesen Fall. Verwende für
+solche Versuche eine freigegebene Testkopie ohne echte Außenwirkung.
+Eine geplante Probe ist noch kein durchgeführter Test.
+
 ## Voraussetzungen und optionale Prüfungen
 
 `./scripts/doctor.sh --requirements` nennt die Werkzeuge für den aktuellen

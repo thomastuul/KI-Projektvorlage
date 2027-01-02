@@ -119,6 +119,10 @@ scene. Try the steps with a camera. Can a beginner reproduce both photos?
 Ask for a specific revision if needed. Repeat the test, then decide whether
 to accept this version. [Compare an example script](examples/fotografie/en/PILOT.md).
 
+Ask the assistant to use the [result check](../skills/ergebnispruefung/SKILL.md)
+and reply in English. A 60-second scene plan tells you the planned duration.
+Only a timed rehearsal shows how long it takes to perform.
+
 **Save and finish.** Confirm the notes match the files. Save and close
 them. Copy the folder to a separate backup location and open the copy to
 check it. Keep working in the original. Repeat for the next lesson or
@@ -134,6 +138,10 @@ risks, unfinished work or restart instructions affect the next session.
 A commit, push, pull request, merge, branch switch or routine test alone
 requires no update. Keep dates and revisions as evidence of specific
 events. Existing handoffs remain valid without a current commit ID.
+
+Try the [instruction check](../skills/anweisungspruefung/SKILL.md) in a
+fresh chat. Give it your usual request without hints. Check which source
+it used and where it stopped for approval.
 
 If you have a text-only chat, save these notes yourself. For
 example, after drafting but before testing, you might have these two files.

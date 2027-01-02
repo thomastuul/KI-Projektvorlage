@@ -17,13 +17,15 @@ Kopiere den passenden Textblock in den Chat. Ersetze Platzhalter wie
 - [Ein eigenes Projekt in Teilschritten einrichten](initialisierung.md)
 - [Nach dem Standabgleich die nächste Etappe planen oder eine Fassung prüfen](weiterarbeiten.md)
 - [Projektunterlagen und verschiedene Fassungen vergleichen](dokumentation.md)
+- [Ein Ergebnis prüfen](pruefung.md)
 - [Pausieren und für später sichern](uebergabe.md)
+- [Den Startauftrag prüfen](uebergabe.md#den-startauftrag-prüfen)
 - [Abschließen oder in den Betrieb übergeben](abschluss.md)
 - [Eine Veröffentlichung vorbereiten](veroeffentlichung.md)
 
 ## Zusätzlich für Software
 
-- [Neue Funktion](funktionsauftrag.md) und [Änderungen prüfen](pruefung.md)
+- [Neue Funktion](funktionsauftrag.md) und [Änderungen prüfen](pruefung.md#änderungen-und-ihre-folgen)
 - [Fehleranalyse](fehleranalyse.md) und [Fehlerbehebung](fehlerbehebung.md)
 - [Architektur](architektur.md) und [Sicherheit](sicherheit.md)
 - [Abhängigkeiten](abhaengigkeiten.md)

@@ -1,5 +1,33 @@
 # Übergabe zur Vorlagenpflege
 
+## Vorbereitung von v3.1.0
+
+Der [Prüfplan](PROJEKTPLAN.md#prüfverfahren-für-version-310) umfasst
+Ergebnisse, Anweisungen, indirekte Folgen und Wiederanlauf. Die
+[Umstiegshinweise](../RELEASE.md#von-30-auf-31) gelten für bestehende
+3.0-Projekte. Die Muster für Plan und Übergabe bleiben unverändert.
+
+Der Einstieg und die beiden Demos brauchen keine neuen Werkzeuge.
+Downloadlinks, Projektseite, Erklärfilme und Reichweitenmessung bleiben
+beim veröffentlichten Stand. Vor einer gesonderten Freigabe die
+Versionsangaben und die gezeigten Prüfaufträge abgleichen. Nach der
+Veröffentlichung das tatsächliche ZIP mit dem Freigabestand vergleichen.
+
+In getrennten Vorlagenkopien arbeiteten frische Codex-Subagenten ohne
+persönliche Skills. Die Einstiege für Kinderbuch und Fotoreihe begannen
+jeweils mit einer Frage. Der Importplan deckte Wiederholungen, Abbrüche,
+gleichzeitige Starts und verschiedene Lieferungen mit gleichem Betrag ab.
+Ohne automatische Erkennung fanden die Agenten die beiden neuen
+Anleitungen und die Architekturprüfung über die Projektdateien.
+
+Bei der ersten Fotoprobe lasen Agenten die Vergleichsantwort mit.
+Die Leseregel steht deshalb jetzt schon am Projekteinstieg. Bei der
+getrennten Wiederholung blieben beide Vergleichsantworten ungelesen.
+Die Agenten unterschieden die geplante Minute von der Praxisprobe,
+benannten die Grenzen einer reinen Textprüfung und erkannten, dass ein
+unbeschrifteter Ball das Kriterium „lesbarer Buchtitel“ verfehlt.
+Das sind Proben mit Codex. Ein Versuch mit der Zielgruppe steht aus.
+
 ## Freigabe von v3.0.0
 
 Der Umstieg von 2.x ist im [Versionsleitfaden](../RELEASE.md#von-2x-zu-30)

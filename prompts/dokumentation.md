@@ -16,6 +16,9 @@ betroffene Szene, Textstelle und App-Version. Unterscheide ein fehlendes
 Video von einer nachgewiesenen Abweichung. Lass die betroffene Abnahme
 offen, bis die neue Fassung gemeinsam geprüft wurde.
 
+Willst du prüfen, wie ein Assistent die passende Anleitung auswählt?
+Nutze den [Auftrag zum Chatwechsel](uebergabe.md#den-startauftrag-prüfen).
+
 ## Anleitung zu einer Software prüfen
 
 ```text

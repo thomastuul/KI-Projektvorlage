@@ -3,6 +3,12 @@
 source "$(dirname "$0")/helpers.sh"
 cp "$root/scripts/assistants.sh" scripts/
 cp -R "$root/.codex" "$root/skills" .
+# Ohne automatische Erkennung müssen beide neuen Wege im Katalog stehen.
+for name in anweisungspruefung ergebnispruefung; do
+  [[ -s skills/$name/SKILL.md ]]
+  grep -Fq "($name/SKILL.md)" skills/README.md
+  grep -Fq "(skills/$name/SKILL.md)" "$root/AGENTS.md"
+done
 all=(codex claude gemini copilot cursor opencode local)
 ./scripts/assistants.sh "${all[@]}"
 [[ ! -e CLAUDE.md && ! -e GEMINI.md && ! -e .agents && ! -e .github/copilot-instructions.md ]]

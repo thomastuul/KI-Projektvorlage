@@ -7,9 +7,9 @@
 ## Versionsstrategie
 
 Das [Änderungsprotokoll](../CHANGELOG.md) beschreibt die Änderungen je
-Version. Für bestehende Projekte gibt es eine
-[Anleitung zum Umstieg von 1.x auf 2.0](#von-1x-zu-20) und Hinweise
-[für den Wechsel von 2.x auf 3.0](#von-2x-zu-30).
+Version. Für bestehende Projekte gibt es Hinweise zum
+[Wechsel von 1.x auf 2.0](#von-1x-zu-20),
+[von 2.x auf 3.0](#von-2x-zu-30) und [von 3.0 auf 3.1](#von-30-auf-31).
 Maßgeblich für eine veröffentlichte Fassung ist die
 [Liste der Releases](https://github.com/thomastuul/KI-Projektvorlage/releases).
 Abgeleitete Projekte wählen ihre eigene Version.
@@ -114,6 +114,22 @@ die Arbeitskopie und die Push-Ziele ohne lokalen Hook.
    passenden Prüfungen, bei automatisierten Projektprüfungen auch
    `./scripts/check.sh`. Ein Basisprojekt ohne Git kannst du weiter anhand
    von Plan, Übergabe und Ergebnis ohne Skripte prüfen.
+
+### Von 3.0 auf 3.1
+
+Plan, Übergabe, Einrichtungsformat und Befehle bleiben gültig. Für
+bestehende Projekte ist keine erneute Einrichtung nötig.
+
+1. Übernimm die Ordner `skills/ergebnispruefung/` und
+   `skills/anweisungspruefung/` zusammen mit den passenden Einträgen im
+   [Katalog](../skills/README.md). Gleiche die Verweise in `AGENTS.md`,
+   den Aufträgen und Anleitungen mit den eigenen Pfaden ab.
+2. Vergleiche die Änderungen an Änderungsprüfung, Testplanung,
+   Architekturprüfung und Projektinitialisierung mit deinen eigenen
+   Regeln. Bewahre projektspezifische Freigaben und Grenzen.
+3. Prüfe die Verweise in deiner Kopie. Teste in einem frischen Chat eine
+   konkrete Ergebnisfrage und eine Frage zum Wiedereinstieg. Prüfe auch
+   den [Zugang ohne automatische Erkennung](ASSISTENTEN.md#für-den-assistenten).
 
 ## Freigabe der Vorlage
 

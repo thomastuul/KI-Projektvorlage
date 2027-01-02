@@ -41,3 +41,15 @@ Text hier aus und sage, dass er ungespeichert ist.
 ```
 
 [Startauftrag in der Übergabe](../docs/UEBERGABE.md)
+
+## Den Startauftrag prüfen
+
+[Anleitung zur Anweisungsprüfung](../skills/anweisungspruefung/SKILL.md)
+
+```text
+Prüfe lesend, ob ein neuer Chat mit meinem Startauftrag […] die passende
+Anleitung findet und die Freigabegrenzen erkennt. Unterscheide die Prüfung
+des Texts vom Versuch mit einem frischen Chat. Zeige mir, wie ich diesen
+Versuch ohne Lösungshinweise wiederholen kann. Nenne bei einer Abweichung
+die kleinste sinnvolle Korrektur. Ändere nichts.
+```

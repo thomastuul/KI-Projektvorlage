@@ -7,6 +7,11 @@ Mischprojekt. Folge dem [Projektablauf](docs/PROJEKTABLAUF.md). Eine kurze
 Frage braucht keine Einrichtung. Für die Weiterentwicklung dieser Vorlage
 gelten die Pflegenotizen unter „Projektstand und Chatwechsel“.
 
+Lies in Unterordnern zuerst die dortigen Arbeitsregeln, bevor du weitere
+Dateien gemeinsam einliest oder durchsuchst. Öffne in der Fotodemo die
+Vergleichsantworten `ANTWORT.md` und `ANSWER.md` nur auf ausdrücklichen
+Wunsch. Schließe sie auch bei der Volltextsuche aus.
+
 ## Einstieg und Fortschritt
 
 - Kläre zuerst lesend, ob es um Kennenlernen, ein neues Vorhaben,
@@ -33,18 +38,25 @@ gelten die Pflegenotizen unter „Projektstand und Chatwechsel“.
 
 ### Welche Anleitung gilt zuerst?
 
-| Anliegen         | Einstieg                                 |
-| ---------------- | ---------------------------------------- |
-| Ziel unklar      | `prompts/einsteiger.md`                  |
-| Neues Projekt    | `prompts/gefuehrte-initialisierung.md`   |
-| Übernahme        | `prompts/uebernahme.md`                  |
-| Fortsetzung      | Startauftrag der vereinbarten Übergabe   |
-| Fehleranalyse    | `skills/fehleranalyse/SKILL.md`          |
-| Änderungsprüfung | `skills/aenderungspruefung/SKILL.md`     |
-| Vorlagenpflege   | Abschnitt „Projektstand und Chatwechsel“ |
+| Anliegen         | Einstieg                                        |
+| ---------------- | ----------------------------------------------- |
+| Ziel unklar      | `prompts/einsteiger.md`                         |
+| Neues Projekt    | `prompts/gefuehrte-initialisierung.md`          |
+| Übernahme        | `prompts/uebernahme.md`                         |
+| Fortsetzung      | Startauftrag der vereinbarten Übergabe          |
+| Ergebnis prüfen  | [Anleitung](skills/ergebnispruefung/SKILL.md)   |
+| KI-Regeln prüfen | [Anleitung](skills/anweisungspruefung/SKILL.md) |
+| Tests planen     | [Anleitung](skills/testplanung/SKILL.md)        |
+| Fehleranalyse    | `skills/fehleranalyse/SKILL.md`                 |
+| Änderungsprüfung | `skills/aenderungspruefung/SKILL.md`            |
+| Vorlagenpflege   | Abschnitt „Projektstand und Chatwechsel“        |
 
 Bei einer Fortsetzung prüfe zuerst den Stand. Wähle anschließend für den
 aktuellen Auftrag den passenden Ablauf. Ein Verweis erteilt keine Freigabe.
+
+Bei Änderungen prüfe auch indirekte Folgen für abhängige Ergebnisse und
+frühere Abnahmen. Für die Auswahl ohne automatische Erkennung nutze den
+[Katalog](skills/README.md). Lies nur die zum Auftrag passende Anleitung.
 
 ## Orientierung bei Software
 
@@ -53,10 +65,7 @@ aktuellen Auftrag den passenden Ablauf. Ein Verweis erteilt keine Freigabe.
 - ausführbare Beispiele: `examples/` oder die dokumentierte, sprachübliche
   Alternative
 - Architektur und Entscheidungen: `docs/`
-- wiederverwendbare Arbeitsabläufe: [Katalog](skills/README.md)
-
-Lies für passende Aufträge die dort verlinkte Anleitung, auch ohne automatische
-Skill-Erkennung. Manuelle Auftragsvorlagen liegen in `prompts/`.
+- manuelle Auftragsvorlagen: `prompts/`
 
 ## Arbeitsweise
 
@@ -87,6 +96,8 @@ Skill-Erkennung. Manuelle Auftragsvorlagen liegen in `prompts/`.
   erlaubt. Andere Netzwerkzugriffe und destruktive Befehle benötigen einen
   ausdrücklichen Auftrag.
 - Automatisierte Abläufe erhalten zunächst einen Modus ohne externe Änderungen.
+  Prüfe bei wiederholbaren Schreibvorgängen, was nach einem Abbruch
+  bestehen bleibt und wie der nächste Lauf doppelte Wirkungen vermeidet.
 
 ## Zusammenarbeit mit Einsteigern
 
