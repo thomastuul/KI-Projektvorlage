@@ -17,6 +17,26 @@ unterscheiden und fehlende Zugriffe benennen. Auch nach einem Merge bleibt
 eine inhaltlich passende Übergabe verwendbar. Ohne freigegebene Aufgabe
 endet der Einstieg mit dem Bericht.
 
+## Prüfverfahren für Version 3.1.0
+
+- Prüfe am Fotobeispiel, ob die KI richtige, falsche und unbelegte
+  Aussagen auseinanderhält und die persönliche Abnahme offenlässt.
+- Prüfe den Einstieg mit einem neuen Chat ohne persönliche Skills und
+  ohne Lösungshinweise. Wiederhole eine Probe ohne automatische Erkennung.
+- Verfolge die Folgen einer Änderung über das bearbeitete Ergebnis hinaus.
+  Plane beim Import einen Doppellauf, Abbrüche und eine neue Buchung mit
+  gleichem Betrag.
+- Kontrolliere, dass Buch und Fotoreihe mit einer einzelnen Frage beginnen
+  und keine technische Einrichtung voraussetzen. Interaktive
+  Terminalprüfungen bleiben einer späteren Erweiterung vorbehalten.
+
+Die Verfahren sind eigenständig für die Vorlage formuliert. Anregungen
+lieferten `verify-this`, `blast-radius` und
+`principle-make-operations-idempotent` aus
+[Cursor Plugins](https://github.com/cursor/plugins/tree/6806285baa693aa11896f68bdb1b9d12d54ff779)
+sowie [Writing for Agents](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/writing-for-agents)
+von Matt Pocock.
+
 ## Umsetzungsplan für Version 2.0
 
 Mit Version 2.0.0 gehört die erste Übergabe verbindlich zum Abschluss der

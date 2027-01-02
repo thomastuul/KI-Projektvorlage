@@ -131,8 +131,11 @@ nach deiner Entscheidung passt sie den Plan an. Prüft betroffene Ergebnisse
 erneut. Bewahrt die ursprüngliche Entscheidung zur damaligen Fassung.
 
 Wenn du etwa das Bild im Fotokurs austauschst, muss die Beschreibung
-wieder zum Ausschnitt passen. Die bisherige Abnahme gilt für die alte
-Fassung. Die neue Übung geht nach der Überarbeitung wieder zur Prüfung.
+wieder zum Ausschnitt passen. Wird dieselbe Aufnahme im Buch oder im Film
+verwendet, prüft auch dort den Verweis und die Aufgabe. Die
+[Änderungsprüfung](../skills/aenderungspruefung/SKILL.md) hilft dabei.
+Die bisherige Abnahme gilt für die alte Fassung. Die neue Übung geht
+nach der Überarbeitung wieder zur Prüfung.
 
 ## 4. Einrichten
 
@@ -169,6 +172,11 @@ nur du oder eine Fachperson beurteilen kannst. Bei Mängeln geht es mit einem
 gezielten Korrekturauftrag zurück zu Schritt 5. Ist die Fassung bereit, fragt
 die KI etwa „Nimmst du diese Übung mit dem gewählten Bild ab?“ Erfolgreiche
 Tests oder Schweigen ersetzen keine Abnahme.
+
+Bei mehreren Aussagen hilft die
+[Ergebnisprüfung](../skills/ergebnispruefung/SKILL.md). So kann die
+Einteilung im Drehbuch genau eine Minute ergeben, obwohl die Dauer beim
+Vorlesen noch unbekannt ist. [Beispiele für Prüfurteile](PRUEFUNGEN.md#eine-aussage-prüfen)
 
 ## 7. Sichern
 

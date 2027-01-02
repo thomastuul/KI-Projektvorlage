@@ -30,6 +30,24 @@ for demo in docs/examples/fotografie docs/examples/fotografie/en; do
     '
   )
 done
+# Gegenproben in einer separaten Kopie. Nur die Verweise sollen scheitern,
+# nicht die Prüfung der Dateiliste oder der Link auf .agents/skills.
+(
+  probe="$project/kopie"
+  mkdir "$probe"
+  while IFS= read -r file; do
+    if [[ $file == */* ]]; then mkdir -p "$probe/${file%/*}"; fi
+    cp -P "$file" "$probe/$file"
+  done < scripts/template-files.txt
+  cd "$probe"
+  expect 0 project_links_ready
+  for name in ergebnispruefung anweisungspruefung; do
+    mv "skills/$name/SKILL.md" "skills/$name/verschoben.md"
+    expect 1 project_links_ready
+    mv "skills/$name/verschoben.md" "skills/$name/SKILL.md"
+  done
+  expect 0 project_links_ready
+)
 cd "$project"
 cp "$root/scripts/docs-check.rb" scripts/
 echo docs/INITIALISIERUNG.md > scripts/template-files.txt

@@ -114,8 +114,10 @@ scripts/template-files.txt
 scripts/validation.sh
 skills/README.md
 skills/aenderungspruefung/SKILL.md
+skills/anweisungspruefung/SKILL.md
 skills/architekturpruefung/SKILL.md
 skills/dokumentationspruefung/SKILL.md
+skills/ergebnispruefung/SKILL.md
 skills/fehleranalyse/SKILL.md
 skills/git-abschluss/SKILL.md
 skills/projektinitialisierung/SKILL.md
