@@ -9,12 +9,12 @@ Videoreihe planen oder eine Lernplattform mit Videos und Software entwickeln.
 [Projektwebseite][site] ·
 [Video ansehen · 1:24 Min.][video]
 
-**[Stabile Version 3.0.0 als ZIP herunterladen][stabile-version]** ·
+**[Stabile Version 3.1.0 als ZIP herunterladen][stabile-version]** ·
 [Frühere Versionen][fruehere-versionen]
 
 Für den ZIP-Download brauchst du kein GitHub-Konto.
 
-[stabile-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v3.0.0.zip
+[stabile-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v3.1.0.zip
 [fruehere-versionen]: https://github.com/thomastuul/KI-Projektvorlage/releases
 
 ## Was möchtest du tun?
@@ -128,4 +128,4 @@ eigenen Inhalte entscheidest du getrennt. Beides kann offenbleiben.
 
 Die Projektwebseite, ihre Filme und die Reichweitenanalyse werden getrennt
 gepflegt. Das GitHub-Menü **Code → Download ZIP** lädt den Stand des
-ausgewählten Branches. Der Download oben führt direkt zur Version 3.0.0.
+ausgewählten Branches. Der Download oben führt direkt zur Version 3.1.0.

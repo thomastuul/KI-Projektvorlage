@@ -1,6 +1,6 @@
 # Änderungsprotokoll
 
-## v3.1.0 in Vorbereitung
+## v3.1.0 – 02.01.2027
 
 - Die [Ergebnisprüfung](skills/ergebnispruefung/SKILL.md) beurteilt einzelne
   Aussagen und trennt Belege von der persönlichen Abnahme.

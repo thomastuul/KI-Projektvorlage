@@ -48,7 +48,7 @@ my approval before drafting it. I will save the files and run any checks.
 
 ## Start a project
 
-1. [Download stable version 3.0.0 as a ZIP file][stable-version].
+1. [Download stable version 3.1.0 as a ZIP file][stable-version].
    You can do this without a GitHub account.
 2. Extract the ZIP into a **new folder**. Open it until you see `README.md`,
    `docs` and `prompts` together. Keep the ZIP as a clean copy.
@@ -61,7 +61,7 @@ my approval before drafting it. I will save the files and run any checks.
 [Find earlier versions on GitHub][earlier-versions]. Choose **Source code (zip)**
 for the version you want.
 
-[stable-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v3.0.0.zip
+[stable-version]: https://github.com/thomastuul/KI-Projektvorlage/archive/refs/tags/v3.1.0.zip
 [earlier-versions]: https://github.com/thomastuul/KI-Projektvorlage/releases
 
 For a new GitHub project, choose **Use this template** and **Create a new
@@ -268,4 +268,4 @@ Python 3 and Ruby with YAML, even in a ZIP copy without Git history.
 
 The website, videos and analytics are maintained separately. GitHub's
 **Code → Download ZIP** menu downloads the selected branch. The link in
-[Start a project](#start-a-project) downloads version 3.0.0.
+[Start a project](#start-a-project) downloads version 3.1.0.
