@@ -1,17 +1,19 @@
 # Übergabe zur Vorlagenpflege
 
-## Vorbereitung von v3.1.0
+## Freigabe von v3.1.0
 
 Der [Prüfplan](PROJEKTPLAN.md#prüfverfahren-für-version-310) umfasst
 Ergebnisse, Anweisungen, indirekte Folgen und Wiederanlauf. Die
 [Umstiegshinweise](../RELEASE.md#von-30-auf-31) gelten für bestehende
 3.0-Projekte. Die Muster für Plan und Übergabe bleiben unverändert.
 
-Der Einstieg und die beiden Demos brauchen keine neuen Werkzeuge.
-Downloadlinks, Projektseite, Erklärfilme und Reichweitenmessung bleiben
-beim veröffentlichten Stand. Vor einer gesonderten Freigabe die
-Versionsangaben und die gezeigten Prüfaufträge abgleichen. Nach der
-Veröffentlichung das tatsächliche ZIP mit dem Freigabestand vergleichen.
+Der Einstieg und die beiden Demos brauchen keine neuen Werkzeuge. Das
+Änderungsprotokoll nennt den 2. Januar 2027 als Releasedatum. README und
+beide Einsteigeranleitungen verlinken auf das ZIP zum Tag `v3.1.0`.
+Den Veröffentlichungsstand zeigt die
+[Release-Liste](https://github.com/thomastuul/KI-Projektvorlage/releases).
+Nach Veröffentlichung das tatsächliche ZIP mit dem Freigabestand
+vergleichen und die Projektwebseite separat auf 3.1.0 umstellen.
 
 In getrennten Vorlagenkopien arbeiteten frische Codex-Subagenten ohne
 persönliche Skills. Die Einstiege für Kinderbuch und Fotoreihe begannen
